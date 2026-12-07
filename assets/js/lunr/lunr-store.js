@@ -29,7 +29,9 @@ var store = [
               replace:"</h6>", " "|
             strip_html | strip_newlines | jsonify }},
           {%- else -%}
-            {%- if doc.excerpt and doc.excerpt != '' -%}
+            {%- if doc.description and doc.description != '' -%}
+              {{ doc.description | strip_html | strip_newlines | jsonify }},
+            {%- elsif doc.excerpt and doc.excerpt != '' -%}
               {{ doc.excerpt | strip_html | strip_newlines | jsonify }},
             {%- else -%}
               {{ doc.content | newline_to_br |
