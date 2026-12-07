@@ -7,3 +7,336 @@ search: false
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+/* ==========================================================================
+   Korean mobile-first typography & readability
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+/* 본문 기본 타이포그래피 ------------------------------------------------- */
+.page__content {
+  font-size: 16px;
+  line-height: 1.78;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+.page__content p {
+  margin-bottom: 1.3em;
+}
+
+/* 한글은 단어 단위로 끊어 읽는 편이 자연스럽습니다. */
+.page__content p,
+.page__content li,
+.page__content dd,
+.page__content blockquote p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.page__content > p:first-child,
+.page__content > ul:first-child {
+  margin-top: 0;
+}
+
+/* 제목 계층 ------------------------------------------------------------- */
+.page__content h1 {
+  font-size: 1.7em;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin-top: 1.8em;
+  margin-bottom: 0.7em;
+}
+
+.page__content h2 {
+  font-size: 1.38em;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  margin-top: 2em;
+  margin-bottom: 0.7em;
+  padding: 0 0 0.35em 0.6em;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #0f62fe;
+}
+
+.page__content h3 {
+  font-size: 1.15em;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.5em;
+  padding-left: 0.55em;
+  border-left: 3px solid rgba(15, 98, 254, 0.45);
+}
+
+.page__content h4 {
+  font-size: 1.02em;
+  line-height: 1.5;
+  margin-top: 1.5em;
+  margin-bottom: 0.45em;
+}
+
+.page__content h2 + h3,
+.page__content h2 + p,
+.page__content h3 + p {
+  margin-top: 0;
+}
+
+/* 목록 / 인용 ----------------------------------------------------------- */
+.page__content ul,
+.page__content ol {
+  margin-bottom: 1.3em;
+  padding-left: 1.25em;
+}
+
+.page__content li {
+  margin-bottom: 0.4em;
+}
+
+.page__content blockquote {
+  margin: 1.4em 0;
+  padding: 0.2em 0 0.2em 1.1em;
+  font-size: 1em;
+  line-height: 1.72;
+  color: #4a4a4a;
+  border-left: 4px solid rgba(0, 0, 0, 0.12);
+}
+
+/* 표: 모바일에서 가로 스크롤 -------------------------------------------- */
+.page__content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.2em 0 1.6em;
+  border-collapse: collapse;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-size: 0.94em;
+}
+
+.page__content table th,
+.page__content table td {
+  padding: 0.6em 0.85em;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  vertical-align: top;
+}
+
+.page__content table th {
+  background-color: rgba(0, 0, 0, 0.04);
+  font-weight: 700;
+  text-align: left;
+}
+
+.page__content table tr:nth-child(even) td {
+  background-color: rgba(0, 0, 0, 0.015);
+}
+
+/* 코드: 가로 스크롤 + 읽기 좋은 크기 ------------------------------------ */
+.page__content pre,
+.page__content div.highlighter-rouge,
+.page__content figure.highlight {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.85em;
+  line-height: 1.6;
+  border-radius: 8px;
+}
+
+.page__content pre {
+  padding: 1em 1.1em;
+}
+
+.page__content pre code {
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+  font-size: 1em;
+}
+
+.page__content div.highlighter-rouge {
+  margin-bottom: 1.4em;
+}
+
+.page__content div.highlighter-rouge .highlight {
+  border-radius: 8px;
+}
+
+.page__content div.highlighter-rouge pre.highlight {
+  margin: 0;
+  padding: 1em 1.1em;
+}
+
+/* 인라인 코드는 좁은 화면에서도 넘치지 않게 줄바꿈을 허용합니다. */
+.page__content :not(pre) > code {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  font-size: 0.88em;
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+}
+
+/* 이미지 --------------------------------------------------------------- */
+.page__content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.page__content a img {
+  border: 0;
+}
+
+/* 본문 내 링크 --------------------------------------------------------- */
+.page__content a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ==========================================================================
+   Mobile layout: 본문이 더 빨리 시작되도록 압축
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .page__content {
+    font-size: 16px;
+    line-height: 1.78;
+  }
+
+  .page__content h1 {
+    font-size: 1.5em;
+  }
+
+  .page__content h2 {
+    font-size: 1.28em;
+    margin-top: 1.7em;
+  }
+
+  .page__content h3 {
+    font-size: 1.1em;
+  }
+
+  .page__title {
+    font-size: 1.6em;
+    line-height: 1.35;
+  }
+
+  .page__meta,
+  .page__taxonomy {
+    font-size: 0.8em;
+  }
+
+  .page__meta {
+    margin-bottom: 1em;
+  }
+
+  .page__inner-wrap,
+  .page__content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* 사이드바(작성자 프로필)를 콤팩트하게 */
+  .sidebar {
+    margin-top: 0;
+    margin-bottom: 1.2em;
+    padding-bottom: 1em;
+  }
+
+  .sidebar .author__avatar img {
+    max-width: 80px;
+    padding: 0;
+  }
+
+  .sidebar .author__name {
+    font-size: 1.1em;
+  }
+
+  .sidebar .author__bio {
+    font-size: 0.85em;
+    margin-bottom: 0.4em;
+  }
+
+  .sidebar .author__urls-wrapper {
+    margin-top: 0.2em;
+  }
+
+  .sidebar .author__urls {
+    font-size: 0.85em;
+    margin-top: 0.3em;
+  }
+
+  .sidebar .author__urls li {
+    margin-bottom: 0.25em;
+  }
+
+  .greedy-nav a {
+    margin: 0 0.5rem;
+  }
+
+  .page__content table {
+    font-size: 0.88em;
+  }
+
+  .page__content table th,
+  .page__content table td {
+    padding: 0.5em 0.7em;
+    white-space: normal;
+  }
+}
+
+/* 태블릿 이하: 목차(TOC)를 접힌 형태의 콤팩트 박스로 ---------------------- */
+@media (max-width: 1024px) {
+  .toc {
+    margin: 0 0 1.4em;
+    padding: 0.9em 1em;
+    font-size: 0.88em;
+    line-height: 1.55;
+    background-color: rgba(0, 0, 0, 0.025);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+  }
+
+  .toc .toc__title {
+    margin-bottom: 0.4em;
+    font-size: 0.95em;
+  }
+
+  .toc .toc__menu {
+    max-height: 12em;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 0;
+  }
+
+  .toc .toc__menu ul {
+    margin-bottom: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .toc .toc__menu li ul {
+    padding-left: 1em;
+  }
+
+  .toc .toc__menu a {
+    display: block;
+    padding: 0.15em 0;
+    border-bottom: 0;
+  }
+}
