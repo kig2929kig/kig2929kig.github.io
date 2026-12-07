@@ -651,7 +651,7 @@ journalctl -u myapp-backup -n 50
 
 8번은 꼭 해보세요. 실제로 재부팅 테스트를 해보면 `After=network-online.target`이 빠져서 앱이 네트워크 없이 시작하다 죽는 문제를 미리 잡을 수 있습니다.
 
-> 💡 도커 컴포즈로 서비스를 운영 중이라면? `restart: unless-stopped`와 함께 **`docker.service`가 부팅 시 활성화**되어 있는지 확인하세요. (`systemctl is-enabled docker`) 대부분의 배포판에서 기본 활성화되어 있지만, 직접 설치한 경우 빠져 있을 수 있습니다.
+> 💡 도커 컴포즈로 서비스를 운영 중이라면? `restart: unless-stopped`와 함께 **`docker.service`가 부팅 시 활성화**되어 있는지 확인하세요. (`systemctl is-enabled docker`) 대부분의 배포판에서 기본 활성화되어 있지만, 직접 설치한 경우 빠져 있을 수 있습니다. 컴포즈로 Nginx와 DB를 띄우는 방법은 [Docker Compose 입문 가이드](https://kig2929kig.github.io/%EB%B8%94%EB%A1%9C%EA%B7%B8%20&%20devops/docker-compose-guide/)에서 자세히 다뤘습니다.
 
 ---
 

@@ -120,9 +120,10 @@ ws.row_dimensions[1].height = 24   # 행 높이
 openpyxl에는 엑셀의 "자동 맞춤" 기능이 없습니다. 그래서 실무에서는 **글자 수를 세어 직접 계산**하는 방식을 씁니다. 한글은 영문보다 두 배 넓게 그려지므로 가중치를 주는 것이 핵심입니다.
 
 ```python
+from openpyxl.utils import get_column_letter
+
 def autofit(ws, min_width=8, max_width=40):
-    for col in ws.columns:
-        letter = col[0].column_letter
+    for idx, col in enumerate(ws.columns, start=1):
         width = min_width
         for cell in col:
             if cell.value is None:
@@ -131,8 +132,10 @@ def autofit(ws, min_width=8, max_width=40):
             # 한글 등 동아시아 문자는 폭을 2로 계산
             length = sum(2 if ord(ch) > 0x2E80 else 1 for ch in text)
             width = max(width, length + 2)
-        ws.column_dimensions[letter].width = min(width, max_width)
+        ws.column_dimensions[get_column_letter(idx)].width = min(width, max_width)
 ```
+
+`col[0].column_letter` 대신 `enumerate`와 `get_column_letter`를 쓰는 이유가 있습니다. 제목 행을 병합(`merge_cells`)한 시트에서는 첫 셀이 일반 셀이 아니라 `MergedCell`이 되어 `column_letter` 속성이 없기 때문입니다. 실제로 이 한 줄 때문에 `AttributeError`가 나는 경우가 많으니, 처음부터 인덱스로 계산하는 습관이 안전합니다.
 
 완벽한 픽셀 단위 일치는 아니지만, 눈으로 볼 때 답답하지 않을 정도로는 충분히 맞습니다.
 
@@ -224,7 +227,6 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.formatting.rule import CellIsRule
 
 RAW = "sales.csv"          # 지점,매출,목표 형식
-TARGET = 12_000_000        # 미달 판정 기준
 
 # 1) 원본 데이터 읽기
 rows = []

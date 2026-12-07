@@ -132,7 +132,7 @@ services:
 
   # 선택: 브라우저에서 DB를 들여다보는 도구
   adminer:
-    image: adminer:latest
+    image: adminer:6
     ports:
       - "8081:8080"
     depends_on:
@@ -296,9 +296,9 @@ server {
         try_files $uri $uri/ =404;
     }
 
-    location /healthz {
+    location = /healthz {
         access_log off;
-        add_header Content-Type text/plain;
+        default_type text/plain;
         return 200 "ok\n";
     }
 }
@@ -543,4 +543,4 @@ docker compose exec -T db pg_dump -U demo demo > backup_$(date +%F).sql
 - `.env`로 비밀번호를 분리하고, `.gitignore`에 꼭 넣으세요.
 - `docker compose down -v`는 데이터를 지웁니다. 손가락이 미끄러지지 않도록 조심하세요.
 
-다음 글에서는 이렇게 띄운 스택을 **서버 재부팅 후에도 자동으로 살아 있게** 만드는 방법, 즉 `systemd` 유닛 등록과 `docker compose` 자동 시작 설정을 다뤄보겠습니다. 오늘도 즐거운 컨테이너 생활 하세요! 🐳
+다음 글에서는 이렇게 띄운 스택을 **서버 재부팅 후에도 자동으로 살아 있게** 만드는 방법, 즉 `systemd` 유닛 등록과 `docker compose` 자동 시작 설정을 다뤄보겠습니다. 오늘 함께 발행한 [systemd 무중단 서비스 가이드](https://kig2929kig.github.io/linux/linux-systemd-service/)를 먼저 읽어두시면 흐름이 자연스럽게 이어집니다. 오늘도 즐거운 컨테이너 생활 하세요! 🐳
