@@ -77,6 +77,10 @@ else:
 
 ## 3. 활동 1 — 멈추고 이동하기
 
+![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-06.png)
+
+*6편 튜토리얼 화면. `if agent.detect(AgentDetection.BLOCK, LEFT):`로 왼쪽 블록을 확인하고, 조건이 맞을 때만 앞으로 이동하는 코드입니다.*
+
 첫 활동은 **왼쪽에 블록이 있을 때만 이동**하는 것입니다.
 
 **파트 1:**

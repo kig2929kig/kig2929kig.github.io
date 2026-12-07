@@ -21,6 +21,10 @@ excerpt: "블록을 원하는 위치에 놓는 blocks.place()와 상대 좌표 p
 
 ## 1. 블록을 놓는 명령어
 
+![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-02.png)
+
+*2편 튜토리얼 1단계를 연 화면입니다. `blocks.place(GRASS, pos(0, 0, 0))`처럼 블록 종류와 좌표를 넣어 블록을 배치합니다. 블록 이름을 입력하면 왼쪽 도구 상자와 자동 완성 목록에서 고를 수 있습니다.*
+
 블록 배치 명령어는 `blocks` 그룹에 있습니다.
 
 ```python
