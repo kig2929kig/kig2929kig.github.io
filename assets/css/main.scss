@@ -312,23 +312,33 @@ textarea {
 /* 태블릿 이하: 목차(TOC)를 접힌 형태의 콤팩트 박스로 ---------------------- */
 @media (max-width: 1024px) {
   .toc {
-    margin: 0 0 1.4em;
-    padding: 0.9em 1em;
-    font-size: 0.88em;
-    line-height: 1.55;
-    background-color: rgba(0, 0, 0, 0.025);
+    margin: 0 0 1.2em;
+    padding: 0;
+    font-size: 0.85em;
+    line-height: 1.5;
+    background-color: rgba(0, 0, 0, 0.02);
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 8px;
+    overflow: hidden;
   }
 
+  .toc .nav__title,
   .toc .toc__title {
-    margin-bottom: 0.4em;
+    margin: 0;
+    padding: 0.5em 0.9em;
     font-size: 0.95em;
+    background-color: rgba(0, 0, 0, 0.06);
+    color: #3d4144;
+    border: 0;
   }
 
+  /* 목차는 스크롤 박스로 높이를 제한해 본문이 더 빨리 시작되게 합니다. */
   .toc .toc__menu {
-    max-height: none;
-    overflow: visible;
+    max-height: 9em;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
     margin-bottom: 0;
   }
 
@@ -338,14 +348,14 @@ textarea {
     list-style: none;
   }
 
-  /* 모바일에서는 큰 제목(H2)만 보여 목차가 본문을 밀어내지 않게 합니다. */
+  /* 모바일에서는 큰 제목(H2)만 보여 목차를 짧게 유지합니다. */
   .toc .toc__menu li ul {
     display: none;
   }
 
   .toc .toc__menu a {
     display: block;
-    padding: 0.15em 0;
-    border-bottom: 0;
+    padding: 0.3em 0.9em;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   }
 }
