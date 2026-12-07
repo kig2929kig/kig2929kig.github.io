@@ -36,6 +36,8 @@ textarea {
 
 .page__content p {
   margin-bottom: 1.3em;
+  /* 한글은 단어 단위로 끊기 때문에 양쪽 정렬하면 단어 사이가 벌어집니다. */
+  text-align: start;
 }
 
 /* 한글은 단어 단위로 끊어 읽는 편이 자연스럽습니다. */
