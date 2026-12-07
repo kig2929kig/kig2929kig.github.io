@@ -2,8 +2,7 @@
 layout: single
 title: 파이썬 이스터 에그(Easter egg)
 classes: wide
-categories:
-  - 잠시,멈춤
+categories: ["잠시,멈춤"]
 ---  
 
 # 파이썬의 선(禪)

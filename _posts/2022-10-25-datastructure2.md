@@ -2,8 +2,7 @@
 layout: single
 title: "[자료구조] 하노이 탑"
 classes: wide
-categories:
-  - Data Structure
+categories: ["CS & 자료구조"]
 ---
 
 

@@ -2,8 +2,7 @@
 layout: single
 title: "[mysql] 구글 코랩에서 mysql 서버 설치 후 실습 환경 만들기"
 classes: wide
-categories:
-  - mysql
+categories: [Database]
 ---  
 
 # [Colab] 구글 코랩에 MySQL 서버 설치하고 데이터베이스 실습 환경 구축하기 (feat. 구글 드라이브 연동)  

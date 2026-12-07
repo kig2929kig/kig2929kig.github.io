@@ -1,3 +1,9 @@
+---
+layout: single
+title: "[python] 리스트(list)"
+classes: wide
+categories: [Python]
+---
 
 # 파이썬 - 리스트(list)  
 

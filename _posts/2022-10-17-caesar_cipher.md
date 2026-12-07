@@ -4,8 +4,7 @@ title: "[python] 카이사르 암호 만들기"
 classes: wide
 toc : true
 toc_sticky: true
-categories:
-  - python project
+categories: [Python]
 tags:
   - python
   - 파이썬

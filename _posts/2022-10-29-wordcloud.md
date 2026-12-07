@@ -4,8 +4,7 @@ title: "[python] 워드 클라우드"
 classes: wide
 toc : true
 toc_sticky: true
-categories:
-  - python project
+categories: [Python]
 ---
 
 # 코랩 ipynb -> md 변환

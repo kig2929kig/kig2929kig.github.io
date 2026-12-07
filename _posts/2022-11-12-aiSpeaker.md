@@ -2,8 +2,7 @@
 layout: single
 title: "[python] 인공지능 스피커 만들기"
 classes: wide
-categories:
-  - python project
+categories: [Python]
 ---
 
 # TTS와 STT를 이용한 인공지능 스피커 만들기

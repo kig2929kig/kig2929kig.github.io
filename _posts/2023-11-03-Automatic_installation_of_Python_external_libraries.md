@@ -2,8 +2,7 @@
 layout: single
 title: "[python] 외부라이브러리 자동 설치"
 classes: wide
-categories:
-  - python
+categories: [Python]
 ---
 
 # 파이썬 외부 라이브러리 자동 설치

@@ -2,8 +2,7 @@
 layout: single
 title: "[자료구조] 재귀 함수"
 classes: wide
-categories:
-  - Data Structure
+categories: ["CS & 자료구조"]
 ---
 
 

@@ -4,8 +4,7 @@ title: "깃허브 페이지 만들기(2)"
 classes: wide
 toc : true
 toc_sticky: true
-categories:
-  - 깃허브 페이지 만들기
+categories: ["블로그 & DevOps"]
 tags:
   - minimal Mistakes
   - github pages

@@ -2,8 +2,7 @@
 layout: single
 title: "[Tkinter] Tic Tac Toe"
 classes: wide
-categories:
-  - python project
+categories: [Python]
 ---
 
 # Tic Tac Toe GUI  
