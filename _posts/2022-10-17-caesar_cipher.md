@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[python] 카이사르 암호 만들기"
+excerpt: "가장 오래되고 단순한 암호인 카이사르 암호를 파이썬으로 구현합니다. 글자를 고정된 길이만큼 밀어 암호문을 만들고 다시 복호화하는 과정을 정리했습니다."
 classes: wide
 toc : true
 toc_sticky: true

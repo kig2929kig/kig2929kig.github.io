@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[python] 워드 클라우드"
+excerpt: "코랩에서 네이버 뉴스 제목을 모아 워드 클라우드를 만듭니다. 크롤링, 형태소 분석, 빈도 세기, 시각화의 네 단계와 완성한 노트북을 마크다운으로 바꾸는 법까지 정리했습니다."
 classes: wide
 toc: true
 categories: [Python]

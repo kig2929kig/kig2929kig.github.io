@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[mysql] 구글 코랩에서 mysql 서버 설치 후 실습 환경 만들기"
+excerpt: "구글 코랩에 MySQL 서버를 설치해 실습 환경을 만드는 방법입니다. 세션이 끊겨도 데이터를 지키도록 드라이브와 연동해 백업·복구하는 절차를 단계별로 정리했습니다."
 classes: wide
 categories: [Database]
 ---  

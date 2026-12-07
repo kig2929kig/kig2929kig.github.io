@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "퀵, 드로우! 소개(1)"
+excerpt: "구글의 낙서 인식 게임 퀵, 드로우!를 소개합니다. 20초 안에 그린 낙서를 머신러닝이 맞히는 방식과 게임 규칙, 직접 해볼 수 있는 링크를 담았습니다."
 classes: wide
 toc : true
 toc_sticky: true

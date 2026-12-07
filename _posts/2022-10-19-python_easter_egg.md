@@ -1,6 +1,7 @@
 ---
 layout: single
 title: 파이썬 이스터 에그(Easter egg)
+excerpt: "파이썬에 숨겨진 이스터 에그를 모아 봤습니다. import this로 출력되는 파이썬의 선(The Zen of Python)을 비롯해 인터프리터에서 만날 수 있는 재미있는 장면을 소개합니다."
 classes: wide
 toc: true
 categories: ["잠시,멈춤"]

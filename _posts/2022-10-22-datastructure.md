@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[자료구조] 재귀 함수"
+excerpt: "자료구조와 알고리즘의 기본인 재귀 함수를 정리했습니다. 기저 조건과 재귀 호출이라는 두 요소와 팩토리얼·피보나치 같은 예제로 동작 원리를 설명합니다."
 classes: wide
 categories: ["CS & 자료구조"]
 toc: true

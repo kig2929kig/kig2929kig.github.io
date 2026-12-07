@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[자료구조] 하노이 탑"
+excerpt: "재귀의 교과서 예제인 하노이 탑을 규칙부터 직접 풀어보는 콘솔 게임까지 다룹니다. 원판 이동 횟수 공식과 짧은 재귀 코드가 왜 답이 되는지 풀어 설명합니다."
 classes: wide
 toc: true
 categories: ["CS & 자료구조"]

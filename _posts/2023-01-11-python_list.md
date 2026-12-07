@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[python] 리스트(list)"
+excerpt: "파이썬 리스트의 기본을 예제로 정리했습니다. 생성과 인덱싱, 슬라이싱, 추가·삭제·정렬 같은 자주 쓰는 메서드와 얕은 복사 주의점을 다룹니다."
 classes: wide
 categories: [Python]
 toc: true
