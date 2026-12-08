@@ -261,7 +261,7 @@ display(Image(data=image_data, format="png"))
 
 코랩에 그림이 그대로 나타나면 성공입니다. **DB에 넣은 것은 "파일의 내용"이고, 꺼내면 원래 파일이 된다**는 것이 핵심입니다.
 
-![DB에서 꿴낸 이미지를 코랩에 표시한 화면](/assets/images/sql-practice/14-restored-image-display.png)
+![DB에서 꺼낸 이미지를 코랩에 표시한 화면](/assets/images/sql-practice/14-restored-image-display.png)
 
 *`display(Image("/content/drive/MyDrive/restored_mongsil_rabbit.png"))`의 결과입니다. MySQL의 `LONGBLOB` 컬럼에서 꺼낸 바이트를 파일로 쓰고, 그 파일을 다시 그림으로 열었습니다. DB에는 “그림 파일”이 아니라 **파일의 0과 1**이 들어 있었고, 꺼내는 순간 원래 그림이 돌아온 것입니다.*
 

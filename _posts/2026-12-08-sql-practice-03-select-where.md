@@ -139,7 +139,7 @@ SELECT * FROM students WHERE class_name = '컴퓨터과';
 
 ![WHERE name = '김부장' 조건으로 한 행만 조회한 화면](/assets/images/sql-practice/03-where-single-row.png)
 
-*`WHERE name = '김부장'`을 붙였더니 결과가 5행에서 1행으로 줄었습니다. 맨 아래 `1 row in set`이 그 증거입니다. `WHERE`는 "표 전체를 보여 주는 명령"이 아니라 **행을 걸러 내는 체**라는 점을 이 한 장이 잘 보여 줍니다.*
+*`WHERE name = '김부장'`을 붙였더니 결과가 5행에서 1행으로 줄었습니다. 맨 아래 `1 row in set`이 그 증거입니다. `WHERE`는 "표 전체를 보여 주는 명령"이 아니라 **행을 골라내는 필터**라는 점을 이 한 장이 잘 보여 줍니다.*
 
 ---
 
