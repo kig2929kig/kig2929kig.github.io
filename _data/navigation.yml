@@ -6,9 +6,30 @@ main:
     url: /about/
   - title: "Category"
     url: /categories/
+  - title: "연도별"
+    url: /year-archive/
   - title: "Tags"
     url: /tags/
   # - title: "Sample Collections"
   #   url: /collection-archive/
   # - title: "Sitemap"
   #   url: /sitemap/
+
+# sidebar links (post pages): jump straight to a category on /categories/
+categories_nav:
+  - title: "Python"
+    url: /categories/#python
+  - title: "Linux"
+    url: /categories/#linux
+  - title: "AI"
+    url: /categories/#ai
+  - title: "블로그 & DevOps"
+    url: /categories/#블로그-devops
+  - title: "Database"
+    url: /categories/#database
+  - title: "Network"
+    url: /categories/#network
+  - title: "CS & 자료구조"
+    url: /categories/#cs-자료구조
+  - title: "잠시,멈춤"
+    url: /categories/#잠시-멈춤

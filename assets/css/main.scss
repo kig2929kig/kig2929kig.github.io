@@ -359,3 +359,94 @@ textarea {
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   }
 }
+
+/* ==========================================================================
+   Home & archive grid cards (entries_layout: grid)
+   CSS Grid로 바꿔 카드 높이를 줄맞춤하고, 좁은 화면에서는 한 줄로 쌓습니다.
+   ========================================================================== */
+
+.entries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+  gap: 1.15em;
+  margin: 0.4em 0 1.6em;
+
+  > .grid__item {
+    /* Minimal Mistakes 기본 float 그리드 값을 무력화합니다. */
+    float: none;
+    width: auto;
+    margin: 0;
+  }
+
+  .archive__item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 1.15em 1.25em 1.25em;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+  }
+
+  /* 카드 안에 썸네일이 들어오면 카드 여백까지 꽉 채웁니다. */
+  .archive__item-teaser {
+    margin: -1.15em -1.25em 1em;
+    border-radius: 11px 11px 0 0;
+  }
+
+  .archive__item-title {
+    margin: 0.1em 0 0.4em;
+    font-size: 1.02em;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    /* 기본값은 한 줄 말줄임이라 카드에서는 두 줄까지 보이도록 풀어 줍니다. */
+    overflow: visible;
+    text-overflow: clip;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .page__meta {
+    margin: 0 0 0.5em;
+    font-size: 0.72em;
+    color: rgba(0, 0, 0, 0.55);
+  }
+
+  .archive__item-excerpt {
+    margin: 0;
+    font-size: 0.86em;
+    line-height: 1.65;
+    color: #4a4a4a;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
+/* 마우스를 올리면 카드가 살짝 떠오릅니다(터치 기기에서는 끕니다). */
+@media (hover: hover) and (pointer: fine) {
+  .entries-grid .grid__item .archive__item:hover,
+  .entries-grid .grid__item .archive__item:focus-within {
+    border-color: rgba(15, 98, 254, 0.35);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 640px) {
+  .entries-grid {
+    grid-template-columns: 1fr;
+    gap: 0.95em;
+  }
+
+  .entries-grid .archive__item {
+    padding: 1em 1.05em 1.05em;
+    border-radius: 10px;
+  }
+
+  .entries-grid .archive__item-title {
+    font-size: 1em;
+  }
+}
