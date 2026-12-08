@@ -25,7 +25,7 @@
   {% for taxonomy in include.taxonomies %}
     {% if taxonomy[1].size == i %}
       <section id="{{ taxonomy[0] | slugify }}" class="taxonomy__section">
-        <h2 class="archive__subtitle">{{ taxonomy[0] }}</h2>
+        <h2 class="archive__subtitle">{{ taxonomy[0] }} <span class="taxonomy__count">{{ taxonomy[1].size }}</span></h2>
         <div class="entries-{{ entries_layout }}">
           {% for post in taxonomy.last %}
             {% include archive-single.html locale=locale type=entries_layout %}
