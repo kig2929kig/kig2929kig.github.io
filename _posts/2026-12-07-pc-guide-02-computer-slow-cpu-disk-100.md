@@ -8,7 +8,7 @@ tags: [컴퓨터 문제해결, 트러블슈팅]
 excerpt: "작업 관리자에 CPU 100%·디스크 100%가 찍혀 있다면 원인은 대개 일곱 가지 중 하나입니다. 어떤 프로세스가 범인인지 3분 만에 특정하고, 프로세스별로 안전하게 조치하는 순서와 절대 건드리면 안 되는 시스템 프로세스를 정리했습니다."
 ---
 
-> 📚 **컴퓨터 해결백과 시리즈 #02** · 이전 글: [와이파이 '연결됨, 인터넷 없음' 5분 체크리스트](https://kig2929kig.github.io/network/pc-guide-01-wifi-connected-no-internet/) · 다음 글: [C드라이브 용량 부족 한 번에 정리하기](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-03-c-drive-space-cleanup/)
+> 📚 **컴퓨터 해결백과 시리즈 #02** · 이전 글: [와이파이 '연결됨, 인터넷 없음' 5분 체크리스트](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-01-wifi-connected-no-internet/) · 다음 글: [C드라이브 용량 부족 한 번에 정리하기](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-03-c-drive-space-cleanup/)
 
 "어제까지 잘 쓰던 컴퓨터가 오늘 아침부터 부팅만 해도 5분이 걸리고, 마우스 커서가 끊기고, 크롬 탭 하나 여는 데도 팬이 미친 듯이 돕니다."
 
@@ -220,7 +220,7 @@ fsutil behavior query DisableDeleteNotify
 
 1. **Windows 보안 → 바이러스 및 위협 방지 → 검사 옵션 → Microsoft Defender 오프라인 검사** (재부팅 후 부팅 전에 검사, 15분 내외).
 2. 작업 관리자 → 시작 앱에서 정체불명 항목 중지, `C:\ProgramData`·`AppData\Roaming`의 의심 폴더 확인.
-3. 브라우저 확장은 [#09편](https://kig2929kig.github.io/network/pc-guide-09-browser-slow-ads-cache-dns/)을 참고해 전수 점검.
+3. 브라우저 확장은 [#09편](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-09-browser-slow-ads-cache-dns/)을 참고해 전수 점검.
 
 > ⚠️ 의심 프로세스는 **삭제 전에 이름과 경로를 메모**해 두세요. 시스템 파일을 지우면 부팅이 안 될 수 있습니다. 확신이 없으면 `sfc /scannow`로 시스템 파일 무결성을 먼저 복구하세요.
 
@@ -311,7 +311,7 @@ DISM /Online /Cleanup-Image /RestoreHealth
 
 ## 📚 시리즈 이어서 보기
 
-- ◀ 이전 글: [와이파이 '연결됨, 인터넷 없음' 5분 체크리스트](https://kig2929kig.github.io/network/pc-guide-01-wifi-connected-no-internet/)
+- ◀ 이전 글: [와이파이 '연결됨, 인터넷 없음' 5분 체크리스트](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-01-wifi-connected-no-internet/)
 - ▶ 다음 글: [C드라이브 용량 부족 한 번에 정리하기](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-03-c-drive-space-cleanup/)
 - 🗂 전체 시리즈: #01부터 #10까지 순서대로 이어집니다.
 

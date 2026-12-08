@@ -8,7 +8,7 @@ tags: [컴퓨터 문제해결, 트러블슈팅]
 excerpt: "블루스크린은 고장이 아니라 윈도우가 남긴 진단서입니다. 화면의 중지 코드를 읽고, 미니덤프를 BlueScreenView·WinDbg로 분석해 범인 드라이버와 하드웨어를 찾아내는 순서, 그리고 부팅이 반복되는 상황의 탈출법까지 정리했습니다."
 ---
 
-> 📚 **컴퓨터 해결백과 시리즈 #05** · 이전 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/network/pc-guide-04-dns-server-not-responding/) · 다음 글: [블루투스 이어폰·마우스 연결 끊김 완벽 해결 가이드](https://kig2929kig.github.io/network/pc-guide-06-bluetooth-audio-disconnect/)
+> 📚 **컴퓨터 해결백과 시리즈 #05** · 이전 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-04-dns-server-not-responding/) · 다음 글: [블루투스 이어폰·마우스 연결 끊김 완벽 해결 가이드](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-06-bluetooth-audio-disconnect/)
 
 갑자기 화면이 파랗게 변하고, 슬픈 표정의 이모티콘과 함께 **`:(`** 그리고 아래쪽에 **`중지 코드: IRQL_NOT_LESS_OR_EQUAL`** 같은 문장이 뜹니다. 5초 뒤 컴퓨터가 스스로 재부팅됩니다. 다시 켜 보면 멀쩡합니다. 그리고 일주일 뒤 또 그럽니다.
 
@@ -295,8 +295,8 @@ verifier
 
 ## 📚 시리즈 이어서 보기
 
-- ◀ 이전 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/network/pc-guide-04-dns-server-not-responding/)
-- ▶ 다음 글: [블루투스 이어폰·마우스 연결 끊김·소리 안 남 완벽 해결 가이드](https://kig2929kig.github.io/network/pc-guide-06-bluetooth-audio-disconnect/)
+- ◀ 이전 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-04-dns-server-not-responding/)
+- ▶ 다음 글: [블루투스 이어폰·마우스 연결 끊김·소리 안 남 완벽 해결 가이드](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-06-bluetooth-audio-disconnect/)
 - 🗂 전체 시리즈: #01부터 #10까지 순서대로 이어집니다.
 
 블루스크린 없는 나날 되세요! 💙

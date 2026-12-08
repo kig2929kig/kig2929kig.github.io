@@ -3,12 +3,14 @@ layout: single
 title: "[컴퓨터 해결백과 #08] '포트가 이미 사용 중입니다' — 점유 프로세스 찾아 종료하기"
 classes: wide
 toc: true
-categories: [Network]
+categories: ["CS & 자료구조"]
 tags: [컴퓨터 문제해결, 개발 환경]
+redirect_from:
+  - "/network/pc-guide-08-port-already-in-use/"
 excerpt: "EADDRINUSE, 10048, 'Port 8080 was already in use'는 모두 같은 뜻입니다. netstat과 Get-NetTCPConnection으로 점유 프로세스를 찾아 안전하게 종료하는 법, PID 4·Hyper-V 예약 포트처럼 함부로 죽일 수 없는 경우의 해결법까지 정리했습니다."
 ---
 
-> 📚 **컴퓨터 해결백과 시리즈 #08** · 이전 글: [한글(UTF-8) 파일·웹페이지 글자 깨짐 원인 3가지](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-07-utf8-encoding-garbled/) · 다음 글: [크롬·엣지가 느려지고 광고창이 뜰 때](https://kig2929kig.github.io/network/pc-guide-09-browser-slow-ads-cache-dns/)
+> 📚 **컴퓨터 해결백과 시리즈 #08** · 이전 글: [한글(UTF-8) 파일·웹페이지 글자 깨짐 원인 3가지](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-07-utf8-encoding-garbled/) · 다음 글: [크롬·엣지가 느려지고 광고창이 뜰 때](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-09-browser-slow-ads-cache-dns/)
 
 ```
 Error: listen EADDRINUSE: address already in use :::3000
@@ -358,7 +360,7 @@ PID 0은 유휴 프로세스이며, `TIME_WAIT` 같은 커널 상태에서 표�
 ## 📚 시리즈 이어서 보기
 
 - ◀ 이전 글: [한글(UTF-8) 파일·웹페이지 글자 깨짐 원인 3가지](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-07-utf8-encoding-garbled/)
-- ▶ 다음 글: [크롬·엣지 브라우저가 느려지고 광고창이 뜰 때](https://kig2929kig.github.io/network/pc-guide-09-browser-slow-ads-cache-dns/)
+- ▶ 다음 글: [크롬·엣지 브라우저가 느려지고 광고창이 뜰 때](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-09-browser-slow-ads-cache-dns/)
 - 🗂 전체 시리즈: #01부터 #10까지 순서대로 이어집니다.
 
 막힘없는 개발 환경 되세요! 🔌

@@ -3,12 +3,14 @@ layout: single
 title: "[컴퓨터 해결백과 #09] 크롬·엣지가 느려지고 광고창이 뜰 때 점검 순서"
 classes: wide
 toc: true
-categories: [Network]
+categories: ["CS & 자료구조"]
 tags: [컴퓨터 문제해결, 네트워크]
+redirect_from:
+  - "/network/pc-guide-09-browser-slow-ads-cache-dns/"
 excerpt: "브라우저가 느려지고 광고창·팝업이 뜨는 원인은 대개 악성 확장 프로그램, 알림 허용 스팸, 캐시 비대, DNS 중 하나입니다. 시크릿 모드로 3분 만에 범인을 가려내고, 확장·알림·검색엔진·캐시를 순서대로 정리하는 방법입니다."
 ---
 
-> 📚 **컴퓨터 해결백과 시리즈 #09** · 이전 글: ["포트가 이미 사용 중입니다" 오류 해결](https://kig2929kig.github.io/network/pc-guide-08-port-already-in-use/) · 다음 글: [윈도우 업데이트 후 소리·마이크·프린터가 안 될 때](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-10-windows-update-driver-audio-printing/)
+> 📚 **컴퓨터 해결백과 시리즈 #09** · 이전 글: ["포트가 이미 사용 중입니다" 오류 해결](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-08-port-already-in-use/) · 다음 글: [윈도우 업데이트 후 소리·마이크·프린터가 안 될 때](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-10-windows-update-driver-audio-printing/)
 
 크롬을 켜면 **새 탭에 낯선 광고**가 뜨고, 검색을 하면 **엉뚱한 검색 사이트**로 갑니다. 페이지 로딩이 눈에 띄게 느려지고, 팬이 돌고, 어느새 **광고 팝업 창**이 화면 구석에 나타납니다.
 
@@ -158,7 +160,7 @@ netsh winhttp show proxy
 - 엣지: `edge://net-internals/#dns`
 - 윈도우: `ipconfig /flushdns`
 
-DNS 서버 자체가 느리면 페이지마다 수백 ms가 붙습니다. `1.1.1.1`로 바꾸는 방법은 [#04편](https://kig2929kig.github.io/network/pc-guide-04-dns-server-not-responding/)을 참고하세요.
+DNS 서버 자체가 느리면 페이지마다 수백 ms가 붙습니다. `1.1.1.1`로 바꾸는 방법은 [#04편](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-04-dns-server-not-responding/)을 참고하세요.
 
 ### 보안 DNS(DoH) 비교
 
@@ -297,7 +299,7 @@ Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location
 
 ## 📚 시리즈 이어서 보기
 
-- ◀ 이전 글: ["포트가 이미 사용 중입니다" 오류: 누가 포트를 쓰는지 찾고 종료하기](https://kig2929kig.github.io/network/pc-guide-08-port-already-in-use/)
+- ◀ 이전 글: ["포트가 이미 사용 중입니다" 오류: 누가 포트를 쓰는지 찾고 종료하기](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-08-port-already-in-use/)
 - ▶ 다음 글: [윈도우 업데이트 후 소리·마이크·프린터가 안 될 때 드라이버 복구 순서](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-10-windows-update-driver-audio-printing/)
 - 🗂 전체 시리즈: #01부터 #10까지 순서대로 이어집니다.
 

@@ -8,7 +8,7 @@ tags: [컴퓨터 문제해결, 트러블슈팅]
 excerpt: "윈도우 업데이트 직후 소리·마이크·프린터가 멈췄다면 원인은 대개 드라이버 교체입니다. 드라이버 롤백, 업데이트 제거, 제조사 드라이버 재설치, 스풀러 복구까지 피해를 최소화하는 순서를 정리했습니다."
 ---
 
-> 📚 **컴퓨터 해결백과 시리즈 #10** · 이전 글: [크롬·엣지 브라우저가 느려지고 광고창이 뜰 때](https://kig2929kig.github.io/network/pc-guide-09-browser-slow-ads-cache-dns/)
+> 📚 **컴퓨터 해결백과 시리즈 #10** · 이전 글: [크롬·엣지 브라우저가 느려지고 광고창이 뜰 때](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-09-browser-slow-ads-cache-dns/)
 
 윈도우 업데이트가 "재부팅하여 완료"를 요청했고, 재부팅 후 돌아왔더니 **스피커 아이콘에 빨간 X**가 붙어 있습니다. 마이크는 아예 인식되지 않고, 프린터는 **"오프라인"** 으로 굳어 있습니다. 업데이트 전까지 멀쩡했는데 말이죠.
 
@@ -318,7 +318,7 @@ sfc /scannow
 스풀러 → 포트 → 드라이버 순서로 확인하세요. 네트워크 프린터라면 **프린터의 IP가 바뀌었는지** 먼저 봅니다. 공유기에서 DHCP 임대가 갱신되면 예전 IP로 인쇄를 시도해 실패합니다. 프린터에 **고정 IP**를 지정하면 재발하지 않습니다.
 
 **Q. 마이크는 되는데 소리가 안 납니다(또는 반대).**
-블루투스 이어폰이라면 [#06편](https://kig2929kig.github.io/network/pc-guide-06-bluetooth-audio-disconnect/)의 **핸즈프리 프로필** 문제일 가능성이 큽니다. 유선·내장 장치라면 기본 장치 설정을 확인하세요.
+블루투스 이어폰이라면 [#06편](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-06-bluetooth-audio-disconnect/)의 **핸즈프리 프로필** 문제일 가능성이 큽니다. 유선·내장 장치라면 기본 장치 설정을 확인하세요.
 
 **Q. 업데이트를 제거했는데 다시 설치됩니다.**
 윈도우 업데이트가 자동으로 재설치합니다. **업데이트 일시 중지**를 설정하고, 필요하면 "숨기기" 도구(`wushowhide.diagcab`)로 특정 업데이트를 숨깁니다. 다만 보안 패치를 영구히 숨기는 것은 권장하지 않습니다.
@@ -342,7 +342,7 @@ sfc /scannow
 
 ## 📚 시리즈 이어서 보기
 
-- ◀ 이전 글: [크롬·엣지 브라우저가 느려지고 광고창이 뜰 때](https://kig2929kig.github.io/network/pc-guide-09-browser-slow-ads-cache-dns/)
-- 🗂 전체 시리즈: [#01 와이파이 '연결됨, 인터넷 없음'](https://kig2929kig.github.io/network/pc-guide-01-wifi-connected-no-internet/)부터 #10까지 순서대로 이어집니다.
+- ◀ 이전 글: [크롬·엣지 브라우저가 느려지고 광고창이 뜰 때](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-09-browser-slow-ads-cache-dns/)
+- 🗂 전체 시리즈: [#01 와이파이 '연결됨, 인터넷 없음'](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-01-wifi-connected-no-internet/)부터 #10까지 순서대로 이어집니다.
 
 이것으로 컴퓨터 해결백과 10편을 마칩니다. 필요할 때 다시 찾아볼 수 있도록 즐겨찾기에 남겨두세요! 🖥️

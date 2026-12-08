@@ -3,8 +3,10 @@ layout: single
 title: "[컴퓨터 해결백과 #01] 와이파이 '연결됨, 인터넷 없음' 5분 안에 해결하는 체크리스트"
 classes: wide
 toc: true
-categories: [Network]
+categories: ["CS & 자료구조"]
 tags: [컴퓨터 문제해결, 네트워크]
+redirect_from:
+  - "/network/pc-guide-01-wifi-connected-no-internet/"
 excerpt: "와이파이에 '연결됨, 인터넷 없음'이 뜨면 무선은 잡혔지만 그 뒤 구간이 끊긴 것입니다. ipconfig와 ping 세 줄로 원인 구간을 5분 안에 찾아내고, DHCP 갱신부터 DNS 지정·프로토콜 리셋까지 순서대로 고치는 체크리스트입니다."
 ---
 
@@ -57,7 +59,7 @@ ping google.com
 | 게이트웨이 ping | `8.8.8.8` ping | `google.com` ping | 끊긴 구간 | 바로 갈 곳 |
 |---|---|---|---|---|
 | 성공 | 성공 | 성공 | 없음 (일시적 끊김) | 7단계 공유기/드라이버 점검 |
-| 성공 | 성공 | **실패** | **DNS** | 5단계 DNS 지정, [#04편](https://kig2929kig.github.io/network/pc-guide-04-dns-server-not-responding/) |
+| 성공 | 성공 | **실패** | **DNS** | 5단계 DNS 지정, [#04편](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-04-dns-server-not-responding/) |
 | 성공 | **실패** | 실패 | **공유기 WAN / ISP** | 6단계 공유기 재부팅, 통신사 확인 |
 | **실패** | 실패 | 실패 | **PC↔공유기 (IP·DHCP·무선)** | 3~4단계 |
 | `대상 호스트에 연결할 수 없습니다` + `169.254.x.x` | 실패 | 실패 | **DHCP 실패(APIPA)** | 3단계 DHCP 갱신 |
@@ -251,6 +253,6 @@ PC는 정상이고 공유기 쪽 문제입니다. 6단계(재부팅·채널·밴
 
 - ▶ 다음 글: [컴퓨터가 갑자기 느려졌을 때: 작업 관리자 CPU·디스크 100% 원인 7가지](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-02-computer-slow-cpu-disk-100/)
 - 🗂 전체 시리즈: 이 글(#01)부터 #10까지 순서대로 이어집니다.
-- 🔗 함께 보면 좋은 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/network/pc-guide-04-dns-server-not-responding/)
+- 🔗 함께 보면 좋은 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-04-dns-server-not-responding/)
 
 오늘도 끊김 없는 하루 되세요! 😊

@@ -3,8 +3,10 @@ layout: single
 title: "[컴퓨터 해결백과 #04] DNS 서버가 응답하지 않습니다: 인터넷 갑자기 안 될 때 CMD 3줄 복구법"
 classes: wide
 toc: true
-categories: [Network]
+categories: ["CS & 자료구조"]
 tags: [컴퓨터 문제해결, 네트워크]
+redirect_from:
+  - "/network/pc-guide-04-dns-server-not-responding/"
 excerpt: "인터넷은 살아 있는데 'DNS 서버가 응답하지 않습니다'나 'DNS_PROBE_FINISHED_NO_INTERNET'이 뜬다면 이름 풀이만 죽은 상태입니다. CMD 세 줄과 DNS 서버 교체로 5분 안에 복구하는 방법, 그리고 진짜 원인을 구분하는 ping·nslookup 진단법을 정리했습니다."
 ---
 
@@ -74,7 +76,7 @@ nslookup google.com 1.1.1.1
 | 결과 | 의미 | 조치 |
 |---|---|---|
 | `8.8.8.8` 성공, `google.com` 실패 | **DNS만 문제** (가장 흔함) | 4~6단계 |
-| 둘 다 실패 | 회선·공유기 문제 | [#01편](https://kig2929kig.github.io/network/pc-guide-01-wifi-connected-no-internet/) 6단계 |
+| 둘 다 실패 | 회선·공유기 문제 | [#01편](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-01-wifi-connected-no-internet/) 6단계 |
 | `nslookup`은 실패, `nslookup ... 1.1.1.1`은 성공 | **설정된 DNS 서버가 죽음** | 4단계에서 DNS 교체 |
 | 둘 다 성공인데 브라우저만 실패 | 브라우저 캐시·DoH | 7단계 |
 
@@ -235,7 +237,7 @@ PC마다 DNS를 바꾸는 대신 공유기에서 한 번에 바꾸면 모든 기
 | 특정 사이트만 안 열림 | hosts, 공유기 차단, DoH | 5단계 (2)(6), 7단계 |
 | VPN 끈 뒤로 계속 실패 | 가상 어댑터·프록시 | 5단계 (1) |
 | 호텔·카페 와이파이만 실패 | 캡티브 포털 | 5단계 (5) |
-| 재부팅하면 잠깐 되다 실패 | DNS Client 서비스, DHCP | 5단계 (3), [#01편](https://kig2929kig.github.io/network/pc-guide-01-wifi-connected-no-internet/) |
+| 재부팅하면 잠깐 되다 실패 | DNS Client 서비스, DHCP | 5단계 (3), [#01편](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-01-wifi-connected-no-internet/) |
 | `nslookup`은 되는데 브라우저만 | DoH, 확장 프로그램 | 7단계 |
 
 ---

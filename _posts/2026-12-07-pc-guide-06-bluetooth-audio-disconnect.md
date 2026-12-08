@@ -3,8 +3,10 @@ layout: single
 title: "[컴퓨터 해결백과 #06] 블루투스 이어폰·마우스 연결 끊김·소리 안 남 완벽 해결 가이드"
 classes: wide
 toc: true
-categories: [Network]
+categories: ["CS & 자료구조"]
 tags: [컴퓨터 문제해결, 트러블슈팅]
+redirect_from:
+  - "/network/pc-guide-06-bluetooth-audio-disconnect/"
 excerpt: "블루투스가 '연결됨'인데 소리가 안 나거나, 3초마다 끊기거나, 마우스가 튀는 문제는 대부분 절전 설정·2.4GHz 간섭·핸즈프리 프로필 중 하나입니다. 출력 장치 확인부터 서비스 재시작, 드라이버 재설치, 간섭 회피까지 순서대로 정리했습니다."
 ---
 

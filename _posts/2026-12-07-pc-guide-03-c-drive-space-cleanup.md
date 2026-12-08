@@ -8,7 +8,7 @@ tags: [컴퓨터 문제해결, 트러블슈팅]
 excerpt: "C드라이브가 빨간색이 됐는데 어디서 용량이 줄었는지 모르겠다면, 60GB를 숨은 파일이 먹고 있을 수 있습니다. 안전하게 지워도 되는 폴더와 절대 건드리면 안 되는 파일을 구분하고, 디스크 정리·저장 공간 센스·WSL/Docker 정리까지 순서대로 정리했습니다."
 ---
 
-> 📚 **컴퓨터 해결백과 시리즈 #03** · 이전 글: [컴퓨터가 갑자기 느려졌을 때: CPU·디스크 100% 원인 7가지](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-02-computer-slow-cpu-disk-100/) · 다음 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/network/pc-guide-04-dns-server-not-responding/)
+> 📚 **컴퓨터 해결백과 시리즈 #03** · 이전 글: [컴퓨터가 갑자기 느려졌을 때: CPU·디스크 100% 원인 7가지](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-02-computer-slow-cpu-disk-100/) · 다음 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-04-dns-server-not-responding/)
 
 "저장 공간이 부족합니다" 창이 뜨고, 탐색기의 C드라이브가 빨간 막대가 됐습니다. 다운로드 폴더를 조금 지워 봐도 몇 GB 줄 뿐이고, 며칠 지나면 다시 빨개집니다.
 
@@ -356,7 +356,7 @@ C드라이브 정리의 핵심은 "무엇을 지울까"가 아니라 **"무엇�
 ## 📚 시리즈 이어서 보기
 
 - ◀ 이전 글: [컴퓨터가 갑자기 느려졌을 때: CPU·디스크 100% 원인 7가지](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-02-computer-slow-cpu-disk-100/)
-- ▶ 다음 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/network/pc-guide-04-dns-server-not-responding/)
+- ▶ 다음 글: [DNS 서버가 응답하지 않습니다: CMD 3줄 복구법](https://kig2929kig.github.io/cs%20&%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0/pc-guide-04-dns-server-not-responding/)
 - 🗂 전체 시리즈: #01부터 #10까지 순서대로 이어집니다.
 
 깔끔한 드라이브로 쾌적한 하루 되세요! 😊
