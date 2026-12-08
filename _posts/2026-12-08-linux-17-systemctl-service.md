@@ -265,7 +265,7 @@ systemctl list-unit-files --type=service | grep ssh
 ```
 
 ```text
-systemctl의 출력 → 파이프(|) → grep으로 ssh 검색
+systemctl의 출력 → 파이프 → grep으로 ssh 검색
 ```
 
 이전 시간에 배운 명령어가 다시 등장했습니다. 명령어는 하나씩 따로 존재하는 것이 아니라 서로 연결해서 사용할 수 있습니다([#10 파이프 편](/linux/linux-10-pipe-grep/)).

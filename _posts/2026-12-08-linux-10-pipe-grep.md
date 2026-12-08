@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "[Linux #10] 파이프(|) 사용법 — 명령어를 이어 붙이는 마법"
-excerpt: "리눅스 명령어를 조합의 세계로 바꿔주는 파이프(|) 기초. dmesg | grep usb, ps -ef | grep python, journalctl | grep error | tail처럼 출력→선택→요약으로 이어 붙이는 법과 > 리다이렉션과의 차이, 여러 개 연결하는 요령을 정리했습니다."
+title: "[Linux #10] 파이프(Pipe) 사용법 — 명령어를 이어 붙이는 마법"
+excerpt: "리눅스 명령어를 조합의 세계로 바꿔주는 파이프(Pipe) 기초. dmesg와 grep, ps와 grep, journalctl과 grep과 tail을 잇는 방법과 > 리다이렉션과의 차이, 여러 개 연결하는 요령을 정리했습니다."
 classes: wide
 toc: true
 toc_sticky: true
@@ -11,9 +11,9 @@ tags: [리눅스, 리눅스 명령어, 트러블슈팅]
 ---
 
 > 🐧 **리눅스 명령어 시리즈 (전 23편)**
-> **10편 · 파이프(|)** · [← 9편 grep](/linux/linux-09-grep/) · [시리즈 전체 보기](/categories/#linux) · [11편 chmod 기초 →](/linux/linux-11-chmod-basics/)
+> **10편 · 파이프** · [← 9편 grep](/linux/linux-09-grep/) · [시리즈 전체 보기](/categories/#linux) · [11편 chmod 기초 →](/linux/linux-11-chmod-basics/)
 
-![명령어를 이어 붙이는 마법 파이프(|) 표지](/assets/images/linux-series/10-01-cover.jpg)
+![명령어를 이어 붙이는 마법, 파이프 표지](/assets/images/linux-series/10-01-cover.jpg)
 
 *명령어 하나를 외우는 단계에서, 명령어를 연결하는 단계로.*
 
@@ -59,7 +59,7 @@ dmesg
 
 *앞 명령어가 쏟아낸 결과를, 뒤 명령어가 받아서 정리합니다.*
 
-## 🚰 파이프(|)란?
+## 🚰 파이프란?
 
 파이프는 **앞 명령어가 만든 결과를 뒤 명령어에게 전달하는 기호**입니다. 구조는 아주 간단합니다.
 
@@ -169,7 +169,7 @@ kig2929kig@raspberry3:~/LinuxStudy $ ls | wc -l
 6
 ```
 
-![ls | wc -l 실행 결과](/assets/images/linux-series/10-04-wc-count.jpg)
+![ls와 wc -l을 연결한 실행 결과](/assets/images/linux-series/10-04-wc-count.jpg)
 
 *폴더에 항목이 몇 개 있는지 한 번에 셀 수 있습니다.*
 
@@ -289,4 +289,4 @@ journalctl | grep -i error | tail
 ---
 
 > 🐧 **리눅스 명령어 시리즈 (전 23편)**
-> **10편 · 파이프(|)** · [← 9편 grep](/linux/linux-09-grep/) · [시리즈 전체 보기](/categories/#linux) · [11편 chmod 기초 →](/linux/linux-11-chmod-basics/)
+> **10편 · 파이프** · [← 9편 grep](/linux/linux-09-grep/) · [시리즈 전체 보기](/categories/#linux) · [11편 chmod 기초 →](/linux/linux-11-chmod-basics/)

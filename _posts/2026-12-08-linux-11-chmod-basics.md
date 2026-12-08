@@ -11,7 +11,7 @@ tags: [리눅스, 리눅스 명령어, 보안]
 ---
 
 > 🐧 **리눅스 명령어 시리즈 (전 23편)**
-> **11편 · chmod 기초** · [← 10편 파이프(|)](/linux/linux-10-pipe-grep/) · [시리즈 전체 보기](/categories/#linux) · [12편 chmod 숫자 권한 →](/linux/linux-12-chmod-numbers/)
+> **11편 · chmod 기초** · [← 10편 파이프](/linux/linux-10-pipe-grep/) · [시리즈 전체 보기](/categories/#linux) · [12편 chmod 숫자 권한 →](/linux/linux-12-chmod-numbers/)
 
 ![chmod로 권한을 이해하는 표지](/assets/images/linux-series/11-01-cover.jpg)
 
@@ -221,4 +221,4 @@ chmod 777 파일명
 ---
 
 > 🐧 **리눅스 명령어 시리즈 (전 23편)**
-> **11편 · chmod 기초** · [← 10편 파이프(|)](/linux/linux-10-pipe-grep/) · [시리즈 전체 보기](/categories/#linux) · [12편 chmod 숫자 권한 →](/linux/linux-12-chmod-numbers/)
+> **11편 · chmod 기초** · [← 10편 파이프](/linux/linux-10-pipe-grep/) · [시리즈 전체 보기](/categories/#linux) · [12편 chmod 숫자 권한 →](/linux/linux-12-chmod-numbers/)
