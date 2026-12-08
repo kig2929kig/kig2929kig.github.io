@@ -86,6 +86,10 @@ SELECT * FROM scores WHERE score > (SELECT AVG(score) FROM scores);
 
 평균을 따로 계산해서 상수로 넣은 것과 같은 결과입니다. 하지만 **평균이 바뀌어도 SQL을 고칠 필요가 없다**는 점이 다릅니다. 이게 서브쿼리의 가장 큰 장점입니다.
 
+![WHERE score > (SELECT AVG(score) FROM scores) 실행 결과](/assets/images/sql-practice/10-subquery-above-avg.png)
+
+*괄호 안의 서브쿼리가 먼저 실행되어 평균을 구하고, 그 값을 기준으로 바깥 쿼리가 점수를 걸러 냅니다. 결과는 4행입니다. `id` 2·4·5·7번이 평균보다 높은 성적이고, 나머지 4건(85·88·88·80)은 걸러졌습니다. `WHERE` 절에 숫자 하나를 쓰는 자리에 **쿼리를 통째로** 넣었다고 생각하면 됩니다.*
+
 ---
 
 ## 2. 서브쿼리가 돌려주는 값의 종류
@@ -242,6 +246,14 @@ WHERE id IN (
 
 결과는 두 방식 모두 `김부장, 혼이, 리눅스`로 같습니다. 차이는 이렇습니다.
 
+![JOIN 방식으로 SQL 과목을 들은 학생을 조회한 화면](/assets/images/sql-practice/10-same-result-join.png)
+
+*`JOIN` 방식입니다. 세 테이블을 붙인 뒤 `WHERE sub.subject_name = 'SQL'`로 과목을 걸렀습니다. 결과는 3행입니다. 성적이 8건인데도 3행만 나온 것은 `SQL`을 들은 학생이 세 명뿐이기 때문입니다.*
+
+![서브쿼리 방식으로 같은 학생을 조회한 화면](/assets/images/sql-practice/10-same-result-subquery.png)
+
+*똑같은 질문을 서브쿼리로 푼 화면입니다. 안쪽부터 `SQL`의 `id`를 찾고 → 그 과목을 들은 `student_id`를 모으고 → 그 번호에 속한 학생을 골랐습니다. **결과는 위 JOIN과 완전히 같은 3행**입니다. 문제는 같고 푸는 방법이 다를 뿐입니다.*
+
 | 관점 | JOIN | 서브쿼리 |
 |---|---|---|
 | 읽는 방향 | 왼쪽에서 오른쪽으로 표를 붙여 감 | 안쪽에서 바깥쪽으로 좁혀 감 |
@@ -278,6 +290,10 @@ ORDER BY sc.score DESC;
 | 김부장 | 90 |
 
 "전체 평균"처럼 **한 값만 필요한 경우**는 서브쿼리가 훨씬 읽기 쉽습니다. 굳이 표를 하나 더 붙일 이유가 없습니다.
+
+![JOIN과 서브쿼리를 함께 써서 평균보다 높은 성적을 조회한 화면](/assets/images/sql-practice/10-join-with-subquery.png)
+
+*학생 이름을 붙이는 데는 `JOIN`을, 평균보다 큰지 비교하는 데는 서브쿼리를 썼습니다. 결과는 `김부장 Linux 90`, `혼이 SQL 95`, `혼이 Java 92`, `리눅스 Linux 92` 4행입니다. JOIN과 서브쿼리는 양자택일이 아니라는 점을 보여 줍니다.*
 
 ---
 

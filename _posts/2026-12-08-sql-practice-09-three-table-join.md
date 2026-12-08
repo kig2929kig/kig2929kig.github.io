@@ -86,6 +86,10 @@ CREATE TABLE scores (
 2. `subjects.subject_name`에 `UNIQUE`를 붙였습니다. 같은 과목명이 두 번 등록되지 않습니다.
 3. 삭제 순서는 `scores → subjects → students`입니다. 자식이 먼저입니다.
 
+![세 테이블의 구조를 DESC로 확인한 화면](/assets/images/sql-practice/09-three-tables-desc.png)
+
+*`DESC`로 세 테이블을 차례로 확인한 화면입니다. `subjects.subject_name`의 `Key`가 **UNI**인 것(중복 금지)과, `scores`의 `student_id`·`subject_id`가 **MUL**인 것을 눈여겨보세요. `MUL`은 “여러 행이 같은 값을 가질 수 있는 컬럼”, 즉 외래키가 걸린 컬럼을 뜻합니다. 기본키인 `id`가 **PRI**인 것과 대비됩니다.*
+
 ---
 
 ## 3. 데이터 넣기
@@ -130,6 +134,10 @@ INSERT INTO scores (student_id, subject_id, score) VALUES
 
 숫자만 보면 "1번 학생의 2번 과목이 90점"이라는 것만 알 수 있습니다. 사람이 읽기 좋은 형태로 바꾸려면 조인이 필요합니다.
 
+![과목 번호만 저장된 scores 테이블](/assets/images/sql-practice/09-scores-number-only.png)
+
+*성적 8건을 넣고 조회한 화면입니다. `student_id`와 `subject_id`가 모두 숫자라서, 이 표만 보고는 “누가 무슨 과목을 몇 점 받았는지”를 알 수 없습니다. 그래서 `students`와 `subjects`를 붙이는 `JOIN`이 필요합니다.*
+
 ---
 
 ## 4. JOIN 두 번 이어 붙이기
@@ -166,6 +174,10 @@ ORDER BY s.id, sub.id;
 
 **어느 표를 기준(`FROM`)으로 삼아도 결과는 같습니다.** 다만 성적 8건이 중심이므로 `scores`를 기준으로 두면 "성적 기준"이라는 의도가 드러납니다. 학생을 기준으로 두고 싶다면 `students`부터 시작해도 됩니다.
 
+![3개 테이블을 JOIN한 결과 화면](/assets/images/sql-practice/09-three-table-join.png)
+
+*`JOIN`을 두 번 이은 결과입니다. 왼쪽부터 `학생이름`(students) · `과목명`(subjects) · `점수`(scores)로, 세 테이블의 정보가 한 줄에 모였습니다. 맨 아래 `8 rows in set`은 성적 8건이 모두 짝을 찾았다는 뜻입니다. JOIN 조건 중 하나라도 빠뜨리면 이 숫자가 폭발합니다.*
+
 ```sql
 SELECT s.name, sub.subject_name, sc.score
 FROM students AS s
@@ -195,6 +207,10 @@ ORDER BY 평균 DESC;
 | SQL | 3 | 86.7 |
 
 `GROUP BY`에 `sub.id`를 넣으면 `ONLY_FULL_GROUP_BY`(6편)를 만족하면서 과목명도 쓸 수 있습니다.
+
+![과목별 평균 점수를 구한 화면](/assets/images/sql-practice/09-subject-avg.png)
+
+*`scores`와 `subjects`만 붙여 과목별 평균을 낸 화면입니다. `Java 92.0`은 응시자가 1명이라 그 학생의 점수이고, `SQL 86.7`은 3명(85·95·80)의 평균입니다. 이번에는 `students`를 붙일 필요가 없었습니다. **질문에 필요한 표만 붙이는 것**이 3개 테이블 JOIN을 다루는 요령입니다.*
 
 ### SQL 과목을 들은 학생
 

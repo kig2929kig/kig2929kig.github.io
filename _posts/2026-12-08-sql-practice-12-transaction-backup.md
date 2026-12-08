@@ -57,6 +57,10 @@ SELECT * FROM accounts;
 | 1 | 김부장 | 50000 |
 | 2 | 혼이 | 30000 |
 
+![accounts 테이블을 만들고 초기 잔액을 넣은 화면](/assets/images/sql-practice/12-accounts-init.png)
+
+*`accounts` 테이블을 만들고 두 사람의 잔액을 넣은 화면입니다. 합계는 80,000원입니다. 이 숫자를 기억해 두세요. 트랜잭션이 제대로 동작하면 이체를 여러 번 해도 **합계는 변하지 않아야** 합니다.*
+
 ## 3. 자동 커밋(autocommit)
 
 MySQL은 기본적으로 **문장 하나가 끝날 때마다 자동으로 확정**합니다. 이 설정을 자동 커밋이라고 합니다.
@@ -94,6 +98,10 @@ SELECT * FROM accounts;
 | 2 | 혼이 | 40000 |
 
 합계는 80,000원으로 그대로입니다. 문제가 없으니 확정합니다.
+
+![이체 직후의 계좌 잔액](/assets/images/sql-practice/12-transfer-committed.png)
+
+*이체 직후 `SELECT * FROM accounts;`로 확인한 화면입니다. 출금자와 입금자가 모두 `40000`이 되었고, 합계는 여전히 80,000원입니다. 두 개의 `UPDATE`가 **한 묶음으로** 적용되어 중간 상태(예: 40,000/30,000)가 보이지 않았습니다.*
 
 ```sql
 COMMIT;
@@ -141,6 +149,10 @@ SELECT * FROM accounts;
 | 2 | 혼이 | 40000 |
 
 원래대로 돌아왔습니다. 이제 **잔액 검사를 조건에 넣어** 실패를 감지하는 방식으로 다시 해 봅니다.
+
+![롤백으로 잔액이 원상복구된 화면](/assets/images/sql-practice/12-rollback-restore.png)
+
+*트랜잭션 안에서 이체를 실행한 뒤 `ROLLBACK;`을 입력한 화면입니다. 롤백 직전에는 잔액이 `35000`·`45000`으로 바뀌어 있었지만, `ROLLBACK` 후 다시 조회하니 **`40000`·`40000`으로 돌아왔습니다.** `COMMIT`을 하지 않았다면 이렇게 전부 취소할 수 있습니다.*
 
 ```sql
 START TRANSACTION;
@@ -245,6 +257,10 @@ drive.mount('/content/drive')
 ```text
 Mounted at /content/drive
 ```
+
+![코랩에서 구글 드라이브를 연결한 화면](/assets/images/sql-practice/12-drive-mounted.png)
+
+*`drive.mount('/content/drive')`가 성공하면 `Mounted at /content/drive`가 나오고, 왼쪽 파일 창에 `drive → MyDrive` 폴더가 생깁니다. 이제 `/content/drive/MyDrive`에 저장하는 파일은 런타임이 끝나도 남습니다.*
 
 백업 폴더를 만듭니다.
 

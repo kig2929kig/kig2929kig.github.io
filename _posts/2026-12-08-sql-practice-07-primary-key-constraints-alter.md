@@ -45,6 +45,10 @@ CREATE TABLE students (
 | `DELETE` 후 | 번호가 이어짐 |
 | `TRUNCATE` 후 | 1부터 다시 시작 |
 
+![AUTO_INCREMENT로 번호가 자동 부여된 students 테이블](/assets/images/sql-practice/07-auto-increment-ids.png)
+
+*이름·학년·학과만 넣었는데 `id`가 1, 2, 3, 4로 채워졌습니다. `AUTO_INCREMENT`가 행을 넣을 때마다 번호를 발급했기 때문입니다. 다음에 또 넣으면 5번이 붙습니다.*
+
 ```sql
 -- 1) 값을 직접 넣을 수는 있다
 INSERT INTO students (id, name) VALUES (100, '직접번호');
@@ -101,6 +105,10 @@ CREATE TABLE students (
 | `DEFAULT` | 값이 없을 때 자동 입력 | — |
 | `CHECK` | 조건 검사 | 3819 |
 
+![UNIQUE·DEFAULT·CHECK를 붙여 만든 테이블과 DESC 결과](/assets/images/sql-practice/07-create-table-constraints.png)
+
+*`email VARCHAR(100) UNIQUE`, `grade INT DEFAULT 1`, `score INT CHECK (score >= 0 AND score <= 100)`, `class_name ... DEFAULT '미정'`을 붙여 만든 테이블입니다. 아래 `DESC`를 보면 `email`의 `Key`에 **UNI**, `grade`와 `class_name`의 `Default`에 **1과 미정**이 찍혀 있습니다. 제약이 문법으로만 있는 게 아니라 **테이블 정의에 실제로 저장**된다는 증거입니다.*
+
 ### PRIMARY KEY와 UNIQUE의 결정적 차이: NULL
 
 ```sql
@@ -109,6 +117,10 @@ INSERT INTO students (name, email) VALUES ('학생2', NULL);
 ```
 
 **둘 다 성공합니다.** MySQL의 `UNIQUE`는 NULL을 "값이 없음"으로 보고 중복 검사에서 제외합니다. 반면 기본키는 NULL 자체를 허용하지 않습니다.
+
+![이메일이 NULL인 행 두 개가 그대로 들어간 화면](/assets/images/sql-practice/07-unique-null-email.png)
+
+*`이메일없음1`, `이메일없음2` 두 행의 `email`이 모두 `NULL`인데 입력이 거부되지 않았습니다. 같은 이메일을 두 번 넣으면 `ERROR 1062`가 나지만, NULL은 “값이 없다”로 처리되어 중복 검사 대상에서 빠집니다. 이 규칙을 모르면 “이메일은 필수”라고 설계해 놓고 빈 이메일이 들어오는 이유를 못 찾게 됩니다.*
 
 즉, `email UNIQUE`만으로는 "이메일은 반드시 있어야 하고 중복도 없어야 한다"를 보장하지 못합니다. 그럴 때는 두 제약을 함께 씁니다.
 
@@ -128,6 +140,10 @@ SELECT id, name, email, grade, score, class_name FROM students;
 | 1 | 김부장 | kim@example.com | 1 | NULL | 미정 |
 
 `grade`는 넣지 않았는데 `1`, `class_name`은 `'미정'`이 들어갔습니다. `DEFAULT` 덕분입니다. `score`는 기본값이 없어 NULL입니다.
+
+![DEFAULT로 채워진 값과 CHECK를 통과한 값을 함께 보여 주는 화면](/assets/images/sql-practice/07-default-values.png)
+
+*`class_name`을 생략한 `기분좋학생`은 `미정`, `grade`를 생략한 `널기분좋아`는 `1`이 채워졌습니다. 반대로 `정상점수`는 95점이라 `CHECK (score BETWEEN 0 AND 100)`을 통과해 그대로 저장되었습니다. `DEFAULT`는 **넣지 않은 컬럼**에만 작동하고, `CHECK`는 **넣은 값**을 검사한다는 차이가 한 화면에 보입니다.*
 
 > ⚠️ **DEFAULT가 있어도 `NOT NULL`을 대신하지 못합니다.** `name`은 `NOT NULL`이고 기본값이 없으므로, 넣지 않으면 `ERROR 1364`가 납니다. "기본값이 있으면 안전하다"는 착각은 금물입니다.
 

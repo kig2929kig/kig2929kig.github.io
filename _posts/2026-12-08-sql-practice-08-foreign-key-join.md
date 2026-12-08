@@ -76,6 +76,10 @@ CREATE TABLE scores (
 
 이 규칙을 **참조 무결성**이라고 합니다. 덕분에 "존재하지 않는 학생의 성적" 같은 유령 데이터가 생기지 않습니다.
 
+![students.id를 scores.student_id가 참조하는 관계를 그린 그림](/assets/images/sql-practice/08-foreign-key-diagram.png)
+
+*외래키를 그림으로 그리면 이렇습니다. 위쪽 `students` 테이블의 기본키 `id`(1번 김부장, 2번 혼이)를 아래 `scores` 테이블의 `student_id`가 화살표로 가리킵니다. 그래서 `student_id`에 1이나 2는 넣을 수 있지만, **존재하지 않는 3번은 넣을 수 없습니다.** 맨 아래 `다음은 불가능합니다`가 바로 그 이유입니다.*
+
 ```sql
 INSERT INTO scores (student_id, subject, score) VALUES (99, 'SQL', 90);
 ```
@@ -180,6 +184,12 @@ INSERT INTO scores (student_id, subject, score) VALUES
 ---
 
 ## 5. INNER JOIN: 양쪽에 있는 것만
+
+`scores` 테이블만 보면 이름이 없습니다. 학생 번호만 덩그러니 있지요.
+
+![학생 번호만 보이는 scores 테이블](/assets/images/sql-practice/08-scores-only-ids.png)
+
+*`scores` 테이블을 조회한 화면입니다. `student_id`가 1, 1, 2, 3으로 되어 있지만 이것이 누구인지는 이 표 안에 없습니다. `students`로 가서 1번・2번을 찾아보아야 이름을 알 수 있습니다. **JOIN은 이 번거로운 과정을 한 번에 해결하는 도구**입니다.*
 
 ```sql
 SELECT s.name, sc.subject, sc.score
@@ -294,6 +304,10 @@ ORDER BY s.id;
 | 파이썬 | NULL | NULL |
 
 `파이썬`이 나오고, 성적 칸은 NULL입니다. **왼쪽 표(`students`)는 모두 남기고, 오른쪽에 없으면 NULL로 채웁니다.**
+
+![LEFT JOIN에서 성적이 없는 학생이 NULL로 나오는 화면](/assets/images/sql-practice/08-left-join-null.png)
+
+*`LEFT JOIN`을 실행한 화면입니다. 맨 아래 `파이썬` 행이 핵심입니다. `students`에는 있지만 `scores`에는 성적이 한 건도 없어서 `과목`과 `점수`가 `NULL`로 채워졌습니다. `INNER JOIN`이었다면 이 행은 아예 사라졌을 것입니다. 그래서 “아직 성적을 입력하지 않은 학생”을 찾을 때 `LEFT JOIN`을 씁니다.*
 
 이 성질을 이용하면 "성적이 하나도 없는 학생"을 정확히 찾을 수 있습니다.
 

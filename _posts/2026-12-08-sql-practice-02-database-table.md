@@ -217,6 +217,10 @@ Query OK, 4 rows affected (0.01 sec)
 Records: 4  Duplicates: 0  Warnings: 0
 ```
 
+![한 행씩 넣는 INSERT와 여러 행을 한 번에 넣는 INSERT의 응답 차이](/assets/images/sql-practice/02-insert-single-and-multi.png)
+
+*위에서부터 한 행씩 넣은 `INSERT` 두 번, 그리고 세 행을 한 번에 넣은 `INSERT` 한 번입니다. 응답이 `1 row affected` → `1 row affected` → `3 rows affected`로 바뀌는 것만 봐도 "한 문장이 몇 개의 행을 건드렸는지"가 그대로 드러납니다. 마지막 `Records: 3`은 실제로 저장된 행 수입니다.*
+
 한 번에 여러 행을 넣으면 MySQL과의 통신이 한 번만 일어나서 훨씬 빠릅니다. 수백 건을 넣을 때는 이 방식이 기본입니다.
 
 ```sql
@@ -232,6 +236,10 @@ SELECT * FROM students;
 | 5 | 파이썬 | 1 | 프로그래밍반 | 2026-12-08 10:31:02 |
 
 `id`도 `created_at`도 넣지 않았는데 채워졌습니다. `AUTO_INCREMENT`와 `DEFAULT CURRENT_TIMESTAMP` 덕분입니다.
+
+![한글 이름을 INSERT한 뒤 SELECT로 확인한 화면](/assets/images/sql-practice/02-insert-select-check.png)
+
+*`INSERT INTO students (name, grade, class_name) VALUES ('김코딩', 1, '데이터베이스초반');`을 실행하고 전체를 조회한 화면입니다. 넣지 않은 `id`는 6번으로 자동 부여되고, `created_at`에는 입력 시각이 저절로 들어갔습니다. `컴퓨터과`·`임베디드반`·`데이터베이스초반` 같은 한글도 깨지지 않고 그대로 보입니다. `한글이 ???로 보인다면` 3절에서 만든 데이터베이스의 문자 집합(`utf8mb4`)을 확인하세요.*
 
 ---
 

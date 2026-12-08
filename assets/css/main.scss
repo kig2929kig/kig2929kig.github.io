@@ -304,6 +304,24 @@ blockquote p,
   border-radius: var(--radius-sm);
 }
 
+/* 이미지 한 장만 있는 문단은 가운데로 모으고, 바로 뒤의 이탤릭 문단을 설명글로 씁니다. */
+.page__content p > img:only-child {
+  display: block;
+  margin: 1.4em auto 0.4em;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.page__content p > em:only-child {
+  display: block;
+  margin: 0 auto 1.4em;
+  font-size: 0.86em;
+  line-height: 1.65;
+  font-style: normal;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
 .page__content a img {
   border: 0;
 }

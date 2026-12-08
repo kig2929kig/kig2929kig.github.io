@@ -161,6 +161,10 @@ Rows matched: 4  Changed: 4  Warnings: 0
 
 이름은 동명이인이 있을 수 있고, 학과명은 여러 명이 공유합니다. **정확히 한 행만 바꾸려면 기본키를 쓰세요.**
 
+![같은 이름을 가진 두 행이 조회된 화면](/assets/images/sql-practice/04-duplicate-names.png)
+
+*`WHERE name = '김부장'`으로 조회했더니 두 행이 나왔습니다. `id 1`은 3학년 컴퓨터과, `id 13`은 1학년 동명이인반입니다. 이름은 같지만 다른 사람입니다. 이 상태에서 `UPDATE students SET grade = 1 WHERE name = '김부장';`을 실행하면 **둘 다 바뀝니다.** 한 사람만 고치려면 `WHERE id = 1`처럼 기본키를 써야 합니다.*
+
 ```sql
 UPDATE students
 SET class_name = '컴퓨터공학과'
@@ -335,6 +339,10 @@ Query OK, 8 rows affected
 ### DELETE와 AUTO_INCREMENT
 
 `DELETE`로 행을 지워도 **자동 증가 번호는 되감기지 않습니다.** 마지막 번호 다음부터 이어집니다.
+
+![삭제 후 남은 행들의 id에 빈 번호가 생긴 화면](/assets/images/sql-practice/04-id-gaps-after-delete.png)
+
+*여러 행을 지우고 다시 입력한 뒤의 `students` 테이블입니다. `id`가 1, 2, 4, 10, 11, 12, 13, 14로 **중간중간 비어 있습니다.** 3·5~9번은 이미 지워진 행의 번호입니다. MySQL은 지워진 번호를 다시 쓰지 않고 그다음 번호를 새로 발급합니다. `혼이`는 2번, `리눅스`는 4번인데 그 사이 3번이 없는 것이 그 증거입니다.*
 
 ```sql
 INSERT INTO students (name, grade, class_name) VALUES ('새학생', 1, 'SQL반');

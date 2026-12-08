@@ -63,7 +63,11 @@ UPDATE students SET score = 92 WHERE name = '그룹이';
 | 10 | 정렬이 | 1 | SQL반 | NULL |
 | 11 | 제한이 | 2 | SQL반 | 84 |
 | 12 | 그룹이 | 3 | 컴퓨터과 | 92 |
-| 13 | 정보없음 | NULL | NULL | NULL |
+| 13 | 정보없음 | NULL | NULL |
+
+![score 컬럼을 추가하고 값을 넣은 students 테이블](/assets/images/sql-practice/05-score-table-null.png)
+
+*`ALTER TABLE students ADD score INT;`로 점수 칸을 만들고 값을 채운 뒤 전체를 조회한 화면입니다. `정렬이`의 `score`가 `NULL`로 보이는 것이 핵심입니다. 이 한 행이 뒤에서 `COUNT(*)`와 `COUNT(score)`를 가르고, `AVG` 값까지 바꿉니다.*
 
 ---
 
@@ -151,6 +155,10 @@ SELECT id, name FROM students LIMIT 3;
 
 이 결과는 지금은 `id` 1~3이 나올 수 있지만, 보장되지 않습니다. **`LIMIT`을 쓸 때는 `ORDER BY`를 함께 쓰는 습관**이 필요합니다.
 
+![ORDER BY id DESC LIMIT 3 실행 결과](/assets/images/sql-practice/05-order-by-limit.png)
+
+*`ORDER BY id DESC LIMIT 3;`를 실행한 화면입니다. `id`가 큰 순서대로 정렬한 뒤 **앞의 3행만** 잘라 보여 줍니다. 게시판의 "최신 글 3개"가 바로 이 모양입니다. 정렬을 빼면 `LIMIT 3`은 "아무 3개"가 되어 버립니다.*
+
 ---
 
 ## 3. OFFSET: 건너뛰고 가져오기 (페이지 나누기)
@@ -173,6 +181,10 @@ LIMIT 5 OFFSET 5;
 | 10 | 정렬이 |
 
 `OFFSET 5`는 **앞에서 5행을 건너뛰고** 그다음 5행을 가져오라는 뜻입니다.
+
+![LIMIT 3 OFFSET 3 실행 결과](/assets/images/sql-practice/05-limit-offset.png)
+
+*`ORDER BY id ASC LIMIT 3 OFFSET 3;`의 결과입니다. 정렬은 1번부터 되어 있지만, 앞의 3행(1·2·3번)을 건너뛰었기 때문에 **4·5·6번**이 나옵니다. `OFFSET`이 커질수록 시작 지점이 뒤로 밀립니다. 가운데 `3 rows in set`도 그대로 3행입니다.*
 
 ### 페이지 번호로 계산하기
 

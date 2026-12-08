@@ -83,6 +83,14 @@ categories (분류)                 habitats (서식지)
 
 `creature_traits`는 생물과 특징의 **다대다 관계를 푸는 연결 테이블**입니다. 생물 하나에 특징이 여러 개, 특징 하나가 여러 생물에 붙을 수 있기 때문입니다.
 
+![categories·creatures·habitats의 외래키 관계를 그린 그림](/assets/images/sql-practice/13-erd-fk.png)
+
+*가운데 `creatures`를 기준으로 양쪽이 `1 : N`으로 연결됩니다. 분류 1개에 여러 생물이, 서식지 1개에 여러 생물이 속합니다. `creatures.category_id`와 `habitat_id`가 `FK`(외래키)라는 점, 그리고 `category_name`·`habitat_name`이 `UNIQUE`라는 점을 눈여겨보세요. 맨 아래 예시처럼 “몽실토끼는 포유류이고, 숲에 사는 생물”이라고 읽히는 것이 목표입니다.*
+
+![creatures·creature_traits·traits의 다대다 관계를 그린 그림](/assets/images/sql-practice/13-erd-many-to-many.png)
+
+*생물과 특징은 서로 직접 연결되지 않습니다. **가운데 `creature_traits`가 다리 역할**을 합니다. 생물 1개에 여러 특징이, 특징 1개가 여러 생물에 붙을 수 있기 때문입니다. 예시의 `몽실토끼(id 1)`는 `trait_id 2`를 통해 `빠름`이라는 특징을 가집니다. 이 구조를 이해하면 §6의 3중 JOIN이 자연스럽게 읽힙니다.*
+
 ---
 
 ## 3. 설계 결정 세 가지
@@ -340,6 +348,10 @@ ORDER BY c.id;
 
 숫자로 저장했던 `category_id`, `habitat_id`가 사람이 읽는 이름으로 바뀌었습니다. **외래키 + JOIN이 실제로 값을 만드는 순간**입니다.
 
+![생물·분류·서식지를 JOIN한 도감 조회 결과](/assets/images/sql-practice/13-join-creature-habitat.png)
+
+*`creatures`에 `categories`와 `habitats`를 붙인 결과입니다. 6마리가 모두 나오고, `분류`와 `서식지`가 포유류·숲·전설 같은 **사람이 읽는 말**로 채워졌습니다. `category_id`·`habitat_id`를 하나라도 JOIN에서 빼먹으면 이 컬럼들은 나오지 않습니다.*
+
 ### 생물 + 특징
 
 ```sql
@@ -365,6 +377,10 @@ ORDER BY c.id, t.id;
 | 밤하늘부엉이 | 온순함 |
 
 한 생물이 여러 행으로 나오는 것이 정상입니다. 1:N 관계를 펼치면 그렇습니다. 한 줄로 모으고 싶다면 `GROUP_CONCAT`을 씁니다.
+
+![생물과 특징을 연결 테이블로 JOIN한 결과](/assets/images/sql-practice/13-join-traits.png)
+
+*`creatures` → `creature_traits` → `traits`로 이어 붙인 결과입니다. `몽실토끼`가 `순함`·`빠름` 두 행으로 나오는 것처럼, 한 생물이 특징 수만큼 행을 반복합니다. 11행이 나온 것은 생물 6마리에 붙은 특징이 모두 11개이기 때문입니다.*
 
 ```sql
 SELECT c.name AS 생물이름,

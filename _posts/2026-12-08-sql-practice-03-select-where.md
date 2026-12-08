@@ -59,6 +59,10 @@ SELECT * FROM students;
 
 `*`는 모든 컬럼을 뜻합니다. 연습할 때는 편하지만, 실무에서는 **필요한 컬럼만 적는 것**이 좋습니다.
 
+![students 테이블 전체를 조회한 화면](/assets/images/sql-practice/03-select-all-students.png)
+
+*`SELECT id, name, grade, class_name FROM students;`를 실행한 화면입니다. 위쪽 `mysql>` 프롬프트에 내가 쓴 명령이, 그 아래에 결과 표가 이어집니다. 마지막 줄 `5 rows in set (0.00 sec)`은 "5개 행을 찾았고 0.00초 걸렸다"는 뜻입니다. 결과 표에서 **세로줄은 컬럼, 가로줄은 행**이라고 생각하면 읽기 쉽습니다.*
+
 - 네트워크로 옮기는 데이터가 줄어 빠릅니다.
 - 컬럼 순서가 바뀌어도 프로그램이 깨지지 않습니다.
 - `TEXT`나 `BLOB`(이미지) 컬럼이 섞여 있으면 `*`는 특히 위험합니다.
@@ -132,6 +136,10 @@ WHERE grade = 3;
 ```sql
 SELECT * FROM students WHERE class_name = '컴퓨터과';
 ```
+
+![WHERE name = '김부장' 조건으로 한 행만 조회한 화면](/assets/images/sql-practice/03-where-single-row.png)
+
+*`WHERE name = '김부장'`을 붙였더니 결과가 5행에서 1행으로 줄었습니다. 맨 아래 `1 row in set`이 그 증거입니다. `WHERE`는 "표 전체를 보여 주는 명령"이 아니라 **행을 걸러 내는 체**라는 점을 이 한 장이 잘 보여 줍니다.*
 
 ---
 

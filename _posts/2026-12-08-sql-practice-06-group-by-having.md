@@ -102,6 +102,10 @@ ORDER BY grade;
 2. **평균은 점수가 있는 행만으로 계산합니다.** 1학년 평균 89.0은 `(90+95+82)÷3`입니다.
 3. **NULL 그룹**이 따로 생깁니다. 학년이 비어 있는 정보없음 1명이 `grade = NULL` 그룹으로 묶였습니다. 집계할 값이 없으니 결과도 NULL입니다.
 
+![학과별 COUNT(*)와 COUNT(score)를 나란히 비교한 화면](/assets/images/sql-practice/06-count-star-vs-count-col.png)
+
+*`COUNT(*) AS 전체학생수, COUNT(score) AS 점수입력수`를 학과별로 계산한 화면입니다. 대부분의 학과는 두 숫자가 같지만, 맨 아래 **SQL반만 2 / 1**로 다릅니다. 점수가 비어 있는 학생이 한 명 있다는 뜻입니다. 이 두 숫자가 벌어지는 곳을 찾으면 "입력이 빠진 데이터"가 바로 드러납니다.*
+
 > 💡 `GROUP BY grade`의 결과는 학년 순으로 나오지 않을 수 있습니다. **순서를 원하면 `ORDER BY`를 붙이세요.**
 
 ---
@@ -128,6 +132,10 @@ ORDER BY 인원 DESC, class_name;
 
 학과별 평균도 같은 방식입니다.
 
+![학과별 인원을 센 화면](/assets/images/sql-practice/06-group-by-class-count.png)
+
+*`SELECT class_name, COUNT(*) AS 학생수 FROM students GROUP BY class_name;`의 결과입니다. 학과 이름이 같은 학생끼리 묶여 7행이 나왔고, `컴퓨터과`만 4명으로 가장 많습니다. 본문 표에는 학과가 비어 있는 학생 1명이 `NULL` 그룹으로 한 행 더 있습니다. `GROUP BY`를 쓰지 않았다면 “13명” 한 줄만 나왔을 것입니다.*
+
 ```sql
 SELECT class_name, ROUND(AVG(score), 1) AS 평균
 FROM students
@@ -147,6 +155,10 @@ ORDER BY 평균 DESC;
 | NULL | NULL |
 
 `ORDER BY 평균 DESC`에서 NULL 그룹이 맨 뒤로 갔습니다(5편에서 본 DESC의 NULL 위치). 인원이 1명뿐인 학과의 평균은 그 학생의 점수와 같으므로, **인원이 적은 그룹의 평균은 해석에 주의**해야 합니다.
+
+![학과별 평균 점수를 구한 화면](/assets/images/sql-practice/06-group-by-class-avg.png)
+
+*`ROUND(AVG(score), 1) AS 평균점수`로 학과별 평균을 구한 화면입니다. `프로그래밍반 95.0`은 학생이 1명뿐이라 그 학생의 점수와 같고, `컴퓨터과 83.8`은 4명의 점수를 합쳐 나눈 값입니다. 같은 “평균”이라도 뒤에 몇 명이 있는지를 함께 봐야 합니다.*
 
 ---
 
@@ -205,6 +217,10 @@ HAVING AVG(score) >= 85;
 |---|---:|
 | 1 | 89.0 |
 | 3 | 88.5 |
+
+![HAVING으로 걸러낸 뒤 ORDER BY까지 붙인 화면](/assets/images/sql-practice/06-having-avg-order.png)
+
+*`GROUP BY class_name HAVING AVG(score) >= 85 ORDER BY 평균점수 DESC`를 실행한 화면입니다. 학과 7개 중 평균이 85 이상인 4개만 남았고, 그 안에서 다시 높은 순서로 정렬되었습니다. `WHERE`가 아니라 `HAVING`을 쓴 이유는 **조건이 “평균”이라는 집계 결과**에 걸려 있기 때문입니다.*
 
 ### WHERE로는 왜 안 되나?
 

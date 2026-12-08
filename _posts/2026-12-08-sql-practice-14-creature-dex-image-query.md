@@ -37,6 +37,10 @@ Successfully installed mysql-connector-python-9.1.0
 
 이미지는 Google Drive의 `creature_images` 폴더에 넣어 두겠습니다.
 
+![도감에 넣을 생물 6종 그림](/assets/images/sql-practice/14-creature-gallery.jpg)
+
+*이번 실습에 쓰는 그림 6장입니다. 몽실토끼·반짝도마뱀·구름고래·풀잎여우·돌멩이거북·밤하늘부엉이로, 13편에서 만든 `creatures` 테이블의 생물과 이름이 그대로 맞습니다. 직접 그린 그림·스크린샷·무료 이미지 어느 것이든 되고, 파일 형식은 PNG나 JPG 모두 괜찮습니다.*
+
 ```python
 from google.colab import drive
 drive.mount('/content/drive')
@@ -156,6 +160,10 @@ WHERE image_data IS NOT NULL;
 
 `LENGTH()`는 **바이트 수**를 돌려줍니다. 파일 탐색기에서 본 크기와 같으면 정상입니다.
 
+![몽실토끼 이미지가 저장되었는지 확인한 화면](/assets/images/sql-practice/14-image-size-check.png)
+
+*`WHERE name = '몽실토끼'`으로 이미지 이름과 크기를 확인한 화면입니다. `image_size`가 `1575863`(약 1.5MB)로 나오면 파일 전체가 들어간 것입니다. 본문 표의 `49152`는 작은 예제 파일 기준이고, 실제 그림 파일은 이렇게 1MB를 쉽게 넘습니다. 맨 아래 `Using a password on the command line interface can be insecure`는 비밀번호를 명령줄에 직접 썼을 때 나오는 경고입니다(8절).*
+
 ## 4. 여러 장 한 번에 저장하기
 
 6종을 리스트로 만들어 반복합니다.
@@ -200,6 +208,10 @@ print("전체 저장 완료")
 ```
 
 `commit()`은 반복문 밖에서 한 번만 호출했습니다. 루프마다 커밋하면 중간에 실패했을 때 일부만 저장된 상태가 됩니다. **"전부 저장되거나 전부 취소"** 를 원한다면 반복문 전체를 트랜잭션으로 감싸세요(12편).
+
+![생물별 이미지 저장 상태를 한 번에 확인한 화면](/assets/images/sql-practice/14-all-image-sizes.png)
+
+*여섯 마리 전체의 `image_name`·`image_type`·`image_size`를 모아 본 화면입니다. 1~5번은 파일 이름과 크기가 채워졌지만, 맨 아래 **`밤하늘부엉이`만 `NULL`** 입니다. 반복문에서 빠졌거나 파일 이름이 달랐다는 뜻이므로, 실제 데이터에서는 이렇게 한 번 조회해 빠진 행을 찾습니다.*
 
 ```python
 try:
@@ -248,6 +260,10 @@ display(Image(data=image_data, format="png"))
 ```
 
 코랩에 그림이 그대로 나타나면 성공입니다. **DB에 넣은 것은 "파일의 내용"이고, 꺼내면 원래 파일이 된다**는 것이 핵심입니다.
+
+![DB에서 꿴낸 이미지를 코랩에 표시한 화면](/assets/images/sql-practice/14-restored-image-display.png)
+
+*`display(Image("/content/drive/MyDrive/restored_mongsil_rabbit.png"))`의 결과입니다. MySQL의 `LONGBLOB` 컬럼에서 꺼낸 바이트를 파일로 쓰고, 그 파일을 다시 그림으로 열었습니다. DB에는 “그림 파일”이 아니라 **파일의 0과 1**이 들어 있었고, 꺼내는 순간 원래 그림이 돌아온 것입니다.*
 
 ### 여러 장을 한 번에 꺼내 파일로 만들기
 
@@ -305,6 +321,10 @@ ORDER BY c.id;
 
 이 SQL 하나만 있으면 나머지는 `WHERE`·`ORDER BY`를 바꾸는 일입니다.
 
+![도감 카드 기본 SQL의 실행 결과](/assets/images/sql-practice/14-dex-card-query.png)
+
+*`creatures`에 `categories`·`habitats`를 붙여 6종의 도감 카드를 불러온 화면입니다. 분류와 서식지가 이름으로 나오고, `공격력`·`방어력`은 숫자로 정렬하기 좋게 들어 있습니다. 도서관의 색인 카드처럼 **한 줄이 생물 한 마리의 요약**이 되는 형태입니다.*
+
 ### 희귀도로 거르기
 
 ```sql
@@ -319,6 +339,10 @@ WHERE c.rarity = '희귀';
 |---|---|---|---|
 | 반짝도마뱀 | 파충류 | 사막 | 희귀 |
 | 밤하늘부엉이 | 조류 | 숲 | 희귀 |
+
+![희귀도가 희귀인 생물만 조회한 화면](/assets/images/sql-practice/14-dex-rarity-filter.png)
+
+*`WHERE c.rarity = '희귀'`를 붙였더니 6종 중 2종만 남았습니다. 여기서 조건을 `ca.category_name = '포유류'`로 바꾸면 분류별 조회가 되고, `h.habitat_name = '숲'`으로 바꾸면 서식지별 조회가 됩니다. **SQL 한 문장의 `WHERE`만 갈아 끼우면 도감의 필터가 된다**는 것이 이 절의 요점입니다.*
 
 ### 분류로 거르기
 
@@ -406,6 +430,10 @@ WHERE c.name LIKE '%토끼%';
 | 생물이름 | 분류 | 서식지 |
 |---|---|---|
 | 몽실토끼 | 포유류 | 숲 |
+
+![이름에 '토끼'가 들어가는 생물을 찾은 화면](/assets/images/sql-practice/14-dex-name-search.png)
+
+*`WHERE c.name LIKE '%토끼%'`로 검색한 결과입니다. 앞뒤 `%`를 붙였기 때문에 “몽실토끼”처럼 이름 중간에 글자가 있어도 찾습니다. 도감의 검색창은 결국 이 한 줄이 만드는 것입니다.*
 
 사용자가 검색어를 넣는 기능이라면 **파이썬에서 `%s`로 넘겨** `LIKE`를 만듭니다.
 

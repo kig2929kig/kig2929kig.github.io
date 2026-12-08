@@ -56,6 +56,10 @@ NAME="Ubuntu"
 VERSION_ID="22.04"
 ```
 
+![코랩 터미널에서 cat /etc/os-release로 우분투 버전 확인](/assets/images/sql-practice/01-os-release.png)
+
+*코랩에서 터미널을 열고 `cat /etc/os-release`를 실행한 실제 화면입니다. `PRETTY_NAME="Ubuntu 22.04.5 LTS"`가 보이면 우분투 환경이 제대로 열린 것입니다. 오른쪽 위의 RAM·디스크 게이지는 이 런타임에 자원이 얼마나 남았는지 보여 줍니다.*
+
 `%%bash`는 그 셀 전체를 하나의 셸 스크립트로 실행합니다. 아래 실습은 `%%bash` 셀에 명령을 모아 넣는 방식으로 진행합니다. 명령을 한 줄씩 직접 쳐 보는 것도 좋습니다. 눈으로 보는 것보다 손으로 치는 편이 훨씬 오래 남습니다.
 
 ---
@@ -88,6 +92,10 @@ Filesystem      Size  Used Avail Use% Mounted on
 overlay          108G   29G   79G  27% /
 ```
 
+![코랩 터미널의 free -h와 df -h 실행 결과](/assets/images/sql-practice/01-free-and-df.png)
+
+*`free -h`는 메모리를, `df -h`는 디스크를 사람이 읽기 쉬운 단위로 보여 줍니다. 위쪽 `Mem:` 줄에서 전체 12Gi와 여유 메모리, 아래 `overlay` 줄에서 전체 108G와 남은 공간을 한눈에 볼 수 있습니다. MySQL 하나 설치하고 연습하기에는 충분하고도 남는 크기입니다.*
+
 코랩 무료 런타임은 보통 메모리 12GB 안팎, 디스크 100GB 안팎을 줍니다. MySQL 연습에는 차고 넘치는 크기입니다. 여기서 기억할 것은 숫자가 아니라 **"코랩도 평범한 리눅스 서버와 같은 방식으로 점검할 수 있다"**는 사실입니다.
 
 ---
@@ -103,6 +111,10 @@ DEBIAN_FRONTEND=noninteractive apt-get install -y -qq mysql-server
 ```
 
 `-y`는 설치 중 나오는 질문에 자동으로 yes라고 답하는 옵션입니다. `DEBIAN_FRONTEND=noninteractive`를 붙이면 시간대 설정 같은 대화형 질문에서 멈추지 않습니다. 설치에는 1~3분이 걸립니다.
+
+![sudo apt install -y mysql-server로 MySQL 설치 중인 화면](/assets/images/sql-practice/01-apt-install-mysql.png)
+
+*`sudo apt install -y mysql-server`를 실행하면 위처럼 `mysql-server-8.0`과 그에 딸린 패키지 26개가 함께 설치됩니다. `-y`를 붙였기 때문에 중간에 `Y/n`을 물어보지 않고 끝까지 진행됩니다. 설치에는 보통 1~3분이 걸립니다.*
 
 설치가 끝났으면 서버를 실행합니다.
 
@@ -123,6 +135,10 @@ mysqld is alive
 
 `mysqld is alive`가 보이면 서버가 살아 있는 것입니다.
 
+![sudo service mysql status와 sudo systemctl status mysql의 차이](/assets/images/sql-practice/01-service-start-systemctl.png)
+
+*같은 서버를 두 명령으로 확인한 화면입니다. `sudo service mysql status`는 `Server version 8.0.46`, `Uptime: 20 sec`까지 알려 주며 잘 동작합니다. 반면 맨 아래 `sudo systemctl status mysql`은 `System has not been booted with systemd as init system (PID 1)`이라는 오류를 냅니다. 코랩에는 systemd가 없기 때문입니다. 이 시리즈에서 `systemctl` 대신 `service`를 쓰는 이유가 여기에 있습니다.*
+
 > ⚠️ **`systemctl`이 안 되는 이유**
 > 일반 리눅스 서버에서는 `systemctl start mysql`을 씁니다. 하지만 코랩 같은 컨테이너 환경에는 systemd가 없어서 `System has not been booted with systemd as init system` 오류가 납니다. 이럴 때는 `service mysql start`를 쓰면 됩니다.
 
@@ -142,6 +158,10 @@ mysql -u root -e "SELECT VERSION();"
 | 8.0.43    |
 +-----------+
 ```
+
+![mysql -u root -e "SELECT VERSION();" 실행 결과](/assets/images/sql-practice/01-select-version.png)
+
+*`SELECT VERSION();`의 결과로 `8.0.43`이 나왔습니다. 버전 숫자가 보인다는 것은 곧 **SQL 문장을 서버가 알아듣고 답했다**는 뜻입니다. 설치와 접속이 한 번에 끝난 셈입니다.*
 
 > 💡 위 버전 번호(`8.0.43`)는 설치 시점에 따라 달라집니다. `8.0.x`가 나오면 정상입니다.
 
@@ -198,6 +218,10 @@ SHOW DATABASES;
 +--------------------+
 ```
 
+![CREATE DATABASE school 실행 후 SHOW DATABASES와 USE school](/assets/images/sql-practice/01-create-database-school.png)
+
+*`CREATE DATABASE school`로 `utf8mb4` 문자 집합을 지정해 만들고, `SHOW DATABASES;`로 목록을 확인한 화면입니다. 맨 아래 `USE school;`을 실행하니 `Database changed`라고 답합니다. 이제부터 실행하는 SQL은 `school` 데이터베이스 안에서 일어납니다.*
+
 처음부터 보이는 4개(`information_schema`, `mysql`, `performance_schema`, `sys`)는 MySQL이 스스로 쓰는 **시스템 데이터베이스**입니다. 만들지 않았는데 있는 이유는 MySQL이 내부 관리를 위해 처음부터 들고 있기 때문입니다. 실습 중에는 건드리지 않습니다.
 
 ```sql
@@ -250,12 +274,20 @@ DESC students;
 +------------+-------------+------+-----+-------------------+-------------------+
 ```
 
+![CREATE TABLE students 후 SHOW TABLES와 DESC students 실행 결과](/assets/images/sql-practice/01-desc-students.png)
+
+*`CREATE TABLE` → `SHOW TABLES` → `DESC students`를 차례로 실행한 화면입니다. `SHOW TABLES`에는 방금 만든 `students`가 하나 보이고, `DESC`는 그 안의 컬럼 5개와 타입·NULL 허용 여부·키·기본값을 표로 정리해 줍니다.*
+
 `DESC` 결과를 읽는 법은 네 가지만 기억하면 됩니다.
 
 - **Field**: 컬럼 이름
 - **Type**: 저장할 데이터 종류
 - **Null**: YES면 비워 둘 수 있음
 - **Key / Extra**: PRI는 기본키, `auto_increment`는 자동 번호
+
+![students 테이블의 컬럼 구조를 설명한 그림](/assets/images/sql-practice/01-students-columns.png)
+
+*위 `DESC` 표를 그림으로 다시 그린 것입니다. `id`는 `PRI`(기본키)에 `auto_increment`(번호 자동 증가)가 붙어 학생마다 겹치지 않는 번호를 만들어 주고, `name`은 `NOT NULL`이라 비워 둘 수 없습니다. 반대로 `grade`·`class_name`은 `Null`이 `YES`라서 나중에 채워 넣어도 됩니다. 표를 읽을 때 이 세 줄만 눈에 익히면 나머지는 자연스럽게 따라옵니다.*
 
 ---
 
@@ -343,6 +375,10 @@ drive.mount('/content/drive')
 Mounted at /content/drive
 ```
 
+![코랩에서 구글 드라이브를 마운트한 화면](/assets/images/sql-practice/01-drive-mount.png)
+
+*`drive.mount('/content/drive')`를 실행하면 구글 계정 인증 창이 뜨고, 인증을 마치면 `Mounted at /content/drive`가 출력됩니다. 왼쪽 파일 창에도 `drive` 폴더가 생깁니다. 이 순간부터 `/content/drive/MyDrive`는 **내 구글 드라이브**와 같은 공간이 됩니다.*
+
 ```bash
 %%bash
 mkdir -p /content/drive/MyDrive/mysql_backup
@@ -354,6 +390,10 @@ ls -lh /content/drive/MyDrive/mysql_backup/
 total 12K
 -rw-r--r-- 1 root root 12K Dec  8 10:05 school_backup.sql
 ```
+
+![구글 드라이브 백업 폴더 구조](/assets/images/sql-practice/01-drive-folder-tree.png)
+
+*백업 파일이 놓이는 위치를 그림으로 정리하면 이렇습니다. `MyDrive` 아래 `mysql_backup` 폴더를 만들고 그 안에 `school_backup.sql`을 두는 방식입니다. `/content`에 만든 파일은 런타임과 함께 사라지지만, 이 경로의 파일은 드라이브에 그대로 남습니다.*
 
 드라이브가 연결되어 있으면 런타임을 새로 만들어도 백업 파일은 남아 있습니다. 복원은 `mysql -u root school < 백업파일.sql`로 합니다. 이 과정은 12편에서 트랜잭션과 함께 자세히 다룹니다.
 

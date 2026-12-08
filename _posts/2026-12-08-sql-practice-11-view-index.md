@@ -78,6 +78,10 @@ Query OK, 0 rows affected
 
 이제 8줄짜리 조인 대신 이름 하나로 조회합니다.
 
+![VIEW로 만든 student_score_view를 조회한 화면](/assets/images/sql-practice/11-view-select.png)
+
+*`SELECT * FROM student_score_view;` 한 줄로 8행이 나왔습니다. 안에서는 아까 만든 3개 테이블 JOIN이 그대로 실행됐지만, 쓰는 사람은 그 사실을 몰라도 됩니다. **매일 쓰는 복잡한 조회를 이름 하나로 줄여 두는 것**이 VIEW의 목적입니다.*
+
 ```sql
 SELECT * FROM student_score_view;
 ```
@@ -132,6 +136,10 @@ ORDER BY 점수 DESC;
 
 `GROUP BY`도 됩니다.
 
+![VIEW에 GROUP BY를 붙여 학생별 평균을 구한 화면](/assets/images/sql-practice/11-view-group-by.png)
+
+*VIEW를 일반 테이블처럼 `GROUP BY`의 재료로 쓴 화면입니다. 원본 테이블에서 직접 조인해도 같은 결과가 나오지만, VIEW를 씌우면 `FROM` 절이 짧아져 진짜 계산(평균)에만 집중할 수 있습니다.*
+
 ```sql
 SELECT 학생, ROUND(AVG(점수), 1) AS 평균
 FROM student_score_view
@@ -162,6 +170,10 @@ SHOW FULL TABLES WHERE Table_type = 'VIEW';
 ```
 
 정의를 보고 싶다면 `SHOW CREATE VIEW`를 씁니다.
+
+![SHOW FULL TABLES로 VIEW와 테이블을 구분한 화면](/assets/images/sql-practice/11-show-full-tables.png)
+
+*`SHOW FULL TABLES;`의 `Table_type` 열을 보면 `VIEW`와 `BASE TABLE`이 구분됩니다. 앞에서 만든 `student_score_view`가 `VIEW`, 나머지가 실제 데이터를 가진 `BASE TABLE`입니다. **이름만으로는 테이블과 VIEW가 구분되지 않으니** 이 명령으로 확인하는 습관이 좋습니다.*
 
 ```sql
 SHOW CREATE VIEW student_score_view\G
