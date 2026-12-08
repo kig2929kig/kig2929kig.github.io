@@ -7,6 +7,7 @@ categories: [Python]
 toc: true
 tags: [파이썬, 파이썬 문법, 자료구조]
 description: "파이썬 리스트의 선언, 인덱싱, 슬라이싱, 추가·삭제·정렬 메서드와 컴프리헨션까지 예제로 정리했습니다."
+redirect_from: ["/python_list/"]
 ---
 
 ## 리스트란

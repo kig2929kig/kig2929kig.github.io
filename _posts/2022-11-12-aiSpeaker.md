@@ -7,6 +7,7 @@ toc: true
 toc_sticky: true
 categories: [Python]
 tags: [파이썬 프로젝트, 음성 인식, 파이썬]
+redirect_from: ["/python project/aiSpeaker/"]
 ---
 
 안녕하세요! 오늘은 지금까지 따로따로 다뤘던 **TTS(음성 합성)** 와 **STT(음성 인식)**, 그리고 **웹 크롤링**을 하나로 합쳐 봅니다. 목표는 스마트 스피커처럼 **말을 걸면 알아듣고 음성으로 대답하는 프로그램**입니다.

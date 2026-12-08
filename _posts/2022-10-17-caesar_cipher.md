@@ -7,6 +7,7 @@ toc : true
 toc_sticky: true
 categories: [Python]
 tags: [파이썬 프로젝트, 알고리즘, 파이썬]
+redirect_from: ["/python project/caesar_cipher/"]
 ---
 
 # 카이사르 암호 (Caesar cipher)

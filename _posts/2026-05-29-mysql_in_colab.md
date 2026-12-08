@@ -5,6 +5,7 @@ excerpt: "구글 코랩에 MySQL 서버를 설치해 실습 환경을 만드는 
 classes: wide
 categories: [Database]
 tags: [데이터베이스, SQL, 코랩]
+redirect_from: ["/mysql/mysql_in_colab/"]
 ---  
 
 # [Colab] 구글 코랩에 MySQL 서버 설치하고 데이터베이스 실습 환경 구축하기 (feat. 구글 드라이브 연동)  

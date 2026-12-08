@@ -7,6 +7,7 @@ toc : true
 toc_sticky: true
 categories: ["블로그 & DevOps"]
 tags: [깃허브 블로그, 블로그 운영]
+redirect_from: ["/깃허브 페이지 만들기/githubPage3/"]
 ---
 
 # 1. TOC(Table of ContentsPermalink) 설정하기

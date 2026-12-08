@@ -7,6 +7,7 @@ toc: true
 toc_sticky: true
 categories: [Python]
 tags: [파이썬 프로젝트, 게임 개발, GUI, 파이썬]
+redirect_from: ["/python project/tictactoeTkinter/"]
 ---
 
 안녕하세요! 오늘은 `tkinter`로 만든 **틱택토(Tic Tac Toe)** 게임을 정리합니다. 3×3 칸에 번갈아 O와 X를 놓고, 가로·세로·대각선으로 세 칸을 먼저 채우면 이기는 아주 단순한 게임입니다.

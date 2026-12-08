@@ -7,6 +7,7 @@ toc : true
 toc_sticky: true
 categories: [AI]
 tags: [인공지능, 파이썬]
+redirect_from: ["/퀵, 드로우!/quickdraw/"]
 ---
 
 # 퀵, 드로우!(QUICK, DRAW!) 소개  

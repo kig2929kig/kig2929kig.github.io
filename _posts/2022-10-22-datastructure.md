@@ -7,6 +7,7 @@ categories: ["CS & 자료구조"]
 toc: true
 tags: [자료구조, 알고리즘, 파이썬]
 description: "재귀 함수의 기저 조건과 호출 구조를 수열, 피보나치, 팩토리얼, 하노이 탑 예제로 정리했습니다."
+redirect_from: ["/data structure/datastructure/"]
 ---
 
 ## 재귀(recursion)란
