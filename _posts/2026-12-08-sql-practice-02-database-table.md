@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "[SQL 실습 #02] 데이터베이스와 테이블 설계하기: CREATE DATABASE·CREATE TABLE·INSERT"
-excerpt: "데이터베이스와 테이블이 무엇인지, 컬럼마다 데이터 타입을 어떻게 고르는지, 그리고 INSERT로 데이터를 넣는 방법까지. 설계 실수와 자주 나는 오류를 예제로 정리합니다."
+title: "[SQL 실습 #02] MySQL 데이터베이스와 테이블 만들기 | CREATE DATABASE와 CREATE TABLE 기초"
+excerpt: "데이터베이스는 서류 캐비닛, 테이블은 그 안의 서류철. CREATE DATABASE와 CREATE TABLE 문법을 한 줄씩 뜯어보고, 컬럼 타입·이름을 고르는 기준과 DESC로 구조 확인하는 법까지 정리합니다."
 classes: wide
 toc: true
 toc_sticky: true
@@ -9,51 +9,229 @@ categories: [Database]
 tags: [데이터베이스, SQL]
 ---
 
-> 🗄️ **SQL 실습 시리즈 (전 14편)**
-> [← 1편 코랩 MySQL 환경](/database/sql-practice-01-colab-mysql-setup/) · **2편 · 데이터베이스와 테이블** · [시리즈 전체 보기](/categories/#database) · [3편 SELECT와 WHERE →](/database/sql-practice-03-select-where/)
+> 🗄️ **SQL 실습 시리즈 (전 26편)**
+> [← 1편 코랩 MySQL 환경](/database/sql-practice-01-colab-mysql-setup/) · **2편 · 데이터베이스와 테이블** · [시리즈 전체 보기](/categories/#database) · [3편 데이터 입력 INSERT →](/database/sql-practice-03-insert-into/)
 
-1편에서 코랩에 MySQL을 설치하고 `school` 데이터베이스와 `students` 테이블을 후딱 만들었습니다. 그런데 그때는 "일단 따라 입력"에 가까웠습니다. 이번 편은 그 코드를 한 줄씩 뜯어봅니다. **테이블을 어떻게 설계하느냐가 이후 모든 실습의 편안함을 결정**하기 때문입니다.
+![CREATE DATABASE와 CREATE TABLE을 설명하는 김부장 표지](/assets/images/sql-practice/02-poster.jpg)
 
-돌아보면 SQL이 어려워지는 지점은 문법이 아니라 설계입니다. 컬럼 타입을 잘못 골라서 정렬이 이상해지고, 이름을 대충 지어서 나중에 헷갈리고, NOT NULL을 빼먹어서 빈 값이 섞입니다. 오늘 그 기준을 잡아 둡니다.
+*"데이터베이스는 서류 캐비닛, 테이블은 캐비닛 안의 서류철입니다."*
 
+안녕하세요. 영혼이 반쯤 퇴근한 김부장입니다. 😊
 
-> 💡 **비유** — 데이터베이스는 **서류 캐비닛**, 테이블은 캐비닛 안의 **서류철**, 컬럼은 서류 양식의 **항목**, 행은 실제로 작성된 **서류 한 장**입니다.
+지난 글에서는 구글 코랩 터미널에서 MySQL 서버를 설치하고, SQL 실습 환경을 만들었습니다.
 
-> 📚 **함께 보면 좋은 글** — 관계형 데이터베이스의 개념(정규화·무결성)을 그림으로 이해하고 싶다면 [엑셀에서 SQL까지: 데이터베이스 입문 가이드](/database/db1/)를 함께 보세요.
+```bash
+sudo apt update
+sudo apt install -y mysql-server
+sudo service mysql start
+sudo mysql
+```
+
+그리고 마지막에 아주 간단하게 `school` 데이터베이스와 `students` 테이블도 만들어 봤습니다. 지난 글의 핵심은 이것이었습니다.
+
+> **내 컴퓨터에 MySQL을 직접 설치하지 않아도, 구글 코랩에서 임시 SQL 실습 환경을 만들 수 있다.**
+
+이번 글에서는 그다음 단계로 넘어갑니다. 오늘의 주제는 **데이터베이스와 테이블 만들기**입니다.
+
+지난 글에서는 일단 따라 입력해 보는 데 집중했다면, 이번 글에서는 명령어 안에 들어 있는 의미를 하나씩 풀어보겠습니다.
+
+> **데이터베이스는 자료를 담는 큰 보관함이고, 테이블은 그 안에서 실제 데이터를 정리해 넣는 표입니다.**
 
 ---
 
-## 1. 데이터베이스와 테이블의 관계
+## 오늘의 목표
 
-데이터베이스는 관련 있는 테이블을 모아 두는 큰 보관함입니다. 학교 정보를 관리한다면 이렇게 묶습니다.
+1. `CREATE DATABASE` — 데이터베이스를 만드는 명령
+2. `CREATE TABLE` — 테이블을 만드는 명령
+3. `DESC` — 만든 구조를 확인하는 명령
+
+---
+
+## 1. 먼저 MySQL 서버 실행하기
+
+구글 코랩 런타임을 새로 시작했다면 MySQL 서버가 꺼져 있을 수 있습니다. 먼저 서버를 실행합니다.
+
+```bash
+sudo service mysql start
+sudo mysql
+```
+
+김부장은 왼쪽 코딩 창에 코드를 적어 두고 필요할 때 실행 버튼을 누르는 방법을 즐깁니다. 이 방법이 조금 더 편리하지만, **처음 배우는 분들은 직접 여러 번 반복해서 명령어를 입력해 보시기 바랍니다.** 예전부터 컴퓨터 업계에는 이런 말이 있습니다.
+
+> **백문이 불여일타** — 백 번 보는 것보다 한 번 치는 것이 낫다.
+
+![드라이브 연결과 백업 폴더를 확인하는 화면](/assets/images/sql-practice/02-drive-check.png)
+
+*1편에서 Google Drive 연결과 `mysql_backup` 폴더 만들기를 마쳤다면 이 과정은 건너뛰어도 됩니다. 아직 안 했다면 [1편 13절](/database/sql-practice-01-colab-mysql-setup/)을 먼저 보고 오세요.*
+
+---
+
+## 2. 현재 데이터베이스 목록 확인하기
+
+MySQL 안에 어떤 데이터베이스가 있는지 확인해 봅니다.
+
+```sql
+SHOW DATABASES;
+```
+
+처음 실행하면 보통 다음과 같은 기본 데이터베이스들이 보입니다.
+
+```text
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+```
+
+여기서 초보자가 가장 먼저 궁금해합니다.
+
+> "어? 나는 만든 적이 없는데 왜 데이터베이스가 이미 있지?"
+
+이 데이터베이스들은 MySQL이 내부 관리를 위해 기본으로 가지고 있는 **시스템 데이터베이스**입니다.
+
+| 데이터베이스 | 담고 있는 것 |
+|---|---|
+| `information_schema` | 데이터베이스 구조 정보(테이블·컬럼 목록) |
+| `mysql` | 사용자 계정과 권한 정보 |
+| `performance_schema` | 성능 관련 정보 |
+| `sys` | 관리하기 쉽게 정리된 시스템 뷰 |
+
+처음 SQL을 배울 때는 이 시스템 데이터베이스를 **건드리지 않는 것**이 좋습니다. 우리는 실습용 데이터베이스를 따로 만들어 사용합니다.
+
+---
+
+## 3. 데이터베이스란?
+
+데이터베이스는 데이터를 저장하고 관리하는 공간입니다. 조금 더 쉽게 표현하면 **관련 있는 테이블들을 모아두는 큰 보관함**입니다.
+
+학교 정보를 관리한다고 생각해 보겠습니다.
 
 ```text
 school (데이터베이스)
 ├── students  (학생)
+├── teachers  (교사)
 ├── subjects  (과목)
-├── scores    (성적)
-└── teachers  (교사)
+└── scores    (성적)
 ```
 
-`school`이라는 데이터베이스 하나 안에 학생·과목·성적 테이블이 함께 있는 이유는 **서로 관계가 있기 때문**입니다. 성적은 학생과 과목이 있어야 의미가 있습니다. 관계가 있는 데이터를 한 데이터베이스에 모아 두면 `JOIN`으로 연결해 조회할 수 있습니다(8편에서 다룹니다).
+이렇게 하나의 데이터베이스 안에 여러 개의 테이블이 들어갈 수 있습니다. `school`이라는 이름을 정했다면, 그 안에는 학생·교사·과목·성적처럼 **서로 관계 있는 데이터**를 넣습니다. 성적은 학생과 과목이 있어야 의미가 있으니, 한 데이터베이스에 모아 두고 `JOIN`으로 연결해 조회합니다(16편).
 
-| 용어 | 뜻 | 엑셀에 비유하면 |
-|---|---|---|
-| 데이터베이스 | 테이블 묶음 | 파일 하나(시트 여러 개) |
-| 테이블 | 행과 열로 된 표 | 시트 하나 |
-| 컬럼(열) | 데이터 항목 | 열 머리글 |
-| 행(레코드) | 데이터 한 건 | 한 줄 |
-| 기본키(PK) | 행을 구분하는 고유 값 | 중복 없는 사번 |
+> 💡 **비유** — 데이터베이스는 **서류 캐비닛**, 테이블은 캐비닛 안의 **서류철**, 컬럼은 서류 양식의 **항목**, 행은 실제로 작성된 **서류 한 장**입니다.
 
 ---
 
-## 2. 데이터 타입 고르기: 여기서 실수가 갈린다
+## 4. CREATE DATABASE 기본 문법
 
-테이블을 설계할 때 가장 오래 고민하는 부분이 컬럼 타입입니다. 외울 필요는 없고, **자주 쓰는 다섯 개**만 정확히 알면 됩니다.
+데이터베이스를 만들 때 사용하는 명령어는 `CREATE DATABASE`입니다.
+
+```sql
+CREATE DATABASE 데이터베이스명;
+```
+
+`school`이라는 데이터베이스를 만들고 싶다면 이렇게 입력합니다.
+
+```sql
+CREATE DATABASE school;
+```
+
+하지만 실습에서는 한글 데이터도 다루게 될 가능성이 높습니다. 그래서 문자 집합을 함께 지정하는 것이 좋습니다.
+
+```sql
+CREATE DATABASE school
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_unicode_ci;
+```
+
+MySQL 공식 문서에 따르면 `CREATE DATABASE`에서 `CHARACTER SET`과 `COLLATE` 절을 사용해 데이터베이스의 기본 문자 집합과 정렬 방식을 지정할 수 있습니다.
+
+---
+
+## 5. CHARACTER SET과 COLLATE는 무엇일까?
+
+처음 보면 이 부분이 조금 어렵습니다. 두 줄만 나눠서 보면 됩니다.
+
+```sql
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_unicode_ci
+```
+
+**CHARACTER SET은 문자를 어떤 방식으로 저장할지** 정하는 설정입니다. 쉽게 말하면 "한글, 영어, 숫자, 이모지 같은 문자를 어떤 규칙으로 저장할까?"입니다. `utf8mb4`는 한글뿐 아니라 다양한 유니코드 문자와 이모지까지 저장할 수 있는 문자 집합입니다(1~4바이트 사용).
+
+**COLLATE는 문자를 비교하고 정렬하는 규칙**입니다. 이름을 가나다순으로 정렬하거나, 영어 대소문자를 비교할 때 어떤 기준을 적용할지 정합니다.
+
+| 설정 | 결정하는 것 | 예 |
+|---|---|---|
+| `CHARACTER SET` | 문자를 저장하는 방식 | `utf8mb4` |
+| `COLLATE` | 문자를 비교·정렬하는 방식 | `utf8mb4_unicode_ci` (`ci` = 대소문자 무시) |
+
+김부장식으로 말하면 이렇습니다.
+
+> **"문자 집합은 글자를 저장하는 언어 규칙, 정렬 방식은 이름표를 어떤 순서로 줄 세울지 정하는 규칙입니다."**
+
+---
+
+## 6. 실습용 데이터베이스 만들기
+
+```sql
+CREATE DATABASE school
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_unicode_ci;
+```
+
+```text
+Query OK, 1 row affected (0.01 sec)
+```
+
+목록을 다시 확인합니다.
+
+```sql
+SHOW DATABASES;
+USE school;
+```
+
+```text
+Database changed
+```
+
+![school 데이터베이스 생성과 USE 결과](/assets/images/sql-practice/01-create-db.png)
+
+*`school`이 목록에 보이고 `Database changed`가 나오면 성공입니다. 이제 만드는 테이블은 모두 `school` 안에 생성됩니다.*
+
+### 이미 데이터베이스가 있다고 나오는 경우
+
+1편을 따라 했다면 이미 `school`이 있을 수 있습니다. 그 상태에서 다시 실행하면 오류가 납니다.
+
+```text
+ERROR 1007 (HY000): Can't create database 'school'; database exists
+```
+
+두 가지 방법이 있습니다. 이미 있는 데이터베이스를 그대로 쓰거나(`USE school;`), 없을 때만 만들도록 하는 것입니다.
+
+```sql
+CREATE DATABASE IF NOT EXISTS school
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_unicode_ci;
+```
+
+`IF NOT EXISTS`는 이런 뜻입니다.
+
+> "school 데이터베이스가 없으면 만들고, 이미 있으면 오류를 내지 말고 넘어가 주세요."
+
+**실습 스크립트에는 항상 `IF NOT EXISTS`를 붙이는 습관**을 권합니다. 몇 번을 다시 실행해도 안전하기 때문입니다.
+
+---
+
+## 7. 테이블을 만들기 전에: 데이터 타입 고르기
+
+테이블 설계에서 가장 오래 고민하는 부분이 컬럼 타입입니다. 외울 필요는 없고, **자주 쓰는 다섯 개**만 정확히 알면 됩니다.
 
 | 타입 | 쓰는 곳 | 예 | 주의 |
 |---|---|---|---|
-| `INT` | 정수 | 학년, 나이, 수량, 점수 | 소수점은 저장 안 됨(반올림) |
+| `INT` | 정수 | 학년, 나이, 수량, 점수 | 소수점은 저장 안 됨 |
 | `VARCHAR(n)` | 길이가 변하는 문자열 | 이름, 학과명 | n은 **글자 수**(바이트 아님) |
 | `TEXT` | 긴 문자열 | 설명, 게시글 본문 | 인덱스에 그대로 못 씀 |
 | `DATE` / `DATETIME` | 날짜 / 날짜+시각 | 생일, 등록일 | 문자열과 비교 시 형식 주의 |
@@ -76,37 +254,43 @@ VARCHAR(10)  -- 실제 글자만큼만. 'SQL'은 3칸
 
 ---
 
-## 3. CREATE DATABASE: 문자 집합까지 정해서 만들기
+## 8. 테이블이란?
 
-```sql
-CREATE DATABASE IF NOT EXISTS school
-  DEFAULT CHARACTER SET utf8mb4
-  DEFAULT COLLATE utf8mb4_unicode_ci;
-```
-
-- `IF NOT EXISTS`: 이미 있으면 오류 없이 넘어갑니다.
-- `utf8mb4`: 한글은 물론 이모지까지 저장합니다(MySQL 8.0 기본값).
-- `utf8mb4_unicode_ci`: 대소문자·악센트를 구분하지 않는 정렬 규칙(`ci` = case insensitive)입니다.
-
-`IF NOT EXISTS` 없이 이미 있는 이름으로 다시 만들면 이 오류가 납니다.
+테이블은 실제 데이터가 저장되는 표입니다. 엑셀 표를 떠올리면 이해하기 쉽습니다.
 
 ```text
-ERROR 1007 (HY000): Can't create database 'school'; database exists
+students 테이블
++----+----------+-------+-------------+
+| id | name     | grade | class_name  |
++----+----------+-------+-------------+
+| 1  | 김부장   | 3     | 컴퓨터과    |
+| 2  | 혼이     | 1     | 영혼반      |
++----+----------+-------+-------------+
 ```
 
-이때는 두 가지 선택지가 있습니다. 이미 있는 DB를 그대로 쓰거나(`USE school;`), 위처럼 `IF NOT EXISTS`를 붙입니다. **실습 스크립트에는 항상 `IF NOT EXISTS`를 붙이는 습관**을 권합니다. 몇 번을 다시 실행해도 안전하기 때문입니다.
+| 용어 | 뜻 |
+|---|---|
+| 행(row) | 실제 데이터 한 건 |
+| 열(column) | 데이터의 항목(필드) |
+| 테이블(table) | 행과 열로 구성된 데이터 저장 공간 |
 
-> ⚠️ `DROP DATABASE school;`은 캐비닛을 통째로 버리는 명령입니다. 안에 있는 모든 테이블과 데이터가 함께 사라지고, 되돌릴 수 없습니다. 실습에서도 `DROP DATABASE IF EXISTS school;`처럼 쓰고, 실행 전에 한 번 더 확인하세요.
+학생 한 명의 정보가 한 줄로 들어가고, 이름·학년·반 이름 같은 항목이 열이 됩니다.
 
 ---
 
-## 4. CREATE TABLE 문법 뜯어보기
+## 9. CREATE TABLE 기본 문법
 
 ```sql
-USE school;
+CREATE TABLE 테이블명 (
+  컬럼명 데이터타입 옵션,
+  컬럼명 데이터타입 옵션,
+  컬럼명 데이터타입 옵션
+);
+```
 
-DROP TABLE IF EXISTS students;
+학생 정보를 저장할 `students` 테이블은 이렇게 만듭니다.
 
+```sql
 CREATE TABLE students (
   id         INT AUTO_INCREMENT PRIMARY KEY,
   name       VARCHAR(50) NOT NULL,
@@ -116,25 +300,67 @@ CREATE TABLE students (
 );
 ```
 
-한 줄씩 보면 이렇습니다.
+한 줄씩 나눠 보겠습니다.
 
-| 요소 | 의미 |
+| 정의 | 뜻 |
 |---|---|
 | `id INT AUTO_INCREMENT PRIMARY KEY` | 정수, 자동 증가, 기본키 |
 | `name VARCHAR(50) NOT NULL` | 최대 50글자, 빈 값 불가 |
 | `grade INT` | 정수, NULL 허용 |
+| `class_name VARCHAR(50)` | 최대 50글자, NULL 허용 |
 | `created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP` | 입력 시각 자동 기록 |
 
-### PRIMARY KEY: 행을 구분하는 번호
-
-기본키는 **행 하나하나를 절대 헷갈리지 않게 구분하는 값**입니다. 동명이인이 둘 있어도 `id`가 다르면 다른 학생입니다. 기본키에는 두 가지 규칙이 있습니다.
+**기본키(Primary Key)**는 행 하나하나를 절대 헷갈리지 않게 구분하는 값입니다. 동명이인이 둘 있어도 `id`가 다르면 다른 학생입니다. 그래서 기본키에는 두 가지 규칙이 있습니다.
 
 1. 중복될 수 없다.
 2. NULL이 될 수 없다.
 
-그래서 보통 `id INT AUTO_INCREMENT PRIMARY KEY` 조합을 씁니다. 번호는 MySQL이 1, 2, 3… 자동으로 부여하고, 우리는 이름·학년만 넣으면 됩니다.
+**AUTO_INCREMENT**는 번호를 1, 2, 3… 자동으로 부여합니다. **NOT NULL**은 이름 없이 학생을 등록할 수 없도록 한 장치입니다. **DEFAULT CURRENT_TIMESTAMP**는 값을 넣지 않아도 현재 시각을 자동으로 기록합니다.
 
-### 테이블·컬럼 이름 짓기 규칙
+---
+
+## 10. 테이블 만들기 실습
+
+먼저 사용할 데이터베이스를 선택합니다.
+
+```sql
+USE school;
+DROP TABLE IF EXISTS students;
+
+CREATE TABLE students (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  name       VARCHAR(50) NOT NULL,
+  grade      INT,
+  class_name VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+SHOW TABLES;
+DESC students;
+```
+
+![students 테이블 DESC 결과](/assets/images/sql-practice/01-desc.png)
+
+*`DESC students;`는 만든 양식 종이의 칸 항목(설계도)을 다시 꺼내 점검하는 명령입니다.*
+
+`DESC` 결과를 읽는 법은 간단합니다.
+
+| 열 | 읽는 법 |
+|---|---|
+| `Field` | 컬럼 이름 |
+| `Type` | 데이터 타입 |
+| `Null = NO` | 반드시 값이 있어야 함(빈칸 불가) |
+| `Key = PRI` | 기본키 |
+| `Default = CURRENT_TIMESTAMP` | 값을 안 넣으면 현재 시각 자동 입력 |
+| `Extra = auto_increment` | 자동 증가 |
+
+예를 들어 `id` 행은 "정수형이고, 비워둘 수 없으며, 기본키이고, 자동 증가가 적용되어 있다"는 뜻입니다. `grade`·`class_name`은 `Null = YES`라 비워둘 수 있고, `created_at`은 기본값이 현재 시간이라 직접 입력하지 않아도 채워집니다.
+
+---
+
+## 11. 테이블·컬럼 이름 정할 때 주의할 점
+
+처음 SQL을 배울 때는 이름 짓기가 별것 아닌 것처럼 보입니다. 하지만 데이터베이스에서는 이름을 잘 정하는 것이 중요합니다.
 
 | 좋은 예 | 피할 예 | 이유 |
 |---|---|---|
@@ -142,197 +368,45 @@ CREATE TABLE students (
 | `created_at`, `class_name` | `1grade`, `select` | 숫자 시작 불가, 예약어 충돌 |
 | 소문자 + `_` (snake_case) | `StudentName` | DB마다 대소문자 취급이 달라짐 |
 
-`SELECT`, `ORDER`, `TABLE`, `GROUP` 같은 단어는 SQL 예약어라서 컬럼명으로 쓰면 매번 백틱(`` ` ``)으로 감싸야 합니다. 처음부터 피하는 게 좋습니다.
+특히 `SELECT`, `ORDER`, `TABLE`, `GROUP` 같은 단어는 SQL에서 이미 사용하는 **예약어**입니다. 컬럼명으로 쓰면 매번 백틱으로 감싸야 하니 처음부터 피하는 게 좋습니다.
 
 ---
 
-## 5. 만든 구조 확인하기
+## 12. 테이블을 잘못 만들었을 때
+
+실습하다 보면 테이블을 잘못 만들 수 있습니다. 그럴 때는 삭제하고 다시 만듭니다.
 
 ```sql
-SHOW TABLES;
-DESC students;
+DROP TABLE students;
 ```
 
-```text
-+------------+-------------+------+-----+-------------------+-------------------+
-| Field      | Type        | Null | Key | Default           | Extra             |
-+------------+-------------+------+-----+-------------------+-------------------+
-| id         | int         | NO   | PRI | NULL              | auto_increment    |
-| name       | varchar(50) | NO   |     | NULL              |                   |
-| grade      | int         | YES  |     | NULL              |                   |
-| class_name | varchar(50) | YES  |     | NULL              |                   |
-| created_at | timestamp   | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
-+------------+-------------+------+-----+-------------------+-------------------+
-```
-
-| 열 | 읽는 법 |
-|---|---|
-| `Null = NO` | 반드시 값이 있어야 함(빈칸 불가) |
-| `Key = PRI` | 기본키 |
-| `Default = CURRENT_TIMESTAMP` | 값을 안 넣으면 현재 시각 자동 입력 |
-| `Extra = auto_increment` | 자동 증가 |
-
-테이블이 꼬였을 때는 지우고 다시 만들면 됩니다.
+이 명령은 테이블 안의 데이터까지 모두 삭제합니다. 그래서 실습에서는 안전하게 다음처럼 씁니다.
 
 ```sql
 DROP TABLE IF EXISTS students;
 ```
 
-`DROP TABLE`은 테이블 구조와 데이터를 **함께** 지웁니다. 반면 `DELETE FROM students;`는 구조는 두고 데이터만 지웁니다. 이 차이는 4편에서 다시 정리합니다.
+> "students 테이블이 있으면 삭제하고, 없으면 오류 없이 넘어가 주세요."
+
+데이터베이스 자체를 지울 수도 있습니다.
+
+```sql
+DROP DATABASE IF EXISTS school;
+```
+
+> ⚠️ `DROP DATABASE`는 캐비닛 하나를 통째로 버리는 명령입니다. 안에 든 서류(테이블과 데이터)도 같이 사라지고 되돌릴 수 없습니다. 실습에서도 실행 전에 한 번 더 확인하세요.
 
 ---
 
-## 6. INSERT: 데이터 넣기
+## 13. 한 번에 실행하는 실습 코드
 
-기본 문법은 네 부분입니다.
-
-```sql
-INSERT INTO 테이블명 (컬럼1, 컬럼2, 컬럼3)
-VALUES (값1, 값2, 값3);
-```
-
-```sql
-INSERT INTO students (name, grade, class_name)
-VALUES ('김부장', 3, '컴퓨터과');
-```
-
-```text
-Query OK, 1 row affected (0.01 sec)
-```
-
-`1 row affected`는 "1개 행이 추가되었다"는 뜻입니다. 문자는 작은따옴표(`' '`)로 감싸고, 숫자는 그대로 씁니다. 큰따옴표도 되지만, `ANSI_QUOTES` 설정에 따라 컬럼명으로 해석될 수 있으니 **작은따옴표로 통일**하세요.
-
-### 여러 행을 한 번에 넣기
-
-```sql
-INSERT INTO students (name, grade, class_name)
-VALUES ('혼이', 1, '영혼반'),
-       ('라즈베리', 2, '임베디드반'),
-       ('리눅스', 3, '서버반'),
-       ('파이썬', 1, '프로그래밍반');
-```
-
-```text
-Query OK, 4 rows affected (0.01 sec)
-Records: 4  Duplicates: 0  Warnings: 0
-```
-
-![한 행씩 넣는 INSERT와 여러 행을 한 번에 넣는 INSERT의 응답 차이](/assets/images/sql-practice/02-insert-single-and-multi.png)
-
-*위에서부터 한 행씩 넣은 `INSERT` 두 번, 그리고 세 행을 한 번에 넣은 `INSERT` 한 번입니다. 응답이 `1 row affected` → `1 row affected` → `3 rows affected`로 바뀌는 것만 봐도 "한 문장이 몇 개의 행을 건드렸는지"가 그대로 드러납니다. 마지막 `Records: 3`은 실제로 저장된 행 수입니다.*
-
-한 번에 여러 행을 넣으면 MySQL과의 통신이 한 번만 일어나서 훨씬 빠릅니다. 수백 건을 넣을 때는 이 방식이 기본입니다.
-
-```sql
-SELECT * FROM students;
-```
-
-| id | name | grade | class_name | created_at |
-|---:|---|---:|---|---|
-| 1 | 김부장 | 3 | 컴퓨터과 | 2026-12-08 10:31:02 |
-| 2 | 혼이 | 1 | 영혼반 | 2026-12-08 10:31:02 |
-| 3 | 라즈베리 | 2 | 임베디드반 | 2026-12-08 10:31:02 |
-| 4 | 리눅스 | 3 | 서버반 | 2026-12-08 10:31:02 |
-| 5 | 파이썬 | 1 | 프로그래밍반 | 2026-12-08 10:31:02 |
-
-`id`도 `created_at`도 넣지 않았는데 채워졌습니다. `AUTO_INCREMENT`와 `DEFAULT CURRENT_TIMESTAMP` 덕분입니다.
-
-![한글 이름을 INSERT한 뒤 SELECT로 확인한 화면](/assets/images/sql-practice/02-insert-select-check.png)
-
-*`INSERT INTO students (name, grade, class_name) VALUES ('김코딩', 1, '데이터베이스초반');`을 실행하고 전체를 조회한 화면입니다. 넣지 않은 `id`는 6번으로 자동 부여되고, `created_at`에는 입력 시각이 저절로 들어갔습니다. `컴퓨터과`·`임베디드반`·`데이터베이스초반` 같은 한글도 깨지지 않고 그대로 보입니다. `한글이 ???로 보인다면` 3절에서 만든 데이터베이스의 문자 집합(`utf8mb4`)을 확인하세요.*
-
----
-
-## 7. 컬럼 순서와 값 순서는 반드시 맞춘다
-
-`INSERT`에서 가장 흔한 사고입니다.
-
-```sql
--- 올바름: 컬럼 순서 = 값 순서
-INSERT INTO students (name, grade, class_name)
-VALUES ('홍길동', 2, '데이터베이스반');
-
--- 이것도 올바름: 컬럼 순서를 바꿨으면 값도 같이 바꿔야 함
-INSERT INTO students (class_name, name, grade)
-VALUES ('데이터베이스반', '홍길동', 2);
-
--- 위험: 순서가 어긋남
-INSERT INTO students (name, grade, class_name)
-VALUES (2, '홍길동', '데이터베이스반');
-```
-
-세 번째는 MySQL이 타입을 보고 억지로 변환하려 듭니다. `name`에 `2`가, `grade`에 `'홍길동'`이 들어가면서 엉뚱한 값이 저장되거나 경고만 남고 통과할 수 있습니다. **컬럼명을 항상 적고, 순서를 지키는 것**이 안전합니다.
-
-컬럼명을 아예 생략하는 방법도 있습니다.
-
-```sql
-INSERT INTO students
-VALUES (NULL, '정렬이', 2, 'SQL반', NOW());
-```
-
-테이블의 컬럼 순서를 그대로 따라가며 모든 값을 넣는 방식입니다. `id` 자리에 `NULL`을 넣으면 `AUTO_INCREMENT`가 번호를 채웁니다. 하지만 **테이블 구조가 바뀌면 바로 깨지는 코드**라서 실무에서는 권하지 않습니다.
-
----
-
-## 8. NOT NULL과 NULL: 빈칸이 허용되는 컬럼
-
-`name`은 `NOT NULL`이라 비울 수 없습니다. 이름 없이 넣어 보면 오류가 납니다.
-
-```sql
-INSERT INTO students (grade, class_name)
-VALUES (2, '컴퓨터과');
-```
-
-```text
-ERROR 1364 (HY000): Field 'name' doesn't have a default value
-```
-
-반면 `grade`, `class_name`은 NULL을 허용합니다. 이름만 넣어도 저장됩니다.
-
-```sql
-INSERT INTO students (name) VALUES ('최소입력');
-SELECT * FROM students WHERE name = '최소입력';
-```
-
-| id | name | grade | class_name | created_at |
-|---:|---|---|---|---|
-| 6 | 최소입력 | NULL | NULL | 2026-12-08 10:33:40 |
-
-여기서 **NULL은 0도, 빈 문자열도 아닙니다.**
-
-| 값 | 의미 |
-|---|---|
-| `0` | 숫자 영 |
-| `''` | 길이가 0인 문자열 |
-| `NULL` | **값이 없음 / 알 수 없음** |
-
-이 차이는 3편에서 `IS NULL`을 배울 때 결정적으로 중요해집니다. `grade = NULL`로는 절대 찾을 수 없습니다.
-
----
-
-## 9. INSERT에서 자주 나는 오류
-
-| 오류 메시지 | 원인 | 해결 |
-|---|---|---|
-| `ERROR 1364: Field 'name' doesn't have a default value` | NOT NULL 컬럼을 빼먹음 | 값을 넣거나 컬럼을 NULL 허용으로 |
-| `ERROR 1136: Column count doesn't match value count` | 컬럼 수와 값 수 불일치 | 개수 맞추기 |
-| `ERROR 1062: Duplicate entry '1' for key 'PRIMARY'` | 기본키 중복 | id를 직접 넣지 않기 |
-| `ERROR 1406: Data too long for column 'name'` | VARCHAR 길이 초과 | 길이 늘리거나 값 줄이기 |
-| `ERROR 1054: Unknown column 'nmae'` | 컬럼명 오타 | `DESC`로 확인 |
-| `ERROR 1146: Table 'school.student' doesn't exist` | 테이블명 오타 | `SHOW TABLES;`로 확인 |
-
-> 💡 **여러 행을 넣다가 하나가 실패하면?** 기본 설정에서는 그 문장 전체가 취소됩니다. 일부만 들어가는 상황을 피하려면 MySQL 8.0의 `INSERT ... VALUES ... AS new ON DUPLICATE KEY UPDATE` 같은 문법을 쓰지만, 초보 단계에서는 **한 문장에 너무 많이 넣지 않는 것**이 가장 안전합니다.
-
----
-
-## 10. 오늘 실습 전체 코드
-
-새 런타임에서 아래 블록을 그대로 실행하면 오늘 상태가 됩니다.
+처음부터 다시 실습하고 싶다면 아래 순서대로 실행하면 됩니다.
 
 ```sql
 CREATE DATABASE IF NOT EXISTS school
-  DEFAULT CHARACTER SET utf8mb4
-  DEFAULT COLLATE utf8mb4_unicode_ci;
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_unicode_ci;
+
 USE school;
 DROP TABLE IF EXISTS students;
 
@@ -344,42 +418,42 @@ CREATE TABLE students (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO students (name, grade, class_name)
-VALUES ('김부장', 3, '컴퓨터과'),
-       ('혼이', 1, '영혼반'),
-       ('라즈베리', 2, '임베디드반'),
-       ('리눅스', 3, '서버반'),
-       ('파이썬', 1, '프로그래밍반');
-
-INSERT INTO students (name) VALUES ('최소입력');
-
-SELECT * FROM students;
+SHOW TABLES;
+DESC students;
 ```
 
-```text
-+----+----------+-------+-------------+---------------------+
-| id | name     | grade | class_name  | created_at          |
-+----+----------+-------+-------------+---------------------+
-|  1 | 김부장   |     3 | 컴퓨터과    | 2026-12-08 10:31:02 |
-|  2 | 혼이     |     1 | 영혼반      | 2026-12-08 10:31:02 |
-|  3 | 라즈베리 |     2 | 임베디드반  | 2026-12-08 10:31:02 |
-|  4 | 리눅스   |     3 | 서버반      | 2026-12-08 10:31:02 |
-|  5 | 파이썬   |     1 | 프로그래밍반| 2026-12-08 10:31:02 |
-|  6 | 최소입력 |  NULL | NULL        | 2026-12-08 10:33:40 |
-+----+----------+-------+-------------+---------------------+
-```
+---
+
+## 김부장의 정리
+
+오늘은 MySQL에서 데이터베이스와 테이블을 만드는 방법을 알아봤습니다.
+
+- `CREATE DATABASE`는 데이터베이스를 만든다.
+- `USE`는 사용할 데이터베이스를 선택한다.
+- `CREATE TABLE`은 테이블을 만든다.
+- 테이블은 행과 열로 구성된다.
+- 컬럼마다 데이터 타입과 옵션을 지정해야 한다.
+- `PRIMARY KEY`는 행을 구분하는 고유 값, `AUTO_INCREMENT`는 번호 자동 증가다.
+- `NOT NULL`은 빈 값을 허용하지 않고, `DEFAULT CURRENT_TIMESTAMP`는 현재 시간을 자동 기록한다.
+- `DESC`는 테이블 구조를 확인한다.
+
+김부장식으로 다시 정리하면 이렇습니다.
+
+> **데이터베이스는 큰 보관함, 테이블은 그 안의 서류철, 컬럼은 서류 양식의 항목, 행은 실제로 작성된 한 장의 기록입니다.**
 
 ---
 
 ## 마무리
 
-오늘 정리한 것은 세 가지입니다.
+처음에는 `CREATE TABLE students (...)`가 낯설게 보일 수 있습니다. 하지만 하나씩 나누어 보면 그렇게 어렵지 않습니다.
 
-- **설계**: 컬럼마다 데이터 타입을 정하고, 계산할 값은 숫자 타입으로 만든다.
-- **생성**: `CREATE DATABASE IF NOT EXISTS`, `CREATE TABLE`, `DESC`로 확인.
-- **입력**: `INSERT INTO ... VALUES`, 컬럼 순서 = 값 순서, NOT NULL과 NULL의 차이.
+- 어떤 이름의 테이블을 만들지 정하고,
+- 어떤 항목을 저장할지 정하고,
+- 각 항목에 어떤 데이터가 들어갈지 정하는 것.
 
-다음 편에서는 오늘 넣은 데이터를 **꺼내 보고 걸러 내는** 방법, 즉 `SELECT`와 `WHERE`를 다룹니다. 조건 검색은 SQL에서 가장 많이 쓰는 기능이고, `NULL`과 `AND`/`OR` 함정도 여기서 처음 만납니다.
+이것이 `CREATE TABLE`의 핵심입니다.
 
-> 🗄️ **SQL 실습 시리즈 (전 14편)**
-> [← 1편 코랩 MySQL 환경](/database/sql-practice-01-colab-mysql-setup/) · **2편 · 데이터베이스와 테이블** · [시리즈 전체 보기](/categories/#database) · [3편 SELECT와 WHERE →](/database/sql-practice-03-select-where/)
+> 🗄️ **SQL 실습 시리즈 (전 26편)**
+> [← 1편 코랩 MySQL 환경](/database/sql-practice-01-colab-mysql-setup/) · **2편 · 데이터베이스와 테이블** · [시리즈 전체 보기](/categories/#database) · [3편 데이터 입력 INSERT →](/database/sql-practice-03-insert-into/)
+
+**다음 시간 예고** — [SQL 실습 #03] MySQL 데이터 입력하기. 오늘 만든 `students` 테이블에 한 줄씩 넣는 방법, 여러 줄을 한 번에 넣는 방법, 넣은 뒤 확인하는 방법까지 살펴봅니다.
