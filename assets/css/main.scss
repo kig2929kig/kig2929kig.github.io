@@ -363,13 +363,20 @@ textarea {
 /* ==========================================================================
    Home & archive grid cards (entries_layout: grid)
    CSS Grid로 바꿔 카드 높이를 줄맞춤하고, 좁은 화면에서는 한 줄로 쌓습니다.
+   (미니멀 미스테이크는 화면 폭에 따라 html 글자 크기를 16→18→22px로 키우므로,
+    카드 크기는 em이 아니라 px로 고정해 어느 화면에서나 같은 비율로 보이게 합니다.)
    ========================================================================== */
+
+/* 홈 제목이 비어 있을 때 생기는 빈 h1 여백을 없앱니다. */
+.layout--home #page-title:empty {
+  display: none;
+}
 
 .entries-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
-  gap: 1.15em;
-  margin: 0.4em 0 1.6em;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+  margin: 4px 0 28px;
 
   > .grid__item {
     /* Minimal Mistakes 기본 float 그리드 값을 무력화합니다. */
@@ -383,7 +390,7 @@ textarea {
     flex-direction: column;
     height: 100%;
     margin: 0;
-    padding: 1.15em 1.25em 1.25em;
+    padding: 20px 22px 22px;
     background-color: #fff;
     border: 1px solid rgba(0, 0, 0, 0.09);
     border-radius: 12px;
@@ -393,13 +400,13 @@ textarea {
 
   /* 카드 안에 썸네일이 들어오면 카드 여백까지 꽉 채웁니다. */
   .archive__item-teaser {
-    margin: -1.15em -1.25em 1em;
+    margin: -20px -22px 18px;
     border-radius: 11px 11px 0 0;
   }
 
   .archive__item-title {
-    margin: 0.1em 0 0.4em;
-    font-size: 1.02em;
+    margin: 2px 0 8px;
+    font-size: 19px;
     line-height: 1.45;
     letter-spacing: -0.01em;
     /* 기본값은 한 줄 말줄임이라 카드에서는 두 줄까지 보이도록 풀어 줍니다. */
@@ -410,14 +417,23 @@ textarea {
   }
 
   .page__meta {
-    margin: 0 0 0.5em;
-    font-size: 0.72em;
+    margin: 0 0 10px;
+    font-size: 12.5px;
     color: rgba(0, 0, 0, 0.55);
+  }
+
+  /* 날짜와 읽기 시간을 한 줄에 붙여 카드 높이를 아낍니다. */
+  .page__meta-sep {
+    display: inline;
+  }
+
+  .page__meta-sep::before {
+    display: inline;
   }
 
   .archive__item-excerpt {
     margin: 0;
-    font-size: 0.86em;
+    font-size: 15px;
     line-height: 1.65;
     color: #4a4a4a;
     word-break: keep-all;
@@ -438,15 +454,19 @@ textarea {
 @media (max-width: 640px) {
   .entries-grid {
     grid-template-columns: 1fr;
-    gap: 0.95em;
+    gap: 14px;
   }
 
   .entries-grid .archive__item {
-    padding: 1em 1.05em 1.05em;
+    padding: 16px 17px 17px;
     border-radius: 10px;
   }
 
   .entries-grid .archive__item-title {
-    font-size: 1em;
+    font-size: 17px;
+  }
+
+  .entries-grid .archive__item-excerpt {
+    font-size: 14px;
   }
 }
