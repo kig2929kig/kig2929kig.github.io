@@ -2,18 +2,18 @@
 main:
   #- title: "Quick-Start Guide"
   # url: https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/
-  - title: "About"
+  - title: "소개"
     url: /about/
-  - title: "Category"
+  - title: "카테고리"
     url: /categories/
   - title: "연도별"
     url: /year-archive/
-  - title: "Tags"
+  - title: "태그"
     url: /tags/
   # - title: "Sample Collections"
-  #   url: /collection-archive/
+    # url: /collection-archive/
   # - title: "Sitemap"
-  #   url: /sitemap/
+    # url: /sitemap/
 
 # sidebar links (post pages): jump straight to a category on /categories/
 categories_nav:

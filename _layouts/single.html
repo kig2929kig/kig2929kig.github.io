@@ -39,16 +39,18 @@ layout: default
           {% include page__meta.html locale=locale %}
         </header>
       {% endunless %}
-      
-     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4538805184582747"
-     crossorigin="anonymous"></script>
 
       <section class="page__content e-content" itemprop="text">
         {% if page.toc %}
           <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
-            <nav class="toc" aria-label="Table of contents">
-              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: site.data.ui-text[locale].toc_label | default: "On this page" }}</h4></header>
-              {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+            <nav class="toc" aria-label="목차">
+              <details class="toc__details"{% if page.toc_open %} open{% endif %}>
+                <summary class="toc__title">
+                  <span class="toc__title-text"><i class="fas fa-list-ul" aria-hidden="true"></i> {{ page.toc_label | default: site.data.ui-text[locale].toc_label | default: "On this page" }}</span>
+                  <span class="toc__toggle" aria-hidden="true">펼치기</span>
+                </summary>
+                {% include toc.html sanitize=true html=content h_min=2 h_max=3 flat_toc=true item_class="toc__item toc__item--%level%" class="toc__menu" skip_no_ids=true %}
+              </details>
             </nav>
           </aside>
         {% endif %}

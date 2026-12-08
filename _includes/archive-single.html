@@ -11,12 +11,17 @@
   {% assign title = post.title %}
 {% endif %}
 
+{% assign card_category = post.categories[0] %}
+
 <div class="{{ include.type | default: 'list' }}__item">
   <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork"{% if post.locale %} lang="{{ post.locale }}"{% endif %}>
     {% if include.type == "grid" and teaser %}
       <div class="archive__item-teaser">
         <img src="{{ teaser | relative_url }}" alt="">
       </div>
+    {% endif %}
+    {% if card_category and include.type == "grid" %}
+      <span class="archive__item-cat" data-cat="{{ card_category | slugify }}">{{ card_category }}</span>
     {% endif %}
     <h2 class="archive__item-title no_toc p-name" itemprop="headline">
       {% if post.link %}

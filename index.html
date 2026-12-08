@@ -3,3 +3,19 @@ layout: home
 author_profile: true
 entries_layout: grid
 ---
+
+<div class="home-hero">
+  <p class="home-hero__lead">파이썬·리눅스·네트워크·데이터베이스를 <strong>실무 예제</strong>로 정리하는 IT 기술 블로그입니다. 처음 오셨다면 아래 주제에서 골라 보세요.</p>
+  <ul class="home-hero__chips">
+    {%- for item in site.data.navigation.categories_nav %}
+    {%- assign cname = item.title %}
+    {%- assign cposts = site.categories[cname] %}
+    <li>
+      <a href="{{ item.url | relative_url }}" data-cat="{{ cname | slugify }}">
+        <span class="home-hero__chip-name">{{ cname }}</span>
+        {%- if cposts %}<span class="home-hero__chip-count">{{ cposts | size }}</span>{% endif %}
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
