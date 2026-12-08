@@ -99,6 +99,10 @@ SELECT id, name, grade, class_name FROM students;
 
 현재는 데이터가 적습니다. 그래서 인덱스가 있든 없든 속도 차이를 크게 느끼기 어렵습니다. 이번 글의 목적은 **속도 측정보다 인덱스의 개념과 사용법을 이해하는 것**입니다.
 
+![students 테이블 전체 조회](/assets/images/sql-practice/21-students-list.png)
+
+*인덱스가 없어도 데이터가 적으면 금방 조회됩니다. 데이터가 많아질수록 차이가 드러납니다.*
+
 ---
 
 ## 4. PRIMARY KEY는 이미 인덱스가 있다
@@ -180,6 +184,10 @@ name → 인덱스 없음
 ```
 
 그래서 `name`으로 자주 검색한다면 `name` 컬럼에 인덱스를 만들 수 있습니다.
+
+![이름으로 학생 검색](/assets/images/sql-practice/21-name-search.png)
+
+*`WHERE name = '김부장'`으로 한 명을 찾았습니다. 인덱스가 있으면 이 검색이 더 빨라집니다.*
 
 ---
 

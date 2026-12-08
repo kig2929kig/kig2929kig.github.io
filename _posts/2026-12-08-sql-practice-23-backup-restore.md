@@ -116,6 +116,10 @@ USE school;
 SHOW TABLES;
 ```
 
+![school 데이터베이스 확인](/assets/images/sql-practice/23-databases.png)
+
+*system 데이터베이스와 함께 `school`이 보입니다.*
+
 ![school 데이터베이스의 테이블 목록](/assets/images/sql-practice/23-tables.png)
 
 *지금까지 만든 테이블과 VIEW가 보입니다. 이 상태를 통째로 백업합니다.*
