@@ -1,12 +1,12 @@
 ---
 layout: single
-title: 파이썬 이스터 에그(Easter egg)
-excerpt: "파이썬에 숨겨진 이스터 에그를 모아 봤습니다. import this로 출력되는 파이썬의 선(The Zen of Python)을 비롯해 인터프리터에서 만날 수 있는 재미있는 장면을 소개합니다."
+title: "파이썬 이스터 에그: import this와 파이썬의 선 19가지"
+excerpt: "import this를 입력하면 나오는 파이썬의 선(The Zen of Python) 19개 격언을 원문과 함께 풀었습니다. ROT13으로 숨겨진 소스와 다른 이스터 에그도 소개합니다."
 classes: wide
 toc: true
 categories: ["잠시,멈춤"]
 tags: [파이썬, 에세이]
-description: "import this로 나오는 '파이썬의 선(The Zen of Python)' 19개 격언을 원문과 함께 하나씩 풀어 봅니다. ROT13으로 숨겨진 소스와 다른 이스터 에그도 소개합니다."
+description: "import this를 입력하면 나오는 파이썬의 선(The Zen of Python) 19개 격언을 원문과 함께 풀었습니다. ROT13으로 숨겨진 소스와 다른 이스터 에그도 소개합니다."
 ---
 
 이스터 에그(Easter Egg)는 프로그램에 **숨겨 둔 메시지**를 말합니다. 파이썬에는 언어 자체에 들어 있는 유명한 이스터 에그가 있습니다.

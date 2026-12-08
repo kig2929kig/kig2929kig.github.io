@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "깃허브 페이지 만들기(2)"
-excerpt: "깃허브 페이지의 헤더 메뉴를 내 마음대로 구성하는 방법입니다. _data/navigation.yml을 수정하고 _pages 폴더에 메뉴별 페이지를 만드는 과정을 정리했습니다."
+title: "깃허브 페이지 만들기 2: 상단 메뉴와 페이지 추가"
+excerpt: "깃허브 페이지 상단 메뉴를 내 마음대로 구성합니다. _data/navigation.yml을 고치고 _pages 폴더에 About·Tag·Category 페이지를 만드는 과정을 정리했습니다."
 classes: wide
 toc : true
 toc_sticky : true

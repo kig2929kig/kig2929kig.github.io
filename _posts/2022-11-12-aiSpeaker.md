@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "[python] 인공지능 스피커 만들기"
-excerpt: "TTS와 STT, 웹 크롤링을 합쳐 인공지능 스피커를 흉내 내는 프로그램을 만듭니다. 말을 알아듣고 날씨와 뉴스를 읽어 주는 흐름과 전체 코드를 담았습니다."
+title: "파이썬 인공지능 스피커 만들기: TTS·STT 결합 예제"
+excerpt: "말을 걸면 알아듣고 음성으로 대답하는 스피커를 만듭니다. TTS와 STT, 웹 크롤링을 합쳐 날씨·뉴스를 읽어 주는 전체 코드를 정리했습니다."
 classes: wide
 toc: true
 toc_sticky: true

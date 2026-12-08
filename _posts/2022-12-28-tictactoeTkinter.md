@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "[Tkinter] Tic Tac Toe"
-excerpt: "tkinter로 만든 틱택토 게임입니다. 3×3 보드를 클릭으로 두고 승패를 판정하는 화면 구성과 게임 로직 전체를 코드로 담았습니다."
+title: "tkinter 틱택토 게임 만들기: 승패 판정과 minimax"
+excerpt: "3×3 보드에서 O와 X를 번갈아 놓는 틱택토를 tkinter로 만듭니다. 버튼 배치, 차례 넘기기, 승패 판정과 컴퓨터 대결(minimax)까지 전체 코드를 담았습니다."
 classes: wide
 toc: true
 toc_sticky: true

@@ -3,7 +3,15 @@
 {%- assign title_separator = site.title_separator | default: '-' -%}
 
 {%- assign page_title = page.title | default: site.title | replace: '|', '&#124;' -%}
-{%- if page_title contains site.title -%}
+{%- comment -%}
+  글(post)에는 사이트명 꼬리말을 붙이지 않는다.
+  구글 검색결과 제목은 폭이 약 600px로 잘리는데, ' - 꿈꾸는 돈키호테'가 그 폭의 4분의 1을
+  차지해 정작 검색어가 잘려 나갔다(예: 라즈베리파이 SSH 글). 사이트명은 구글이 결과 상단에
+  사이트 이름으로 따로 표시하므로(og:site_name·홈 title로 인식) 브랜드 노출은 유지된다.
+{%- endcomment -%}
+{%- if page.date -%}
+  {%- assign seo_title = page_title | replace: '|', '&#124;' -%}
+{%- elsif page_title contains site.title -%}
   {%- assign seo_title = page_title | replace: '|', '&#124;' -%}
 {%- else -%}
   {%- assign seo_title = page_title | append: " " | append: title_separator | append: " " | append: site.title | replace: '|', '&#124;' -%}
