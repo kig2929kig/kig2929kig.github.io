@@ -132,7 +132,7 @@ print(fact(5))    # 120
 
 ## 4. 호출 스택 이해하기
 
-![factorial(4)의 재귀 호출이 스택에 쌓였다가 반환되며 계산되는 과정](/assets/images/diagrams/recursion-call-stack.png)
+[![factorial(4)의 재귀 호출이 스택에 쌓였다가 반환되며 계산되는 과정](/assets/images/diagrams/recursion-call-stack.png)](/assets/images/diagrams/recursion-call-stack.png)
 
 *내려갈 때는 계산을 미뤄 두고 쌓기만 하다가, 기저 조건에서 만난 값으로 거꾸로 계산한다.*
 

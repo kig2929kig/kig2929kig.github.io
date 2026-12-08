@@ -18,7 +18,7 @@ tags: [데이터베이스, SQL]
 
 ## 🚦 1. 인덱스가 필요한 이유: Full Table Scan vs Index Scan
 
-![인덱스가 없을 때와 있을 때 읽는 페이지 수 비교](/assets/images/diagrams/index-full-scan-vs-index-scan.png)
+[![인덱스가 없을 때와 있을 때 읽는 페이지 수 비교](/assets/images/diagrams/index-full-scan-vs-index-scan.png)](/assets/images/diagrams/index-full-scan-vs-index-scan.png)
 
 *같은 1행을 찾아도 인덱스가 없으면 1,000페이지, 있으면 4페이지를 읽는다.*
 
@@ -53,7 +53,7 @@ WHERE email = 'kang@example.com';
 
 ### B-Tree 인덱스의 구조 (직관적으로)
 
-![B-Tree 인덱스 탐색 흐름: 루트에서 브랜치, 리프로 내려가 행을 찾는다](/assets/images/diagrams/index-btree-lookup.png)
+[![B-Tree 인덱스 탐색 흐름: 루트에서 브랜치, 리프로 내려가 행을 찾는다](/assets/images/diagrams/index-btree-lookup.png)](/assets/images/diagrams/index-btree-lookup.png)
 
 *루트 → 브랜치 → 리프로 내려가며 범위를 좁히고, 마지막에 실제 행을 한 번 더 읽는다.*
 

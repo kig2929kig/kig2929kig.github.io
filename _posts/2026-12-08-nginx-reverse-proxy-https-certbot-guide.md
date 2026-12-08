@@ -16,7 +16,7 @@ tags: [네트워크, 서버 구축, 보안]
 
 ---
 
-![Nginx 리버스 프록시와 HTTPS 구조: 브라우저, Nginx, 파이썬 앱, DB의 관계](/assets/images/diagrams/nginx-reverse-proxy-https.png)
+[![Nginx 리버스 프록시와 HTTPS 구조: 브라우저, Nginx, 파이썬 앱, DB의 관계](/assets/images/diagrams/nginx-reverse-proxy-https.png)](/assets/images/diagrams/nginx-reverse-proxy-https.png)
 
 *브라우저는 Nginx와만 HTTPS로 이야기하고, Nginx가 뒤쪽 앱(127.0.0.1:8000)으로 요청을 넘긴다.*
 

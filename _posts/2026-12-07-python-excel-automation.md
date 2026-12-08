@@ -16,7 +16,7 @@ excerpt: "매달 같은 양식의 엑셀 보고서를 손으로 만들고 있다
 
 ---
 
-![CSV 원본에서 pandas 집계, openpyxl 서식, 엑셀 보고서 저장까지의 흐름](/assets/images/diagrams/openpyxl-automation-pipeline.png)
+[![CSV 원본에서 pandas 집계, openpyxl 서식, 엑셀 보고서 저장까지의 흐름](/assets/images/diagrams/openpyxl-automation-pipeline.png)](/assets/images/diagrams/openpyxl-automation-pipeline.png)
 
 *데이터는 pandas가, 모양은 openpyxl이 맡는다. 이 분업이 자동화의 기본 구조다.*
 

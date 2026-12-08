@@ -108,7 +108,7 @@ print(x, y)         # 10 11  ← x는 그대로
 
 ---
 
-![파이썬 변수는 이름표이고, int·float·str·bool·None의 차이를 정리한 그림](/assets/images/diagrams/python-types-and-variables.png)
+[![파이썬 변수는 이름표이고, int·float·str·bool·None의 차이를 정리한 그림](/assets/images/diagrams/python-types-and-variables.png)](/assets/images/diagrams/python-types-and-variables.png)
 
 *변수는 값을 담는 상자가 아니라 값에 붙는 이름표다. 자료형은 값에 따라온다.*
 

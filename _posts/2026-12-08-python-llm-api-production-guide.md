@@ -23,7 +23,7 @@ tags: [인공지능, 파이썬, 파이썬 프로젝트]
 
 ---
 
-![요청 준비, API 호출, 응답 검증, 사용자 전달과 재시도·비용·관측성 구조](/assets/images/diagrams/llm-api-production-flow.png)
+[![요청 준비, API 호출, 응답 검증, 사용자 전달과 재시도·비용·관측성 구조](/assets/images/diagrams/llm-api-production-flow.png)](/assets/images/diagrams/llm-api-production-flow.png)
 
 *운영 코드는 한 번 부르고 끝나지 않는다. 검증하고, 실패하면 다시 부르고, 기록을 남긴다.*
 

@@ -27,7 +27,7 @@ nohup python3 app.py &
 
 ---
 
-![systemd 서비스의 상태 전이: inactive, activating, active, deactivating, failed](/assets/images/diagrams/systemd-service-lifecycle.png)
+[![systemd 서비스의 상태 전이: inactive, activating, active, deactivating, failed](/assets/images/diagrams/systemd-service-lifecycle.png)](/assets/images/diagrams/systemd-service-lifecycle.png)
 
 *start·stop·restart는 상태를 바꾸는 명령이고, Restart=always면 실패해도 systemd가 다시 띄운다.*
 

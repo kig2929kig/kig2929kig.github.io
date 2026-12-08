@@ -26,7 +26,7 @@ docker network connect app-net db
 
 ---
 
-![docker-compose.yml 하나로 만들어지는 web·db 컨테이너와 네트워크·볼륨 구조](/assets/images/diagrams/docker-compose-architecture.png)
+[![docker-compose.yml 하나로 만들어지는 web·db 컨테이너와 네트워크·볼륨 구조](/assets/images/diagrams/docker-compose-architecture.png)](/assets/images/diagrams/docker-compose-architecture.png)
 
 *컨테이너 두 대가 같은 네트워크에서 이름(web, db)으로 통신하고, 데이터는 볼륨에 남는다.*
 
