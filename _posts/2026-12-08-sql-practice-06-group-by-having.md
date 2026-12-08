@@ -316,7 +316,80 @@ LIMIT 3;
 
 ---
 
-## 8. 오늘 실습 전체 코드
+## 8. 자주 쓰는 응용 세 가지
+
+### 1) 그룹별 비율 구하기
+
+"1학년이 전체의 몇 %인가"는 분모를 서브쿼리로 가져와 계산합니다.
+
+```sql
+SELECT grade,
+       COUNT(*) AS 인원,
+       ROUND(COUNT(*) * 100 / (SELECT COUNT(*) FROM students), 1) AS 비율
+FROM students
+GROUP BY grade
+ORDER BY grade;
+```
+
+| grade | 인원 | 비율 |
+|---|---:|---:|
+| NULL | 1 | 7.7 |
+| 1 | 4 | 30.8 |
+| 2 | 4 | 30.8 |
+| 3 | 4 | 30.8 |
+
+`COUNT(*)`를 두 번 쓰는 것이 어색해 보이지만, 하나는 그룹의 인원이고 다른 하나는 전체 인원입니다. 비율의 합이 100이 되지 않을 수 있는 것은 반올림 때문입니다.
+
+### 2) 그룹 안의 이름 모아 보기
+
+`GROUP BY`를 하면 이름은 사라집니다. 이때 `GROUP_CONCAT`으로 한 줄에 모을 수 있습니다.
+
+```sql
+SELECT grade,
+       GROUP_CONCAT(name ORDER BY id SEPARATOR ', ') AS 학생들
+FROM students
+GROUP BY grade
+ORDER BY grade;
+```
+
+| grade | 학생들 |
+|---|---|
+| NULL | 정보없음 |
+| 1 | 혼이, 파이썬, 김코딩, 정렬이 |
+| 2 | 라즈베리, 데이터왕, 홍길동, 제한이 |
+| 3 | 김부장, 리눅스, 이몽룡, 그룹이 |
+
+> ⚠️ `GROUP_CONCAT`의 결과는 기본 최대 길이(`group_concat_max_len`, 1024바이트)를 넘으면 **조용히 잘립니다.** 이름이 많다면 `SET SESSION group_concat_max_len = 100000;`처럼 늘려야 합니다. 리포트용으로만 쓰고, 프로그램에서 처리할 데이터라면 행으로 받는 편이 좋습니다.
+
+### 3) 소계와 총계: WITH ROLLUP
+
+```sql
+SELECT grade, COUNT(*) AS 인원, ROUND(AVG(score), 1) AS 평균
+FROM students
+GROUP BY grade WITH ROLLUP;
+```
+
+| grade | 인원 | 평균 |
+|---|---:|---:|
+| NULL | 1 | NULL |
+| 1 | 4 | 89.0 |
+| 2 | 4 | 82.3 |
+| 3 | 4 | 88.5 |
+| NULL | 13 | 86.4 |
+
+마지막 행이 **전체 총계**입니다. 편리하지만 함정이 있습니다. **원래 `grade`가 NULL인 그룹과 총계 행이 똑같이 NULL로 보입니다.** MySQL 8.0에서는 `GROUPING()` 함수로 구분할 수 있습니다.
+
+```sql
+SELECT grade, COUNT(*) AS 인원, GROUPING(grade) AS is_total
+FROM students
+GROUP BY grade WITH ROLLUP;
+```
+
+`is_total`이 `1`이면 총계 행입니다. 초보 단계에서는 "ROLLUP을 쓰면 NULL이 두 종류로 섞인다"는 사실만 기억해도 충분합니다.
+
+---
+
+## 9. 오늘 실습 전체 코드
 
 ```sql
 USE school;

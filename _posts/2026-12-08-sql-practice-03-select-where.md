@@ -372,7 +372,85 @@ SELECT name WHERE grade = 3 FROM students;     -- ERROR 1064
 
 ---
 
-## 10. 오늘 실습 전체 코드
+## 10. 연습 문제
+
+배운 것을 손으로 확인해 봅니다. 먼저 정답을 보지 말고 직접 작성해 보세요. (아래 데이터 기준)
+
+**1) 2학년 학생의 이름과 학과를 조회하세요.**
+
+```sql
+SELECT name, class_name FROM students WHERE grade = 2;
+```
+
+```text
+4 rows: 라즈베리/임베디드반, 데이터왕/데이터베이스반, 홍길동/컴퓨터과, 제한이/SQL반
+```
+
+**2) '컴퓨터과'가 아닌 학생을 조회하세요.**
+
+```sql
+SELECT name, class_name FROM students WHERE class_name <> '컴퓨터과';
+```
+
+```text
+8 rows
+```
+
+여기서 **9행이 아니라 8행**이라는 점이 함정입니다. `class_name`이 NULL인 `정보없음`은 `<>` 비교에서 빠지기 때문입니다. NULL까지 포함하려면 조건을 더해야 합니다.
+
+```sql
+SELECT name, class_name FROM students
+WHERE class_name <> '컴퓨터과' OR class_name IS NULL;
+```
+
+```text
+9 rows
+```
+
+**3) 이름이 '이'로 끝나는 학생을 조회하세요.**
+
+```sql
+SELECT name FROM students WHERE name LIKE '%이';
+```
+
+```text
+4 rows: 혼이, 정렬이, 제한이, 그룹이
+```
+
+**4) 학년 또는 학과가 비어 있는 학생을 조회하세요.**
+
+```sql
+SELECT name FROM students WHERE grade IS NULL OR class_name IS NULL;
+```
+
+```text
+1 row: 정보없음
+```
+
+**5) 1학년이면서 SQL반인 학생을 조회하세요.**
+
+```sql
+SELECT name FROM students WHERE grade = 1 AND class_name = 'SQL반';
+```
+
+```text
+1 row: 정렬이
+```
+
+**6) 학과별 학생 수를 많은 순으로 조회하세요.** (6편 예고)
+
+```sql
+SELECT class_name, COUNT(*) AS 인원
+FROM students
+GROUP BY class_name
+ORDER BY 인원 DESC;
+```
+
+정답을 맞히는 것보다, **틀렸을 때 왜 틀렸는지**를 확인하는 편이 오래 남습니다. 특히 2번처럼 NULL이 끼어드는 문제는 실무에서도 자주 사고를 냅니다.
+
+---
+
+## 11. 오늘 실습 전체 코드
 
 새 환경에서 아래를 실행하면 이번 편 실습 상태가 됩니다.
 

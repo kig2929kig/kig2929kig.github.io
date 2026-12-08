@@ -281,7 +281,56 @@ ORDER BY sc.score DESC;
 
 ---
 
-## 7. 무엇을 고를까: 판단 기준
+## 7. FROM 절 서브쿼리: 파생 테이블
+
+`FROM` 뒤에도 서브쿼리를 쓸 수 있습니다. **"쿼리 결과를 하나의 표처럼 취급"** 하는 방식이고, 파생 테이블(derived table)이라고 부릅니다.
+
+학생별 평균을 먼저 구하고, 그 결과에서 90점 이상만 고릅니다.
+
+```sql
+SELECT t.name AS 학생, t.avg AS 평균
+FROM (
+  SELECT s.id, s.name, ROUND(AVG(sc.score), 1) AS avg
+  FROM scores AS sc
+  JOIN students AS s ON sc.student_id = s.id
+  GROUP BY s.id, s.name
+) AS t
+WHERE t.avg >= 90
+ORDER BY t.avg DESC;
+```
+
+| 학생 | 평균 |
+|---|---:|
+| 혼이 | 93.5 |
+
+안쪽 쿼리가 만든 표(이름·평균)에 `t`라는 별명을 붙이고, 바깥에서 `WHERE`를 겁니다. `GROUP BY` 결과에 조건을 걸 때 `HAVING`(6편)을 써도 되지만, **파생 테이블로 나누면 "집계 → 필터 → 정렬"이 단계별로 보여** 읽기 쉬워집니다.
+
+같은 결과를 `HAVING`으로 쓰면 이렇게 됩니다.
+
+```sql
+SELECT s.name AS 학생, ROUND(AVG(sc.score), 1) AS 평균
+FROM scores AS sc
+JOIN students AS s ON sc.student_id = s.id
+GROUP BY s.id, s.name
+HAVING AVG(sc.score) >= 90
+ORDER BY 평균 DESC;
+```
+
+둘 다 결과는 같습니다. **한 번만 집계하면 되는 경우는 `HAVING`, 집계 결과를 여러 번 재사용하거나 다른 표와 다시 조인해야 할 때는 파생 테이블**이 편합니다.
+
+> ⚠️ 파생 테이블에는 **반드시 별명**이 필요합니다. `AS t`를 빼면 `ERROR 1248 (42000): Every derived table must have its own alias`가 납니다.
+
+### 서브쿼리 위치별 정리
+
+| 위치 | 이름 | 돌려주는 값 | 예 |
+|---|---|---|---|
+| `WHERE` | 스칼라/다중 행 | 값 1개 또는 여러 개 | `score > (SELECT AVG(score) …)` |
+| `SELECT` | 스칼라 | 행마다 값 1개 | `(SELECT subject_name …)` |
+| `FROM` | 파생 테이블 | 표 | `FROM (SELECT …) AS t` |
+
+---
+
+## 8. 무엇을 고를까: 판단 기준
 
 | 상황 | 추천 |
 |---|---|
@@ -295,7 +344,7 @@ ORDER BY sc.score DESC;
 
 ---
 
-## 8. 서브쿼리의 함정
+## 9. 서브쿼리의 함정
 
 ### 1) NOT IN과 NULL
 
@@ -345,7 +394,7 @@ SELECT * FROM (SELECT name FROM students);        -- ERROR 1248
 
 ---
 
-## 9. 오늘 실습 전체 코드
+## 10. 오늘 실습 전체 코드
 
 ```sql
 USE school;

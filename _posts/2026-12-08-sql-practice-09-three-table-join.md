@@ -253,7 +253,110 @@ LIMIT 3;
 
 ---
 
-## 6. 한눈에 보는 조인 순서
+## 6. 실전: 성적 리포트 만들기
+
+세 테이블을 붙이는 가장 흔한 목적은 **리포트**입니다. 학생별 총점·평균·과목 수를 한 번에 뽑아 봅니다.
+
+```sql
+SELECT s.name              AS 학생,
+       COUNT(*)            AS 과목수,
+       SUM(sc.score)       AS 총점,
+       ROUND(AVG(sc.score), 1) AS 평균
+FROM scores AS sc
+JOIN students AS s ON sc.student_id = s.id
+GROUP BY s.id, s.name
+ORDER BY 평균 DESC;
+```
+
+| 학생 | 과목수 | 총점 | 평균 |
+|---|---:|---:|---:|
+| 혼이 | 2 | 187 | 93.5 |
+| 라즈베리 | 1 | 88 | 88.0 |
+| 김부장 | 3 | 263 | 87.7 |
+| 리눅스 | 2 | 172 | 86.0 |
+
+여기에 **전체 평균과의 차이**를 붙이면 리포트다워집니다. 전체 평균은 서브쿼리로 한 값을 구해 뺍니다(10편에서 자세히).
+
+```sql
+SELECT s.name AS 학생,
+       ROUND(AVG(sc.score), 1) AS 평균,
+       ROUND(AVG(sc.score) - (SELECT AVG(score) FROM scores), 1) AS 전체평균차
+FROM scores AS sc
+JOIN students AS s ON sc.student_id = s.id
+GROUP BY s.id, s.name
+ORDER BY 평균 DESC;
+```
+
+| 학생 | 평균 | 전체평균차 |
+|---|---:|---:|
+| 혼이 | 93.5 | 4.8 |
+| 라즈베리 | 88.0 | -0.8 |
+| 김부장 | 87.7 | -1.1 |
+| 리눅스 | 86.0 | -2.8 |
+
+전체 평균이 88.75점이므로, 혼이만 평균을 웃돌고 나머지는 아래입니다. `-0.8` 같은 음수 차이는 "평균보다 조금 낮다"는 뜻이고, 반올림 때문에 합이 0이 되지 않을 수 있습니다.
+
+### 과목별 1등 뽑기
+
+"과목별 최고점"은 `GROUP BY`로 최댓값만 구하면 **누가** 받았는지 알 수 없습니다. 이럴 때 상관 서브쿼리를 씁니다.
+
+```sql
+SELECT sub.subject_name AS 과목, s.name AS 학생, sc.score AS 점수
+FROM scores AS sc
+JOIN students AS s   ON sc.student_id = s.id
+JOIN subjects AS sub ON sc.subject_id = sub.id
+WHERE sc.score = (
+  SELECT MAX(x.score) FROM scores AS x WHERE x.subject_id = sc.subject_id
+)
+ORDER BY sub.id;
+```
+
+| 과목 | 학생 | 점수 |
+|---|---|---:|
+| SQL | 혼이 | 95 |
+| Linux | 리눅스 | 92 |
+| Python | 김부장 | 88 |
+| Python | 라즈베리 | 88 |
+| Java | 혼이 | 92 |
+
+Python은 88점이 두 명이라 두 행이 나옵니다. **동점 처리**는 SQL이 알아서 해 주지 않으니, "한 명만" 필요하면 `ORDER BY`와 `LIMIT`을 쓰거나 별도 기준을 정해야 합니다.
+
+---
+
+## 7. SELF JOIN: 같은 표를 두 번 조인하기
+
+조인 상대가 다른 표일 필요는 없습니다. 같은 표에 별명을 두 개 붙이면 **자기 자신과 비교**할 수 있습니다. "같은 과목에서 나보다 점수가 높은 학생"을 찾아봅니다.
+
+```sql
+SELECT me.name   AS 학생,
+       other.name AS 비교대상,
+       sub.subject_name AS 과목,
+       me_sc.score   AS 내점수,
+       other_sc.score AS 비교점수
+FROM scores AS me_sc
+JOIN scores AS other_sc
+  ON me_sc.subject_id = other_sc.subject_id
+ AND me_sc.score < other_sc.score
+JOIN students AS me    ON me.id = me_sc.student_id
+JOIN students AS other ON other.id = other_sc.student_id
+JOIN subjects AS sub   ON sub.id = me_sc.subject_id
+ORDER BY sub.id, me.name;
+```
+
+| 학생 | 비교대상 | 과목 | 내점수 | 비교점수 |
+|---|---|---|---:|---:|
+| 김부장 | 혼이 | SQL | 85 | 95 |
+| 리눅스 | 김부장 | SQL | 80 | 85 |
+| 리눅스 | 혼이 | SQL | 80 | 95 |
+| 김부장 | 리눅스 | Linux | 90 | 92 |
+
+`ON me_sc.score < other_sc.score`가 핵심입니다. **조인 조건에 부등호를 쓰는 것**이 SELF JOIN의 특징이고, 이 조건이 없으면 모든 쌍이 나옵니다. "1등 구하기", "앞뒤 데이터 비교하기", "조직도에서 상사 찾기" 같은 문제가 모두 이 형태입니다.
+
+> 💡 SELF JOIN은 같은 표를 두 번 읽으므로 데이터가 크면 느립니다. 필요한 컬럼만 `SELECT`하고, `WHERE`로 먼저 범위를 좁히세요.
+
+---
+
+## 8. 한눈에 보는 조인 순서
 
 ```text
 FROM scores sc                          -- 성적 8건
@@ -270,7 +373,7 @@ LIMIT ...                               -- 개수 제한
 
 ---
 
-## 7. 자주 하는 실수
+## 9. 자주 하는 실수
 
 | 실수 | 증상 | 해결 |
 |---|---|---|
@@ -296,7 +399,7 @@ JOIN subjects sub ON sc.subject_id = sub.id;   -- 8이어야 정상
 
 ---
 
-## 8. 오늘 실습 전체 코드
+## 10. 오늘 실습 전체 코드
 
 ```sql
 USE school;
