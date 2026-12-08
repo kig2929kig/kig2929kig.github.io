@@ -5,7 +5,6 @@ description: "꿈꾸는 돈키호테가 처리하는 정보(거의 없습니다)
 permalink: /privacy/
 classes: wide
 author_profile: false
-last_modified_at: 2026-12-08
 ---
 
 _최종 개정: 2026년 12월 8일_
@@ -50,7 +49,7 @@ GitHub가 보관하는 접속 기록의 처리 방법은 [GitHub 개인정보 �
 
 - 맞춤형 광고를 끄려면 [Google 광고 설정](https://adssettings.google.com/)에서 해제할 수 있습니다.
 - 제3자 공급업체의 맞춤형 광고 쿠키 사용을 끄려면 [www.aboutads.info](https://www.aboutads.info/choices/)를 방문하세요.
-- Google이 파트너 사이트와 앱에서 정보를 사용하는 방식은 [이 안내](https://policies.google.com/technologies/partner-sites)에, Google 광고 제품을 통해 정보를 받을 수 있는 광고 기술 제공업체 목록은 [이 목록](https://support.google.com/publisherpolicies/answer/9012903)에 정리되어 있습니다.
+- Google이 파트너 사이트와 앱에서 정보를 사용하는 방식은 [이 안내](https://policies.google.com/technologies/partner-sites)에, Google 광고 제품을 통해 정보를 받을 수 있는 광고 기술 제공업체 목록은 [이 목록](https://support.google.com/adsense/answer/9012903)에 정리되어 있습니다.
 
 유럽경제지역(EEA)·영국·스위스 이용자에게는 맞춤형 광고 게재에 동의가 필요하며, 동의 메시지가 표시되는 경우 그 메시지의 '개인정보 설정' 또는 '옵션 관리'에서 언제든 선택을 바꾸거나 철회할 수 있습니다. 맞춤형 광고를 거부해도 광고의 수는 줄지 않고, 비맞춤형 광고로 바뀝니다.
 
@@ -86,7 +85,7 @@ GitHub가 보관하는 접속 기록의 처리 방법은 [GitHub 개인정보 �
 권리 침해에 대한 구제를 받으려면 다음 기관에 상담하거나 신고할 수 있습니다.
 
 - 개인정보보호위원회: [privacy.go.kr](https://www.privacy.go.kr/)
-- 개인정보 분쟁조정위원회: [kopico.go.kr](https://www.kopico.go.kr/), 1833-6972
+- 개인정보 분쟁조정위원회: [kopico.go.kr](https://www.kopico.go.kr/main/main.do), 1833-6972
 - 한국인터넷진흥원 개인정보침해신고센터: [privacy.kisa.or.kr](https://privacy.kisa.or.kr/), 국번 없이 118
 - 영국: 정보위원회(ICO, [ico.org.uk](https://ico.org.uk/)), EEA: 거주 국가의 감독기관
 

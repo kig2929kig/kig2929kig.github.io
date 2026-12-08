@@ -1128,15 +1128,15 @@ blockquote p,
 
 /* 개인정보처리방침 링크 (모든 페이지 하단) ------------------------------- */
 .page__footer-legal {
-  margin-top: 0.4em;
-  text-align: center;
+  margin-top: 0.35em;
+  text-align: left;
   font-family: $global-font-family;
-  font-size: $type-size-6;
+  font-size: $type-size-7;
 }
 
 .page__footer-legal a {
   display: inline-block;
-  padding: 0.35em 0.5em;
+  padding: 0.3em 0.5em 0.3em 0;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
