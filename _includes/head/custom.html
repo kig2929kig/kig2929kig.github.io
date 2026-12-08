@@ -1,7 +1,11 @@
 <!-- start custom head snippets -->
 
-<!-- Google AdSense (Auto ads) -->
+<!-- Google AdSense (Auto ads)
+     404 페이지에는 싣지 않습니다. GitHub Pages는 없는 주소를 404.html로 응답하는데,
+     AdSense는 내용이 없는 오류 페이지에 광고를 허용하지 않습니다. -->
+{% unless page.url == '/404.html' or page.permalink == '/404.html' %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4538805184582747" crossorigin="anonymous"></script>
+{% endunless %}
 
 <!-- Pretendard Korean webfont (variable, dynamic subset) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
