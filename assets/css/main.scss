@@ -60,6 +60,19 @@ body {
   color: var(--ink);
 }
 
+/* 테마 기본값(p{text-align:justify;word-break:break-all})은 한글에서
+   단어 사이를 벌리고 단어를 중간에서 끊기 때문입니다. */
+p,
+li,
+dd,
+dt,
+blockquote p,
+.home-hero__lead {
+  text-align: start;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 ::selection {
   background: rgba(0, 146, 202, 0.18);
 }
