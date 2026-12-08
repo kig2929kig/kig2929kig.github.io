@@ -4,7 +4,7 @@ title: "[컴퓨터 해결백과 #04] DNS 서버가 응답하지 않습니다: �
 classes: wide
 toc: true
 categories: [Network]
-tags: [컴퓨터해결백과, DNS오류, DNS서버, 인터넷안됨, ipconfig, flushdns, 네트워크복구]
+tags: [컴퓨터 문제해결, 네트워크]
 excerpt: "인터넷은 살아 있는데 'DNS 서버가 응답하지 않습니다'나 'DNS_PROBE_FINISHED_NO_INTERNET'이 뜬다면 이름 풀이만 죽은 상태입니다. CMD 세 줄과 DNS 서버 교체로 5분 안에 복구하는 방법, 그리고 진짜 원인을 구분하는 ping·nslookup 진단법을 정리했습니다."
 ---
 

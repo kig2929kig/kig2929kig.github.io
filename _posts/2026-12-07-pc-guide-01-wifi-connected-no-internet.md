@@ -4,7 +4,7 @@ title: "[컴퓨터 해결백과 #01] 와이파이 '연결됨, 인터넷 없음' 
 classes: wide
 toc: true
 categories: [Network]
-tags: [컴퓨터해결백과, 와이파이, 인터넷없음, 네트워크오류, ipconfig, DNS, 윈도우문제해결]
+tags: [컴퓨터 문제해결, 네트워크]
 excerpt: "와이파이에 '연결됨, 인터넷 없음'이 뜨면 무선은 잡혔지만 그 뒤 구간이 끊긴 것입니다. ipconfig와 ping 세 줄로 원인 구간을 5분 안에 찾아내고, DHCP 갱신부터 DNS 지정·프로토콜 리셋까지 순서대로 고치는 체크리스트입니다."
 ---
 

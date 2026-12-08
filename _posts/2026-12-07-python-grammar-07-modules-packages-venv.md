@@ -4,7 +4,7 @@ title: "[파이썬 문법 #07] 모듈, 패키지, 가상환경: import 원리부
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 모듈, 패키지, import, venv, pip, 가상환경]
+tags: [파이썬, 파이썬 문법, 개발 환경]
 excerpt: "코드가 길어지면 파일을 나눠야 하고, 파일이 늘면 환경을 분리해야 합니다. import의 탐색 순서와 캐시, if __name__ == \"__main__\"의 의미, 패키지 구조, venv와 pip로 프로젝트별 환경을 관리하는 법을 정리했습니다."
 ---
 

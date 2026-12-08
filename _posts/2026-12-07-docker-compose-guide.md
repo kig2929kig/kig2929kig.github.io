@@ -4,7 +4,7 @@ title: "[DevOps] Docker Compose 입문: docker-compose.yml 하나로 Nginx + DB 
 classes: wide
 toc: true
 categories: ["블로그 & DevOps"]
-tags: [Docker, DockerCompose, Nginx, PostgreSQL, 컨테이너, DevOps, 서버구축]
+tags: [도커, 서버 구축]
 excerpt: "docker run 명령어를 여러 줄 붙여넣던 시대는 끝났습니다. docker-compose.yml 하나로 Nginx와 PostgreSQL을 함께 띄우고, 로그·볼륨·포트 문제까지 정리했습니다."
 ---
 

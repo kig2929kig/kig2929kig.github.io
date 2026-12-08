@@ -4,7 +4,7 @@ title: "[파이썬 문법 #04] 반복문 마스터: for, while, range, enumerate
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 반복문, for, while, enumerate, zip, 컴프리헨션]
+tags: [파이썬, 파이썬 문법]
 excerpt: "for와 while의 차이, range의 끝값 규칙, enumerate·zip으로 인덱스와 여러 리스트를 함께 다루는 법, 그리고 컴프리헨션 입문까지 한 편에 정리했습니다. 반복문 안에서 리스트를 수정하면 생기는 버그와 무한 루프 탈출법도 다룹니다."
 ---
 

@@ -4,7 +4,7 @@ title: "[마인크래프트 파이썬 #02] blocks.place()와 pos() — 좌표로
 classes: wide
 toc: true
 categories: [Python]
-tags: [마인크래프트에듀케이션, 마인크래프트코딩, 파이썬, MakeCode, 코딩교육, 좌표, blocks.place]
+tags: [마인크래프트, 코딩 교육, 파이썬]
 excerpt: "블록을 원하는 위치에 놓는 blocks.place()와 상대 좌표 pos(x, y, z)를 배웁니다. X·Y·Z 축의 방향, 높이를 바꿔 램프 3개 설치하기, 계단과 통로 만들기까지 활동 4개로 좌표 감각을 잡습니다."
 ---
 

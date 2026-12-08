@@ -915,6 +915,19 @@ blockquote p,
    7. Post footer: related, pagination, share, comments
    ========================================================================== */
 
+/* 태그 페이지 상단 안내 문구 -------------------------------------------- */
+.taxonomy__lead {
+  margin: 0 0 1.1em;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.taxonomy__lead strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 /* 카테고리·태그·연도 인덱스: 홈 주제 칩과 같은 알약형 목록 --------------- */
 .taxonomy__index {
   display: flex;

@@ -5,11 +5,7 @@ excerpt: "터미널에서 문자만으로 돌아가는 디지털 시계를 만�
 classes: wide
 toc: true
 categories: [Python]
-tags:
-  - python
-  - 파이썬
-  - 시계
-  - ascii
+tags: [파이썬 프로젝트, 파이썬]
 description: "터미널에 글자로 숫자를 찍어 만드는 디지털 시계입니다. 3줄 버퍼로 숫자를 그리는 원리와 함께, 원문 코드의 화면 지우기·초 비교 문제를 고친 수정판을 정리했습니다."
 ---
 

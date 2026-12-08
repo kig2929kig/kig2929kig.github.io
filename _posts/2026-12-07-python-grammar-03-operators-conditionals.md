@@ -4,7 +4,7 @@ title: "[파이썬 문법 #03] 연산자와 조건문: if/elif/else, 진리값 �
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 조건문, 연산자, match, 삼항연산자]
+tags: [파이썬, 파이썬 문법]
 excerpt: "산술·비교·논리 연산자의 정확한 동작과 if/elif/else, 그리고 파이썬 3.10의 match 문까지 정리했습니다. and/or가 True 대신 값을 돌려주는 이유, 음수 나눗셈의 함정, 조건문에서 자주 하는 실수도 함께 다룹니다."
 ---
 

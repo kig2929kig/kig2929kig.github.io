@@ -5,12 +5,7 @@ excerpt: "코랩에서 네이버 뉴스 제목을 모아 워드 클라우드를 
 classes: wide
 toc: true
 categories: [Python]
-tags:
-  - python
-  - wordcloud
-  - konlpy
-  - 코랩
-  - 크롤링
+tags: [데이터 분석, 파이썬, 코랩]
 description: "네이버 뉴스 제목을 모아 형태소를 분석하고 워드 클라우드로 시각화합니다. 코랩 한글 폰트 설정, konlpy(Okt) 사용법, 지금 실행할 때 달라지는 부분까지 정리했습니다."
 ---
 

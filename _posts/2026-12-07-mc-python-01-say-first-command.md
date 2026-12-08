@@ -4,7 +4,7 @@ title: "[마인크래프트 파이썬 #01] player.say() — 코드로 말 걸기
 classes: wide
 toc: true
 categories: [Python]
-tags: [마인크래프트에듀케이션, 마인크래프트코딩, 파이썬, MakeCode, 코딩교육, 코드빌더, player.say]
+tags: [마인크래프트, 코딩 교육, 파이썬]
 excerpt: "마인크래프트 에듀케이션 파이썬 10편 시리즈의 첫 편입니다. 코드 빌더를 여는 법부터 command_group.command_name() 구조, 따옴표가 있고 없고의 차이, 채팅창에 계산 결과를 출력하는 방법까지 활동 3개로 익힙니다."
 ---
 

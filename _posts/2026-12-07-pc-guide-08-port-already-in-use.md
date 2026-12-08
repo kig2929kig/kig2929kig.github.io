@@ -4,7 +4,7 @@ title: "[컴퓨터 해결백과 #08] \"포트가 이미 사용 중입니다\" �
 classes: wide
 toc: true
 categories: [Network]
-tags: [컴퓨터해결백과, 포트오류, EADDRINUSE, netstat, taskkill, 8080포트, 개발환경]
+tags: [컴퓨터 문제해결, 개발 환경]
 excerpt: "EADDRINUSE, 10048, 'Port 8080 was already in use'는 모두 같은 뜻입니다. netstat과 Get-NetTCPConnection으로 점유 프로세스를 찾아 안전하게 종료하는 법, PID 4·Hyper-V 예약 포트처럼 함부로 죽일 수 없는 경우의 해결법까지 정리했습니다."
 ---
 

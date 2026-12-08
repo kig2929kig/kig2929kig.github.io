@@ -5,7 +5,7 @@ excerpt: "B-Tree 인덱스 동작 원리부터 복합 인덱스 컬럼 순서, E
 classes: wide
 toc: true
 categories: [Database]
-tags: [SQL, MySQL, PostgreSQL, 인덱스, EXPLAIN, 쿼리최적화, 데이터베이스]
+tags: [데이터베이스, SQL]
 ---
 
 안녕하세요! 오늘은 데이터베이스 실무에서 가장 자주 만나는 주제, **인덱스(Index)** 입니다.

@@ -4,7 +4,7 @@ title: "[파이썬 문법 #09] 객체지향 프로그래밍(OOP): class, 상속,
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 객체지향, class, 상속, dataclass, property]
+tags: [파이썬, 파이썬 문법]
 excerpt: "데이터와 그 데이터를 다루는 함수를 한 덩어리로 묶는 것이 객체지향의 출발점입니다. class와 __init__, self의 의미, 상속과 합성의 선택, 매직 메서드, @property, @dataclass까지 실무에 필요한 만큼만 정리했습니다."
 ---
 

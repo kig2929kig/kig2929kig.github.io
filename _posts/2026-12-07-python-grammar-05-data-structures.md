@@ -4,7 +4,7 @@ title: "[파이썬 문법 #05] 핵심 자료구조 4종 비교: list, tuple, dic
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 리스트, 딕셔너리, 튜플, 집합, 자료구조]
+tags: [파이썬, 파이썬 문법, 자료구조]
 excerpt: "list, tuple, dict, set은 모양이 비슷해 보이지만 쓰임과 성능이 전혀 다릅니다. 네 자료구조를 한 표로 비교하고, 복사 함정·조회 속도·실무 선택 기준까지 예제로 정리했습니다."
 ---
 

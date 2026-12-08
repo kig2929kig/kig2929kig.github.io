@@ -4,7 +4,7 @@ title: "[파이썬 문법 #11] 파이써닉 고급 문법 ②: 클로저, 데코
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 클로저, 데코레이터, wraps, 컨텍스트매니저, contextlib]
+tags: [파이썬, 파이썬 문법]
 excerpt: "함수가 함수를 기억하고, 함수가 함수를 감싸는 파이썬의 고급 문법을 정리했습니다. 클로저의 원리와 __closure__, @decorator가 실제로 하는 일, @wraps를 빠뜨렸을 때 생기는 문제, with 문의 __enter__/__exit__과 contextlib.contextmanager까지 예제로 확인합니다."
 ---
 

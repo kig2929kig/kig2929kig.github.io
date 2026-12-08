@@ -4,7 +4,7 @@ title: "[마인크래프트 파이썬 #04] 리스트 — 동물 우리와 고양
 classes: wide
 toc: true
 categories: [Python]
-tags: [마인크래프트에듀케이션, 마인크래프트코딩, 파이썬, MakeCode, 코딩교육, 리스트, 인덱스]
+tags: [마인크래프트, 코딩 교육, 파이썬]
 excerpt: "여러 값을 순서대로 담는 리스트를 배웁니다. 인덱스가 0부터 시작한다는 규칙, append·pop·sort·reverse 메서드, 리스트에 담긴 좌표로 동물을 소환하고 사료를 만드는 활동 3개를 다룹니다."
 ---
 

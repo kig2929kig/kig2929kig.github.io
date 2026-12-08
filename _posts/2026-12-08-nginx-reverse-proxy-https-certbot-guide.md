@@ -5,7 +5,7 @@ excerpt: "Nginx 리버스 프록시 설정부터 proxy 헤더·WebSocket 처리,
 classes: wide
 toc: true
 categories: [Network]
-tags: [Nginx, 리버스프록시, HTTPS, SSL, LetsEncrypt, Certbot, 네트워크, 서버배포]
+tags: [네트워크, 서버 구축, 보안]
 ---
 
 안녕하세요! 오늘은 서버를 직접 운영한다면 반드시 한 번은 마주치게 되는 조합, **Nginx 리버스 프록시 + HTTPS(Let's Encrypt) 적용**을 다뤄보겠습니다.

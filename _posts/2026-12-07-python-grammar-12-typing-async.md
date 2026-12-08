@@ -4,7 +4,7 @@ title: "[파이썬 문법 #12] 타입 힌트와 비동기 프로그래밍: typin
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 타입힌트, typing, mypy, asyncio, async, await]
+tags: [파이썬, 파이썬 문법]
 excerpt: "타입 힌트로 코드의 의도를 드러내고 편집기와 mypy의 도움을 받는 법, Optional·Union·Protocol·TypedDict, 그리고 async/await로 I/O 작업을 동시에 처리하는 원리까지 정리했습니다. 이 시리즈의 마지막 편입니다."
 ---
 

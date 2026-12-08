@@ -5,11 +5,7 @@ excerpt: "스크립트가 필요한 라이브러리를 스스로 확인하고 �
 classes: wide
 categories: [Python]
 toc: true
-tags:
-  - python
-  - pip
-  - subprocess
-  - 패키지
+tags: [파이썬, 개발 환경]
 description: "파이썬 스크립트가 실행될 때 필요한 외부 라이브러리를 스스로 확인하고 설치하도록 만드는 방법과 주의할 점을 정리했습니다."
 ---
 

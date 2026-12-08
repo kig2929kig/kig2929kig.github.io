@@ -4,7 +4,7 @@ title: "[Linux] 파이썬·웹 서버를 24시간 무중단 서비스로 등록�
 classes: wide
 toc: true
 categories: [Linux]
-tags: [systemd, 리눅스서비스, 무중단서비스, journalctl, gunicorn, 서버운영, 파이썬배포]
+tags: [리눅스, 서버 구축]
 excerpt: "nohup으로 띄운 프로세스는 서버가 재부팅되면 사라집니다. systemd 유닛 파일 하나로 파이썬 앱과 웹 서버를 24시간 자동 재시작되는 서비스로 등록하는 방법을 정리했습니다."
 ---
 

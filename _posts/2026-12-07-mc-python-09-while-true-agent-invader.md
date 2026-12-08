@@ -4,7 +4,7 @@ title: "[마인크래프트 파이썬 #09] while True 게임 — 에이전트 �
 classes: wide
 toc: true
 categories: [Python]
-tags: [마인크래프트에듀케이션, 마인크래프트코딩, 파이썬, MakeCode, 코딩교육, 게임만들기, while True]
+tags: [마인크래프트, 코딩 교육, 게임 개발, 파이썬]
 excerpt: "게임 루프 while True로 계속 도는 프로그램을 만듭니다. 색깔 블록으로 에이전트를 조종하고, 폭죽 로켓으로 금 블록을 맞히고, 점수와 승리 화면까지 붙여 하나의 게임으로 완성합니다."
 ---
 

@@ -5,10 +5,7 @@ excerpt: "파이썬에 숨겨진 이스터 에그를 모아 봤습니다. import
 classes: wide
 toc: true
 categories: ["잠시,멈춤"]
-tags:
-  - python
-  - 이스터에그
-  - Zen of Python
+tags: [파이썬, 에세이]
 description: "import this로 나오는 '파이썬의 선(The Zen of Python)' 19개 격언을 원문과 함께 하나씩 풀어 봅니다. ROT13으로 숨겨진 소스와 다른 이스터 에그도 소개합니다."
 ---
 

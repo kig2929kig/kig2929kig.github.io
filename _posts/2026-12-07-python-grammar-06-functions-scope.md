@@ -4,7 +4,7 @@ title: "[파이썬 문법 #06] 함수와 스코프: 매개변수, *args/**kwargs
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 함수, 스코프, lambda, args, kwargs, LEGB]
+tags: [파이썬, 파이썬 문법]
 excerpt: "함수는 코드를 재사용하는 도구이자, 프로그램을 읽기 좋게 나누는 경계입니다. 기본값 인자의 함정, *args와 **kwargs, lambda의 한계, LEGB 규칙으로 변수 범위를 이해하는 방법까지 정리했습니다."
 ---
 

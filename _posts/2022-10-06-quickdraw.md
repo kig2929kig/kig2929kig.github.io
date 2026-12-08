@@ -6,11 +6,7 @@ classes: wide
 toc : true
 toc_sticky: true
 categories: [AI]
-tags:
-  - QUICK, DRAW!
-  - 퀵, 드로우!
-  - python
-  - 파이썬
+tags: [인공지능, 파이썬]
 ---
 
 # 퀵, 드로우!(QUICK, DRAW!) 소개  

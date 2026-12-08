@@ -4,7 +4,7 @@ title: "[파이썬 문법 #01] 변수, 기본 자료형, 입출력: 파이썬 �
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 변수, 자료형, 입출력, 기초]
+tags: [파이썬, 파이썬 문법]
 excerpt: "파이썬 문법 시리즈의 첫 편입니다. 변수가 이름표라는 사실부터 int·float·bool·None·str의 차이, input과 print의 동작 방식까지, 처음 배우는 사람이 가장 많이 걸리는 함정과 함께 정리했습니다."
 ---
 

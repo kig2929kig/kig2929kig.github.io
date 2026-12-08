@@ -5,11 +5,7 @@ excerpt: "파이썬 리스트의 기본을 예제로 정리했습니다. 생성�
 classes: wide
 categories: [Python]
 toc: true
-tags:
-  - python
-  - 리스트
-  - list
-  - 자료형
+tags: [파이썬, 파이썬 문법, 자료구조]
 description: "파이썬 리스트의 선언, 인덱싱, 슬라이싱, 추가·삭제·정렬 메서드와 컴프리헨션까지 예제로 정리했습니다."
 ---
 

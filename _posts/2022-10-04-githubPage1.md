@@ -6,9 +6,7 @@ classes: wide
 toc : true
 toc_sticky: true
 categories: ["블로그 & DevOps"]
-tags:
-  - minimal Mistakes
-  - github pages
+tags: [깃허브 블로그, 블로그 운영]
 ---  
 
 

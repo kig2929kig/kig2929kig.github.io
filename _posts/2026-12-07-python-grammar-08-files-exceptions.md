@@ -4,7 +4,7 @@ title: "[파이썬 문법 #08] 파일 입출력과 예외 처리: with open, JSO
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 파일입출력, 예외처리, JSON, CSV, with]
+tags: [파이썬, 파이썬 문법]
 excerpt: "파일을 안전하게 읽고 쓰는 with open의 원리부터 인코딩 오류, JSON·CSV 다루기, try/except/else/finally의 실행 순서, 직접 만든 예외 클래스까지 정리했습니다. 실무에서 가장 자주 만나는 FileNotFoundError와 UnicodeDecodeError 해결법도 담았습니다."
 ---
 

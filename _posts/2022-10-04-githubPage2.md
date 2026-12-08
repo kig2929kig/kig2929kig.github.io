@@ -6,11 +6,7 @@ classes: wide
 toc : true
 toc_sticky : true
 categories: ["블로그 & DevOps"]
-tags:
-  - minimal Mistakes
-  - github pages
-  - navigation
-  - YAML
+tags: [깃허브 블로그, 블로그 운영]
 ---
 
 안녕하세요! [깃허브 페이지 만들기(1)](https://kig2929kig.github.io/%EB%B8%94%EB%A1%9C%EA%B7%B8%20&%20devops/githubPage1/)에서 블로그를 띄웠다면, 이제 화면 위쪽의 **메뉴**를 정리할 차례입니다.

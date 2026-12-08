@@ -4,7 +4,7 @@ title: "[파이썬 문법 #10] 파이써닉 고급 문법 ①: 이터레이터, 
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, Python, 파이썬문법, 이터레이터, 제너레이터, yield, 컴프리헨션, itertools]
+tags: [파이썬, 파이썬 문법]
 excerpt: "for 문이 내부적으로 iter()와 next()를 쓰는 원리부터, yield로 메모리를 아끼는 제너레이터, 제너레이터 표현식과 컴프리헨션의 차이, itertools 활용까지 정리했습니다. 대용량 파일 처리에서 왜 제너레이터가 필요한지도 예제로 보여 드립니다."
 ---
 

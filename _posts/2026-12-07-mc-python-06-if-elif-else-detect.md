@@ -4,7 +4,7 @@ title: "[마인크래프트 파이썬 #06] if·elif·else — 블록을 감지�
 classes: wide
 toc: true
 categories: [Python]
-tags: [마인크래프트에듀케이션, 마인크래프트코딩, 파이썬, MakeCode, 코딩교육, 조건문, 논리연산]
+tags: [마인크래프트, 코딩 교육, 파이썬]
 excerpt: "에이전트가 주변을 보고 판단하게 만듭니다. detect와 inspect의 차이, if·elif·else 구조, ==·not·and 연산자, 밀리초 단위 pause까지 활동 3개로 익힙니다."
 ---
 

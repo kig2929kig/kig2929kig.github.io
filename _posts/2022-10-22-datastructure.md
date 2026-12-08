@@ -5,12 +5,7 @@ excerpt: "자료구조와 알고리즘의 기본인 재귀 함수를 정리했�
 classes: wide
 categories: ["CS & 자료구조"]
 toc: true
-tags:
-  - 재귀
-  - recursion
-  - 피보나치
-  - 팩토리얼
-  - 자료구조
+tags: [자료구조, 알고리즘, 파이썬]
 description: "재귀 함수의 기저 조건과 호출 구조를 수열, 피보나치, 팩토리얼, 하노이 탑 예제로 정리했습니다."
 ---
 

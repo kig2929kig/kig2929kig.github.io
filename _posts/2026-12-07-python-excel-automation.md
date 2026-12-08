@@ -4,7 +4,7 @@ title: "[Python] openpyxl로 엑셀 보고서 자동화하기: 실무에서 바�
 classes: wide
 toc: true
 categories: [Python]
-tags: [openpyxl, 엑셀자동화, 파이썬엑셀, 업무자동화, 엑셀보고서, 파이썬라이브러리, 데이터처리]
+tags: [파이썬 프로젝트, 파이썬, 데이터 분석]
 excerpt: "매달 같은 양식의 엑셀 보고서를 손으로 만들고 있다면, openpyxl로 서식·수식·대량 데이터까지 한 번에 자동화해 보세요. 설치부터 실무 예제, 자주 겪는 오류 해결까지 정리했습니다."
 ---
 
