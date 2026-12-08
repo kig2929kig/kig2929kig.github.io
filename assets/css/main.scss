@@ -703,14 +703,18 @@ body {
 
 .toc__details[open] .toc__toggle {
   /* 펼친 뒤에는 접는 동작임을 알려 줍니다. */
-  font-size: 0;
 }
 
-.toc__details[open] .toc__toggle::before {
-  content: "접기";
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent-ink);
+.toc__when-open {
+  display: none;
+}
+
+.toc__details[open] .toc__when-closed {
+  display: none;
+}
+
+.toc__details[open] .toc__when-open {
+  display: inline;
 }
 
 .toc__details[open] .toc__toggle::after {
@@ -738,23 +742,35 @@ body {
   margin: 0;
 }
 
+/* 본문 링크 스타일(밑줄·파랑)보다 목차 링크가 우선하도록 명시도 있습니다. */
+.page__content .toc .toc__item a,
 .toc__item a {
   display: block;
   padding: 5px 8px;
   color: var(--ink-soft);
   font-size: 13.5px;
+  line-height: 1.5;
   text-decoration: none;
+  border-bottom: 0;
   border-radius: var(--radius-sm);
 }
 
+.page__content .toc .toc__item--2 a {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.page__content .toc .toc__item a:hover,
 .toc__item a:hover {
   color: var(--accent-ink);
   background: var(--accent-soft);
+  text-decoration: none;
 }
 
-.toc__item--3 a {
+.page__content .toc .toc__item--3 a {
   padding-left: 22px;
   font-size: 13px;
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -871,6 +887,40 @@ body {
 /* ==========================================================================
    7. Post footer: related, pagination, share, comments
    ========================================================================== */
+
+/* 카테고리·태그 목록 ---------------------------------------------------- */
+.taxonomy__index {
+  font-size: 13.5px;
+}
+
+.taxonomy__index a {
+  padding: 7px 2px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.taxonomy__index a:hover {
+  color: var(--accent-ink);
+  border-bottom-color: rgba(0, 146, 202, 0.4);
+}
+
+.taxonomy__title {
+  padding-left: 0.6em;
+  font-size: 20px;
+  color: var(--ink);
+  border-left: 4px solid var(--accent);
+}
+
+.taxonomy__count {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.back-to-top {
+  color: var(--accent-ink);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
 
 .page__related {
   margin-top: 3em;
@@ -1026,6 +1076,11 @@ body {
     display: none;
   }
 
+  /* 숨긴 제목 앞에 남는 마지막 구분자도 함께 정리합니다. */
+  .breadcrumbs .sep:last-of-type {
+    display: none;
+  }
+
   .breadcrumbs {
     margin-bottom: 0.9em;
   }
@@ -1033,10 +1088,16 @@ body {
   /* --- 글 페이지: 본문부터 보이게 ------------------------------------- */
   .layout--single .sidebar {
     margin: 0 0 1.1em;
-    padding: 0.7em 0.85em;
+    padding: 0.55em 0.8em;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
+  }
+
+  /* 모바일 글 페이지에서는 이름 줄만 남겨 본문이 더 빨리 시작되게 합니다. */
+  .layout--single .sidebar .author__bio,
+  .layout--single .sidebar .author__urls-wrapper {
+    display: none;
   }
 
   .layout--single .sidebar .author__avatar img {
