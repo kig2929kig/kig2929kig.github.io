@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "깃허브 페이지 만들기(3)"
+title: "깃허브 페이지 글에 목차(TOC) 붙이기: toc 설정"
 excerpt: "글마다 목차(TOC)를 붙이는 설정 방법입니다. 문서 맨 위 설정(front matter)에 toc와 toc_sticky를 추가해 오른쪽에 고정되는 목차를 만드는 법을 설명합니다."
 classes: wide
 toc : true

@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "깃허브 페이지 만들기(1)"
+title: "깃허브 페이지 만들기 1: Jekyll 블로그 개설과 첫 배포"
 excerpt: "지킬(Jekyll)과 깃허브 페이지로 블로그를 만드는 첫 단계입니다. Minimal Mistakes 테마를 골라 내 저장소에 적용하고 첫 배포까지 진행합니다."
 classes: wide
 toc : true
