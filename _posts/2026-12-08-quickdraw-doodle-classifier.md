@@ -13,7 +13,10 @@ description: "구글 퀵드로우 데이터셋(numpy_bitmap 28x28)으로 손그�
 ---
 
 > 🎨 **퀵드로우 시리즈 (전 6편)**
-> [1편 게임 하기](/ai/quickdraw/) · [2편 데이터 불러오기](/ai/quickdraw2/) · [3편 matplotlib로 그리기](/ai/quickdraw3/) · [4편 GIF 애니메이션 저장](/ai/quickdraw-gif-animation/) · [5편 낙서 100장 데이터 분석](/ai/quickdraw-mosaic-analysis/) · **6편 손그림 분류기**
+>
+> [1편 게임 하기](/ai/quickdraw/) · [2편 데이터 불러오기](/ai/quickdraw2/) · [3편 그리기](/ai/quickdraw3/)
+>
+> **4편 GIF 저장** · [5편 데이터 분석](/ai/quickdraw-mosaic-analysis/) · [6편 분류기](/ai/quickdraw-doodle-classifier/)
 
 ## 먼저 결과부터
 
