@@ -384,6 +384,26 @@ display(Image("restored_mongsil_rabbit.png"))
 spark_lizard.png, cloud_whale.png, leaf_fox.png, stone_turtle.png, night_owl.png
 ```
 
+![반짝도마뱀](/assets/images/sql-practice/25-spark-lizard.jpg)
+
+*반짝도마뱀 — 밤이 되면 꼬리가 은은하게 빛나는 생물*
+
+![구름고래](/assets/images/sql-practice/25-cloud-whale.jpg)
+
+*구름고래 — 하늘바다를 천천히 헤엄치는 거대한 생물*
+
+![풀잎여우](/assets/images/sql-practice/25-leaf-fox.jpg)
+
+*풀잎여우 — 풀잎 사이에 숨어 다니는 민첩한 생물*
+
+![돌멩이거북](/assets/images/sql-practice/25-stone-turtle.jpg)
+
+*돌멩이거북 — 바위처럼 단단한 등껍질을 가진 생물*
+
+![밤하늘부엉이](/assets/images/sql-practice/25-night-owl.jpg)
+
+*밤하늘부엉이 — 밤하늘을 조용히 날아다니는 지혜로운 생물*
+
 ```python
 import mysql.connector
 import os
