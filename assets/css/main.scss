@@ -599,6 +599,12 @@ body {
   margin: 0;
 }
 
+/* 현재 페이지 제목은 바로 아래 H1과 겹치므로 빵부스러기에서는 뺖니다. */
+.breadcrumbs ol li:last-child,
+.breadcrumbs .sep:last-of-type {
+  display: none;
+}
+
 .breadcrumbs li {
   margin: 0;
 }
@@ -875,6 +881,14 @@ body {
   cursor: pointer;
 }
 
+/* 넓은 화면에서는 접기 버튼 없이 목록을 그대로 보여 줍니다. */
+@media (min-width: 769px) {
+  .nav__list label,
+  .nav__list input[type="checkbox"] {
+    display: none;
+  }
+}
+
 .nav__list label::after {
   content: "+";
   font-weight: 800;
@@ -1069,16 +1083,6 @@ body {
   .page__content {
     padding-left: 0;
     padding-right: 0;
-  }
-
-  /* 현재 페이지 제목은 바로 아래 H1과 겹치므로 숨깁니다. */
-  .breadcrumbs ol li:last-child {
-    display: none;
-  }
-
-  /* 숨긴 제목 앞에 남는 마지막 구분자도 함께 정리합니다. */
-  .breadcrumbs .sep:last-of-type {
-    display: none;
   }
 
   .breadcrumbs {
