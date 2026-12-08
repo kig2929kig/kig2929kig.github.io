@@ -6,7 +6,7 @@ classes: wide
 toc: true
 toc_sticky: true
 categories: [Database]
-tags: [Database, SQL, MySQL, 데이터베이스, 트랜잭션, 백업]
+tags: [데이터베이스, SQL, 코랩]
 ---
 
 > 🗄️ **SQL 실습 시리즈 (전 14편)**
