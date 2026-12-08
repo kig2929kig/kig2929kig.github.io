@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[컴퓨터 해결백과 #08] \"포트가 이미 사용 중입니다\" 오류: 내 PC에서 누가 포트를 쓰는지 찾고 종료하기"
+title: "[컴퓨터 해결백과 #08] '포트가 이미 사용 중입니다' — 점유 프로세스 찾아 종료하기"
 classes: wide
 toc: true
 categories: [Network]

@@ -27,6 +27,10 @@ nohup python3 app.py &
 
 ---
 
+![systemd 서비스의 상태 전이: inactive, activating, active, deactivating, failed](/assets/images/diagrams/systemd-service-lifecycle.png)
+
+*start·stop·restart는 상태를 바꾸는 명령이고, Restart=always면 실패해도 systemd가 다시 띄운다.*
+
 ## 🧬 1. systemd가 뭔가요?
 
 리눅스가 부팅되면 커널이 가장 먼저 실행하는 프로세스가 있습니다. PID 1번, 바로 **`systemd`** 입니다. 이 녀석이 시스템의 모든 서비스를 관리합니다.

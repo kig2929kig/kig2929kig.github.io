@@ -108,6 +108,10 @@ print(x, y)         # 10 11  ← x는 그대로
 
 ---
 
+![파이썬 변수는 이름표이고, int·float·str·bool·None의 차이를 정리한 그림](/assets/images/diagrams/python-types-and-variables.png)
+
+*변수는 값을 담는 상자가 아니라 값에 붙는 이름표다. 자료형은 값에 따라온다.*
+
 ## 3. 기본 자료형 한눈에 보기
 
 파이썬의 기본 자료형은 몇 개 되지 않습니다. 먼저 전체 지도를 그리고, 하나씩 자세히 보겠습니다.

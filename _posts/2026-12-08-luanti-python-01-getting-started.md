@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[루안티 파이썬 #01] 무료 마인크래프트형 게임 Luanti로 파이썬 코딩 시작하기 (설치·첫 코드)"
+title: "[루안티 파이썬 #01] Luanti 설치하고 파이썬으로 첫 코드 실행하기"
 classes: wide
 toc: true
 categories: [Python]

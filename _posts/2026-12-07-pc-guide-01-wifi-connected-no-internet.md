@@ -29,6 +29,10 @@ excerpt: "와이파이에 '연결됨, 인터넷 없음'이 뜨면 무선은 잡�
 
 ---
 
+![연결됨 인터넷 없음 상황의 5단계 진단 순서](/assets/images/diagrams/wifi-no-internet-checklist.png)
+
+*ipconfig → ping 8.8.8.8 → ping 게이트웨이 → ipconfig /renew → netsh 순서로 좁혀 간다.*
+
 ## ⏱️ 2. 5분 진단: 명령 프롬프트 세 줄
 
 `Win + R` → `cmd` → Enter. (권한 상승이 필요 없습니다. 아래 3단계까지만 일반 권한으로 충분합니다.)

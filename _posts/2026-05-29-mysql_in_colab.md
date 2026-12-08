@@ -6,7 +6,7 @@ classes: wide
 categories: [Database]
 tags: [데이터베이스, SQL, 코랩]
 redirect_from: ["/mysql/mysql_in_colab/"]
----  
+---
 
 # [Colab] 구글 코랩에 MySQL 서버 설치하고 데이터베이스 실습 환경 구축하기 (feat. 구글 드라이브 연동)  
  - 구글 코랩(Google Colab)은 웹 브라우저에서 파이썬 실습을 할 수 있는 아주 강력한 도구입니다. 하지만 기본적으로 휘발성 세션이기 때문에, 세션이 끊기면 데이터베이스에 저장했던 데이터나 설정이 모두 사라진다는 단점이 있습니다.

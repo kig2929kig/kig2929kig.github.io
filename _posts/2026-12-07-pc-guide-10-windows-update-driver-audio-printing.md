@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[컴퓨터 해결백과 #10] 윈도우 업데이트 후 소리·마이크·프린터가 안 될 때 드라이버 복구 순서"
+title: "[컴퓨터 해결백과 #10] 윈도우 업데이트 후 소리·프린터가 안 될 때"
 classes: wide
 toc: true
 categories: ["CS & 자료구조"]

@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[컴퓨터 해결백과 #03] C드라이브 용량 부족 한 번에 정리하기: 안전하게 지워도 되는 폴더와 숨은 용량 찾기"
+title: "[컴퓨터 해결백과 #03] C드라이브 용량 부족 정리: 지워도 되는 폴더와 숨은 용량"
 classes: wide
 toc: true
 categories: ["CS & 자료구조"]

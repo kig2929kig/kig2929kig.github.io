@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[python] 외부라이브러리 자동 설치"
+title: "파이썬 외부 라이브러리 자동 설치: ModuleNotFoundError 해결"
 excerpt: "스크립트가 필요한 라이브러리를 스스로 확인하고 설치하게 만드는 방법입니다. ModuleNotFoundError를 줄이는 코드와 자동 설치 시 주의할 점을 함께 정리했습니다."
 classes: wide
 categories: [Python]

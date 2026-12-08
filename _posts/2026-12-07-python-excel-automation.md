@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[Python] openpyxl로 엑셀 보고서 자동화하기: 실무에서 바로 쓰는 서식·대량 데이터 처리 가이드"
+title: "[Python] openpyxl 엑셀 자동화: 서식·수식·대량 데이터 처리"
 classes: wide
 toc: true
 categories: [Python]
@@ -15,6 +15,10 @@ excerpt: "매달 같은 양식의 엑셀 보고서를 손으로 만들고 있다
 `pandas`의 `to_excel()`도 훌륭하지만, "회사에서 정해진 양식 그대로" 만들어야 하는 실무 보고서라면 셀 병합, 테두리, 조건부 서식, 인쇄 영역 같은 세밀한 제어가 필요합니다. 이때 `openpyxl`이 사실상 표준입니다.
 
 ---
+
+![CSV 원본에서 pandas 집계, openpyxl 서식, 엑셀 보고서 저장까지의 흐름](/assets/images/diagrams/openpyxl-automation-pipeline.png)
+
+*데이터는 pandas가, 모양은 openpyxl이 맡는다. 이 분업이 자동화의 기본 구조다.*
 
 ## 🎯 1. openpyxl은 무엇이고, 언제 쓰면 좋을까?
 

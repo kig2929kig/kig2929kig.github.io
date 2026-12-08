@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[Database] SQL 인덱스(Index) 설계 완벽 가이드: 느린 쿼리를 빠르게 만드는 실전 원리와 EXPLAIN 분석"
+title: "[Database] SQL 인덱스 설계: 느린 쿼리를 빠르게 만드는 원리와 EXPLAIN"
 excerpt: "B-Tree 인덱스 동작 원리부터 복합 인덱스 컬럼 순서, EXPLAIN 실행계획 읽는 법, 인덱스가 안 타는 대표적인 실수까지 실무 예제로 정리합니다."
 classes: wide
 toc: true
@@ -17,6 +17,10 @@ tags: [데이터베이스, SQL]
 ---
 
 ## 🚦 1. 인덱스가 필요한 이유: Full Table Scan vs Index Scan
+
+![인덱스가 없을 때와 있을 때 읽는 페이지 수 비교](/assets/images/diagrams/index-full-scan-vs-index-scan.png)
+
+*같은 1행을 찾아도 인덱스가 없으면 1,000페이지, 있으면 4페이지를 읽는다.*
 
 ### 책 뒤의 색인을 떠올려 봅시다
 
@@ -48,6 +52,10 @@ WHERE email = 'kang@example.com';
 > 💡 반대로, 전체 행의 상당 부분(대략 20~30% 이상)을 읽어야 하는 쿼리라면 인덱스를 타는 것이 오히려 손해일 수 있습니다. 인덱스로 위치를 찾아 한 행씩 랜덤하게 접근하는 비용이, 그냥 순차로 쭉 읽는 비용보다 커지기 때문입니다. 옵티마이저가 이 판단을 하고, 그래서 `WHERE created_at > '2000-01-01'` 같은 조건은 인덱스가 있어도 전체 스캔을 택하기도 합니다.
 
 ### B-Tree 인덱스의 구조 (직관적으로)
+
+![B-Tree 인덱스 탐색 흐름: 루트에서 브랜치, 리프로 내려가 행을 찾는다](/assets/images/diagrams/index-btree-lookup.png)
+
+*루트 → 브랜치 → 리프로 내려가며 범위를 좁히고, 마지막에 실제 행을 한 번 더 읽는다.*
 
 MySQL InnoDB의 기본 인덱스는 **B+Tree**입니다. 이름은 어렵지만 구조는 단순합니다.
 

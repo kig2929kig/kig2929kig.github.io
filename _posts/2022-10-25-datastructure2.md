@@ -58,6 +58,10 @@ redirect_from: ["/data structure/datastructure2/"]
 
 이 구조 때문에 이동 횟수도 자연스럽게 `T(n) = 2T(n-1) + 1`이 되고, 이를 풀면 `2ⁿ - 1`입니다.
 
+![하노이 탑의 3단계 분해: n-1개를 보조로, 가장 큰 원반을 목적지로, n-1개를 목적지로](/assets/images/diagrams/hanoi-recursion-steps.png)
+
+*원반 n개를 옮기는 일은 'n-1개 옮기기 두 번 + 가장 큰 원반 한 번'으로 쪼개진다.*
+
 ## 재귀 해법 코드
 
 ```python

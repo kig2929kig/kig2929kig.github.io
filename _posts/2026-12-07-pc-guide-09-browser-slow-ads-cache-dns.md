@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[컴퓨터 해결백과 #09] 크롬·엣지 브라우저가 느려지고 광고창이 뜰 때: 확장 프로그램·캐시·DNS 점검"
+title: "[컴퓨터 해결백과 #09] 크롬·엣지가 느려지고 광고창이 뜰 때 점검 순서"
 classes: wide
 toc: true
 categories: [Network]

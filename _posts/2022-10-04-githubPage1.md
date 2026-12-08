@@ -8,7 +8,7 @@ toc_sticky: true
 categories: ["블로그 & DevOps"]
 tags: [깃허브 블로그, 블로그 운영]
 redirect_from: ["/깃허브 페이지 만들기/githubPage1/"]
----  
+---
 
 
 # Github pages 블로그 만들기
