@@ -5,6 +5,7 @@ excerpt: "1080p인데 왜 흐릿하고 끊길까요? Kodi에서 O 키와 Ctrl+Sh
 classes: wide
 toc: true
 toc_sticky: true
+date: 2026-12-08 20:44:00 +0900
 categories: [Linux]
 tags: [라즈베리파이, 하드웨어, 트러블슈팅]
 ---

@@ -5,6 +5,7 @@ excerpt: "Kodi 리모컨이 이상할 때 원인은 두 가지입니다. 신호�
 classes: wide
 toc: true
 toc_sticky: true
+date: 2026-12-08 20:47:00 +0900
 categories: [Linux]
 tags: [라즈베리파이, 하드웨어, 트러블슈팅]
 ---

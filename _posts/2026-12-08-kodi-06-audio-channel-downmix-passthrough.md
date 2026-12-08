@@ -5,6 +5,7 @@ excerpt: "영화 대사만 작게 들리는 건 볼륨 문제가 아니라 채�
 classes: wide
 toc: true
 toc_sticky: true
+date: 2026-12-08 20:45:00 +0900
 categories: [Linux]
 tags: [라즈베리파이, 하드웨어, 트러블슈팅]
 ---

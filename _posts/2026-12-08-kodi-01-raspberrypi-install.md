@@ -5,6 +5,7 @@ excerpt: "Raspberry Pi OS Lite에 Kodi를 설치하고 첫 화면까지 띄우�
 classes: wide
 toc: true
 toc_sticky: true
+date: 2026-12-08 20:40:00 +0900
 categories: [Linux]
 tags: [라즈베리파이, 리눅스, 개발 환경]
 ---

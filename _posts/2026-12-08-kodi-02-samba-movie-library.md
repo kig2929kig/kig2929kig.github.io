@@ -5,6 +5,7 @@ excerpt: "Windows PC의 영화 폴더를 SMB로 공유하고 라즈베리파이 
 classes: wide
 toc: true
 toc_sticky: true
+date: 2026-12-08 20:41:00 +0900
 categories: [Linux]
 tags: [라즈베리파이, 네트워크, 리눅스]
 ---

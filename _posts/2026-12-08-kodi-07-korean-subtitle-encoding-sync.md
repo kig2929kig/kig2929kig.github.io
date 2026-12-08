@@ -5,6 +5,7 @@ excerpt: "한글이 외계어로 나오는 것과 네모(□)로 나오는 것�
 classes: wide
 toc: true
 toc_sticky: true
+date: 2026-12-08 20:46:00 +0900
 categories: [Linux]
 tags: [라즈베리파이, 트러블슈팅, 리눅스 명령어]
 ---

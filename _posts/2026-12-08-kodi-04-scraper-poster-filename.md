@@ -5,6 +5,7 @@ excerpt: "Kodi 영화 포스터가 안 나오거나 다른 작품이 나오는 �
 classes: wide
 toc: true
 toc_sticky: true
+date: 2026-12-08 20:43:00 +0900
 categories: [Linux]
 tags: [라즈베리파이, 트러블슈팅, 리눅스]
 ---

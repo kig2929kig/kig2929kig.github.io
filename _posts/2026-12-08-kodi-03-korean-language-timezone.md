@@ -5,6 +5,7 @@ excerpt: "Kodi 메뉴를 한국어로 바꾸고, 한글이 네모로 깨지는 �
 classes: wide
 toc: true
 toc_sticky: true
+date: 2026-12-08 20:42:00 +0900
 categories: [Linux]
 tags: [라즈베리파이, 리눅스, 트러블슈팅]
 ---
