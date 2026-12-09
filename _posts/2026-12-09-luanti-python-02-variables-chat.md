@@ -12,7 +12,7 @@ excerpt: "루안티에서 내 캐릭터의 속도·중력·비행 권한과 게�
 ---
 
 > 🧱 **루안티(Luanti)로 배우는 파이썬**
-> [1편 · 설치와 첫 코드](/python/luanti-python-01-getting-started/) · **2편 · 변수와 자료형** · [시리즈 전체 보기](/categories/#python) · 3편 좌표·반복문으로 3D 집 짓기 (예고)
+> [1편 · 설치와 첫 코드](/python/luanti-python-01-getting-started/) · **2편 · 변수와 자료형** · [3편 좌표와 if 조건문 →](/python/luanti-python-03-if-trap-treasure/) · [시리즈 전체 보기](/categories/#python)
 
 안녕하세요! 지난 [1편](/python/luanti-python-01-getting-started/)에서는 루안티를 설치하고 **세 줄짜리 파이썬 코드**로 채팅을 보내고 시간을 바꿔 봤습니다.
 
@@ -604,18 +604,20 @@ uv run miney check
 - f-string(`f"...{변수}..."`)은 숫자와 문장을 안전하게 붙이는 도구입니다.
 - 바꾼 물리 값은 **접속이 끊기면 초기화**되지만, **비행 같은 권한은 저장되어 남습니다.** `reset.py`를 준비해 두면 마음껏 실험할 수 있습니다.
 
-여기까지 왔다면 이제 **"내가 원하는 대로 세상을 비트는"** 단계입니다. 다음 3편에서는 좌표와 반복문으로 **3D 집을 직접 짓습니다.** 오늘 배운 `int`와 `float`가 좌표에서 그대로 다시 등장합니다.
+여기까지 왔다면 이제 **"내가 원하는 대로 세상을 비트는"** 단계입니다. 다음 [3편](/python/luanti-python-03-if-trap-treasure/)에서는 **좌표와 if 조건문**으로 밟으면 반응하는 발판을 만듭니다. 오늘 배운 `int`와 `float`가 좌표에서 그대로 다시 등장합니다.
 
 파이썬 문법이 아직 낯설다면, 이 블로그의 [파이썬 문법 #01 변수·자료형·입출력](/python/python-grammar-01-variables-types-io/)을 옆에 두고 보세요. 오늘 쓴 `input()`, `type()`, f-string이 모두 그 글에 있습니다.
 
 ---
 
-## 🔜 다음 편 예고 — 좌표와 반복문으로 3D 집 짓기
+## 🔜 다음 편 예고 — 좌표와 if 조건문으로 함정·보물 발판 만들기
 
-- `for` 반복문으로 벽 10칸을 한 번에 쌓기
-- 네 벽을 세우고 지붕 덮기 (좌표만 바꿔서)
-- `lt.nodes.fill()`로 바닥·계단 만들기
-- 내가 서 있는 자리에 집을 짓는 미니 프로젝트
+- 내 발 위치(`me.position`)와 발밑 블록(`y - 1` 칸) 읽기
+- `if / elif / else`로 블록 이름 판별하기
+- 밟으면 하늘로 튀는 **트램펄린**, 출발점으로 돌아가는 **워프**, 발이 빠지는 **함정** 발판
+- 실험장을 한 번에 깔아 주는 스크립트와 실시간 감시 루프(`while True` + `Ctrl+C`)
+
+그다음 4편에서 좌표를 `for` 반복문과 묶어 **3D 집**을 짓습니다.
 
 ---
 
@@ -629,4 +631,4 @@ uv run miney check
 > 본문의 API는 **miney 0.7.0 소스와 공식 문서(2026년 12월 기준)** 로 확인했습니다. `speed`·`jump`·`gravity`의 기본값은 `1`이고, `fly`는 `bool`만 받으며, `time_of_day`는 `0`~`1` 밖의 값에 `ValueError`를 냅니다. 오류 메시지 문구는 실행 환경에 따라 조금 다를 수 있으니, 값이 안 바뀔 때는 `uv run miney check`로 버전과 연결을 먼저 확인해 보세요.
 
 > 🧱 **루안티(Luanti)로 배우는 파이썬**
-> [1편 · 설치와 첫 코드](/python/luanti-python-01-getting-started/) · **2편 · 변수와 자료형** · [시리즈 전체 보기](/categories/#python) · 3편 좌표·반복문으로 3D 집 짓기 (예고)
+> [1편 · 설치와 첫 코드](/python/luanti-python-01-getting-started/) · **2편 · 변수와 자료형** · [3편 좌표와 if 조건문 →](/python/luanti-python-03-if-trap-treasure/) · [시리즈 전체 보기](/categories/#python)

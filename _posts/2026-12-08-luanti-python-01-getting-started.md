@@ -12,7 +12,7 @@ excerpt: "루안티와 miney를 uv로 설치해 파이썬으로 게임을 조작
 ---
 
 > 🧱 **루안티(Luanti)로 배우는 파이썬**
-> **1편 · 설치와 첫 코드** · [2편 변수와 자료형 →](/python/luanti-python-02-variables-chat/) · [시리즈 전체 보기](/categories/#python) · 3편 좌표·반복문으로 3D 집 짓기 (예고)
+> **1편 · 설치와 첫 코드** · [2편 변수와 자료형 →](/python/luanti-python-02-variables-chat/) · [3편 좌표와 if 조건문 →](/python/luanti-python-03-if-trap-treasure/) · [시리즈 전체 보기](/categories/#python)
 
 안녕하세요! 오늘부터 **루안티(Luanti)와 파이썬을 연결해서 노는** 연재를 시작합니다.
 
@@ -716,7 +716,7 @@ This new user might not have the required 'miney' privilege.
 
 [2편 변수와 자료형으로 속도·중력·낮밤·채팅 바꾸기 →](/python/luanti-python-02-variables-chat/)
 
-그다음 3편에서 좌표와 반복문으로 **3D 집**을 짓습니다. 반복문이 아직 낯설다면 [파이썬 문법 #04 for·while 반복문](/python/python-grammar-04-loops/)을 먼저 훑어보세요. 30분이면 충분합니다.
+그다음 [3편](/python/luanti-python-03-if-trap-treasure/)에서는 **좌표와 if 조건문**으로 밟으면 반응하는 발판(트램펄린·워프·함정)을 만듭니다. 4편에서 그 좌표를 반복문과 묶어 **3D 집**을 짓습니다. 반복문이 아직 낯설다면 [파이썬 문법 #04 for·while 반복문](/python/python-grammar-04-loops/)을 먼저 훑어보세요. 30분이면 충분합니다.
 
 ---
 
@@ -732,4 +732,4 @@ This new user might not have the required 'miney' privilege.
 > 본문의 설치 명령과 API는 **miney 0.7.0 문서(2026년 12월 기준)** 를 따랐고, 버전 표기와 6·11번 항목의 오류 메시지는 **윈도우 11에서 Luanti 5.18.1을 직접 설치하며 확인한 것**입니다. miney는 아직 베타라 판올림에 따라 동작이 바뀔 수 있으니, 오류가 나면 `uv run miney status`로 버전을 먼저 확인해 보세요.
 
 > 🧱 **루안티(Luanti)로 배우는 파이썬**
-> **1편 · 설치와 첫 코드** · [2편 변수와 자료형 →](/python/luanti-python-02-variables-chat/) · [시리즈 전체 보기](/categories/#python) · 3편 좌표·반복문으로 3D 집 짓기 (예고)
+> **1편 · 설치와 첫 코드** · [2편 변수와 자료형 →](/python/luanti-python-02-variables-chat/) · [3편 좌표와 if 조건문 →](/python/luanti-python-03-if-trap-treasure/) · [시리즈 전체 보기](/categories/#python)
