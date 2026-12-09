@@ -6,6 +6,7 @@ classes: wide
 toc: true
 categories: ["블로그 & DevOps"]
 tags: [깃허브 블로그, 개발 환경, 트러블슈팅]
+date: 2026-12-09 14:05:00 +0900
 ---
 
 > **한눈에 보기**

@@ -6,6 +6,7 @@ classes: wide
 toc: true
 categories: [Python]
 tags: [파이썬, 파이썬 프로젝트, 개발 환경]
+date: 2026-12-09 09:15:00 +0900
 ---
 
 > **한눈에 보기**
