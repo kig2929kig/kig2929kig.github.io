@@ -25,4 +25,24 @@ layout: null
         {%- endif %}
     </url>
 {%- endfor %}
+    <url>
+        <loc>{{ site.url }}/</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+{%- comment %} 사이트맵에 글뿐 아니라 /about/·/privacy/ 같은 고정 페이지도 넣는다.
+   404·검색 페이지는 front matter에서 sitemap: false로 제외한다. {%- endcomment %}
+{%- assign sitemap_pages = site.pages | sort: "url" %}
+{%- for page in sitemap_pages %}
+    {%- if page.sitemap != false and page.title and page.url %}
+    <url>
+        <loc>{{ site.url }}{{ page.url | xml_escape }}</loc>
+        {%- if page.last_modified_at %}
+        <lastmod>{{ page.last_modified_at | date_to_xmlschema }}</lastmod>
+        {%- endif %}
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    {%- endif %}
+{%- endfor %}
 </urlset>

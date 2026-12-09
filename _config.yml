@@ -35,7 +35,11 @@ enable_copy_code_button  : true # true, false (default)
 copyright                : # "copyright" name, defaults to site.title
 copyright_url            : # "copyright" URL, defaults to site.url
 comments:
-  provider               : "utterances" # false (default), "disqus", "discourse", "facebook", "staticman", "staticman_v2", "utterances", "giscus", "custom"
+  # 2026-12-09: 댓글 기능을 끕니다(provider: false).
+  # utterances를 붙였지만 대상 저장소(kig2929kig/blog)가 없고 본문 저장소는 Issues가 꺼져 있어
+  # 모든 글 하단에 댓글 오류 상자가 떴습니다. 다시 켜려면 저장소 생성 + Issues 활성화 +
+  # https://github.com/apps/utterances 설치 후 아래 provider를 "utterances"로 되돌리세요.
+  provider               : false # false (default), "disqus", "discourse", "facebook", "staticman", "staticman_v2", "utterances", "giscus", "custom"
   disqus:
     shortname            : # https://help.disqus.com/customer/portal/articles/466208-what-s-a-shortname-
   discourse:
