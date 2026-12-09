@@ -20,7 +20,7 @@ tags: [파이썬, 파이썬 프로젝트, 개발 환경]
 | 내가 쓰는 것 | 프레임워크가 만들어 주는 것 |
 |---|---|
 | `def get_todo(todo_id: int)` | 경로 변수를 정수로 변환, 실패 시 422 응답 |
-| `def list_todos(done: bool \| None = None)` | 쿼리 문자열 파싱, `true/1/yes/on` 을 논리값으로 변환 |
+| `def list_todos(done: bool = False)` | 쿼리 문자열 파싱, `true/1/yes/on` 을 논리값으로 변환 |
 | `class Todo(BaseModel)` | 요청 본문 검증, 필드 설명이 포함된 JSON 스키마 |
 | 위 두 개를 합친 함수 | `/docs` 화면, `/openapi.json` 명세, 클라이언트 코드 생성 재료 |
 
