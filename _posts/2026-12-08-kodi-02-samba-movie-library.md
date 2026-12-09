@@ -125,7 +125,7 @@ whoami
 
 ![명령 프롬프트에서 whoami를 실행한 결과](/assets/images/kodi-series/02-04-whoami.jpg)
 
-*예: `desktop-np9llab\admin` → 사용자 이름은 `admin`입니다.*
+*예: `desktop-1a2b3c\admin` → 사용자 이름은 `admin`입니다.*
 
 여기서 중요한 점이 있습니다. **Microsoft 계정의 표시 이름이 아니라 실제 Windows 로그인 계정**을 써야 합니다. PIN만 쓰고 있다면 SMB 접속에서는 Windows 계정의 **실제 암호**가 필요할 수 있습니다.
 
