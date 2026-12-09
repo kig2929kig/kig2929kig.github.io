@@ -6,6 +6,8 @@ toc: true
 categories: [Python]
 tags: [파이썬, 게임 개발, 코딩 교육, 트러블슈팅]
 date: 2026-12-08 21:10:00 +0900
+last_modified_at: 2026-12-09 15:55:00 +0900
+lastmod: 2026-12-09 15:55:00 +0900
 excerpt: "루안티와 miney를 uv로 설치해 파이썬으로 게임을 조작합니다. ContentDB가 SSL 오류로 막힐 때 GitHub ZIP으로 해결하는 법까지 정리했습니다."
 ---
 
