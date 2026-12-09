@@ -4,7 +4,7 @@ title: "crontab 실행 안됨: 로그 확인법"
 excerpt: "crontab 실행이 안 될 때 원인을 찾는 순서를 정리했습니다. cron 로그 확인, PATH 함정, 출력 리다이렉션, flock 중복 방지 명령을 담았습니다."
 classes: wide
 toc: true
-date: 2026-12-09 20:12:00 +0900
+date: 2026-12-09 20:11:00 +0900
 categories: [Linux]
 tags: [리눅스, 리눅스 명령어, 트러블슈팅]
 ---
