@@ -6,7 +6,7 @@ classes: wide
 toc: true
 categories: [Network]
 tags: [보안, 네트워크, 파이썬, 컴퓨터 과학]
-date: 2026-12-09 20:06:00 +0900
+date: 2026-12-09 20:02:00 +0900
 ---
 
 > **한눈에 보기**
