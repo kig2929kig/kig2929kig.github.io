@@ -4,9 +4,9 @@ title: "[루안티 파이썬 #01] Luanti 설치하고 파이썬으로 첫 코드
 classes: wide
 toc: true
 categories: [Python]
-tags: [파이썬, 게임 개발, 코딩 교육]
+tags: [파이썬, 게임 개발, 코딩 교육, 트러블슈팅]
 date: 2026-12-08 21:10:00 +0900
-excerpt: "마인크래프트는 유료지만 루안티(Luanti, 구 Minetest)는 100% 무료 오픈소스입니다. uv 네 줄로 게임과 miney를 한 번에 설치하고, 파이썬 첫 코드로 채팅을 보내고 해를 바꾸는 방법을 정리했습니다. 초보자가 자주 겪는 오류 해결법도 담았습니다."
+excerpt: "루안티와 miney를 uv로 설치해 파이썬으로 게임을 조작합니다. ContentDB가 SSL 오류로 막힐 때 GitHub ZIP으로 해결하는 법까지 정리했습니다."
 ---
 
 > 🧱 **루안티(Luanti)로 배우는 파이썬 (전 2편 예정)**
@@ -21,6 +21,8 @@ excerpt: "마인크래프트는 유료지만 루안티(Luanti, 구 Minetest)는 
 > **오늘 안에 내 컴퓨터에서 루안티를 켜고, 파이썬으로 채팅 한 줄과 시간 변경 한 번을 성공시킨다.**
 
 코드는 세 줄이면 됩니다. 대신 설치에서 막히지 않도록, 2026년 현재 최신 방식(miney 0.7.0 + uv)을 기준으로 순서대로 정리했습니다.
+
+이 글은 윈도우 11 PC에서 **실제로 처음부터 설치하며 겪은 일**을 그대로 담았습니다. 루안티 본체는 잘 설치됐는데 **ContentDB에서 게임을 받는 단계에서 SSL 오류**가 났고, 그 해결법(6번)까지 넣었습니다. 같은 자리에서 막히셨다면 6번만 보셔도 됩니다.
 
 ![복셀 섬 위의 캐릭터와 파이썬 뱀 일러스트](/assets/images/luanti-python/luanti-01-hero.png)
 
@@ -38,6 +40,7 @@ excerpt: "마인크래프트는 유료지만 루안티(Luanti, 구 Minetest)는 
 | 걸리는 시간 | 처음 설치 10~20분 (다운로드 속도에 따라 다름) |
 | 쓸 명령 | `uv venv` → `uv pip install miney` → `uv run miney start` → `uv run world.py` |
 | 오늘의 첫 코드 | `lt.chat.send_to_all("Hello from Python!")`, `lt.time_of_day = 0.5` |
+| 이 글의 실습 환경 | 윈도우 11 · Luanti 5.18.1 · miney 0.7.0 · Python 3.12 |
 | 끝낼 때 | `uv run miney stop` |
 
 명령이 네 줄뿐이라는 게 핵심입니다. 예전처럼 게임 본체와 파이썬을 따로 내려받아 설정 파일을 고칠 필요가 없습니다.
@@ -55,6 +58,7 @@ excerpt: "마인크래프트는 유료지만 루안티(Luanti, 구 Minetest)는 
 | 라이선스 | 엔진 LGPL 2.1+, 그래픽 CC BY-SA 3.0 |
 | 계정 | **필요 없음** (오프라인 실행 가능) |
 | 실행 환경 | 윈도우 · 맥 · 리눅스 |
+| 최신 버전 | 5.18.1 (2026년 12월 1일 배포, 이 글의 실습 버전) |
 | 확장 | Lua 모드 + ContentDB의 무료 게임·모드 수천 개 |
 | 이름 유래 | 핀란드어 *luonti*(창조) + 게임에 쓰는 언어 *Lua* |
 
@@ -143,7 +147,7 @@ uv --version
 uv 0.9.x (예시)
 ```
 
-버전 숫자는 시점에 따라 다릅니다. **숫자가 보이면 통과**입니다. 여기서 `command not found`나 `'uv'은(는) 내부 또는 외부 명령...`이 나오면, 99%는 창을 새로 열지 않은 경우입니다. (10번 항목에 증상별 해결법을 모아 두었습니다.)
+버전 숫자는 시점에 따라 다릅니다. **숫자가 보이면 통과**입니다. 여기서 `command not found`나 `'uv'은(는) 내부 또는 외부 명령...`이 나오면, 99%는 창을 새로 열지 않은 경우입니다. (11번 항목에 증상별 해결법을 모아 두었습니다.)
 
 ---
 
@@ -164,6 +168,7 @@ uv pip install miney
 | `cd miney-world` | 폴더로 이동 |
 | `uv venv` | `.venv` 가상환경 생성. 파이썬이 없으면 이때 자동으로 받아옵니다 |
 | `uv pip install miney` | miney 설치 (서버에 넣을 모드 파일도 패키지에 들어 있습니다) |
+| `uv pip show miney` | 설치된 miney 버전과 위치 확인 |
 
 설치가 끝나면 폴더 구조는 이렇게 됩니다.
 
@@ -187,11 +192,22 @@ uv run miney start
 
 **첫 실행에서만** 어떤 게임으로 세계를 만들지 물어봅니다. **`1`을 누르거나 그냥 Enter**를 치면 됩니다. (Minetest Game — 이 글의 모든 예제가 이 게임 기준입니다.)
 
-그다음은 알아서 진행됩니다. 화면에 이런 로그가 흐릅니다.
+```text
+Which game should your world use?
+
+1) Minetest Game
+2) VoxeLibre (mineclone2)
+
+Enter 1 or 2 [1]:
+```
+
+`2`는 마인크래프트와 비슷한 VoxeLibre입니다. 다만 **블록 이름이 다릅니다**(`mcl_core:dirt` 식). 이 글의 예제는 전부 Minetest Game 기준이므로, 처음에는 `1`로 시작하세요. 나중에 바꾸려면 `uv run miney start --game mineclone2`처럼 게임을 지정해 실행하면 됩니다.
+
+그다음은 알아서 진행됩니다. 이 PC에서 실제로 나온 로그는 이렇습니다.
 
 ```text
-No Luanti found. Downloading v5.16.1 into ~/Luanti...
-Luanti 5.16.1 is ready.
+No Luanti found. Downloading it into C:\Users\<사용자명>\Luanti...
+Luanti 5.18.1 is ready.
 Downloading Minetest Game from ContentDB...
 Environment ready in .miney.
 Started Luanti server for 'minetest_game' on port 30000.
@@ -201,7 +217,9 @@ so closing the game window does not stop it.
 Stop it when you are done: uv run miney stop
 ```
 
-*(버전 숫자와 문구는 시점에 따라 조금 다를 수 있습니다.)*
+*(버전 숫자와 문구는 시점에 따라 조금 다를 수 있습니다. 경로의 `<사용자명>`은 각자 PC의 윈도우 계정 이름입니다.)*
+
+> ⚠️ **여기서 `Could not reach https://content.luanti.org/...` 같은 SSL 오류가 나온다면** 바로 아래 6번으로 가세요. 루안티와 파이썬 환경은 이미 정상이고, 게임 하나만 못 받은 상태입니다.
 
 중요한 점 세 가지입니다.
 
@@ -215,10 +233,18 @@ Stop it when you are done: uv run miney stop
 | --- | --- |
 | `W` `A` `S` `D` | 이동 |
 | `Space` | 점프 |
-| 마우스 왼쪽 / 오른쪽 | 블록 캐기 / 놓기 |
-| `E` | 인벤토리(가방) |
+| `Shift` | 웅크리기 |
+| 마우스 왼쪽 | 블록 캐기(부수기) |
+| 마우스 오른쪽 | 블록 놓기 · 상자 같은 것 사용 |
+| `I` | 인벤토리(가방) |
 | `T` | 채팅창 열기 |
+| `F5` | 좌표·디버그 정보 표시 |
+| `F2` | 채팅 기록 보이기/숨기기 |
+| `F10` | 콘솔 열기 |
+| `F11` | 전체 화면 전환 |
 | `Esc` | 메뉴, 게임 나가기 |
+
+> 💡 인벤토리는 마인크래프트의 `E`가 아니라 **`I`** 입니다. 루안티에서 `E`는 Aux1(달리기 보조) 키라서, `E`를 눌러도 가방이 안 열립니다. 이 글의 예제에서 `F5`로 좌표를 눈으로 확인하는 습관을 들이면 좋습니다.
 
 ### 기억해 둘 miney 명령
 
@@ -230,10 +256,157 @@ Stop it when you are done: uv run miney stop
 | `uv run miney check` | 파이썬↔루안티 연결 진단 (문제가 생기면 1순위) |
 | `uv run miney logs -f` | 서버 로그 실시간 보기 |
 | `uv run miney upgrade` | miney·루안티 업데이트 |
+| `uv run miney start --game minetest_game` | 게임을 지정해서 실행 |
+| `uv run miney start --help` | 실행 명령의 전체 옵션 보기 |
+
+### 게임 창과 코드 창을 나란히 두기
+
+루안티를 실행하면 **마우스 포인터가 게임 창 안에 고정**됩니다. 코드를 고치려면 `Esc`로 메뉴를 여는 게 아니라, 창 전환으로 빠져나오면 됩니다.
+
+```text
+Alt + Tab          # VS Code ↔ 루안티 전환
+```
+
+코드를 실행하면서 결과를 바로 보려면 두 창을 좌우로 붙여 두는 게 편합니다.
+
+```text
+┌─────────────────┬─────────────────┐
+│    VS Code      │     Luanti      │
+│  world.py       │   게임 화면      │
+│  실행 터미널     │   실행 결과      │
+└─────────────────┴─────────────────┘
+```
+
+1. 루안티에서 `F11`을 눌러 창 모드로 바꿉니다.
+2. VS Code 창을 선택하고 `Windows` + `←` 로 왼쪽에 붙입니다.
+3. 루안티 창에서 `Windows` + `→` 로 오른쪽에 붙입니다.
+
+> 💡 **다른 창으로 넘어가면 게임이 멈추나요?**
+> 루안티는 기본적으로 포커스를 잃으면 일시정지 메뉴를 띄웁니다. 설정에서 `Pause on lost window focus`를 검색해 끄면, 코드를 고치는 동안에도 세계가 계속 돌아갑니다. 설정 파일을 직접 고친다면 아래 세 줄이면 됩니다.
+>
+> ```ini
+> fullscreen = false
+> pause_on_lost_focus = false
+> fps_max_unfocused = 30
+> ```
+>
+> `fps_max_unfocused`는 창이 뒤에 있을 때의 최대 FPS입니다. 기본값이 낮게 잡혀 있어서, 값을 올려 두면 코드 실행 결과가 더 부드럽게 보입니다.
 
 ---
 
-## 🐍 6. 4단계 — 첫 파이썬 코드
+## ⚠️ 6. ContentDB에서 게임을 못 받을 때 — SSL 오류 해결
+
+설치가 한 번에 끝나는 경우가 대부분이지만, **실제 윈도우 11 PC에서 첫 설치 중에 막혔던 지점**이 있어 그대로 적어 둡니다. 게임을 고르고 나서 이런 메시지가 나왔습니다.
+
+```text
+PS C:\Users\<사용자명>\miney-world> uv run miney start
+
+Which game should your world use?
+
+Enter 1 or 2 [1]: 1
+
+No Luanti found. Downloading it into C:\Users\<사용자명>\Luanti...
+Luanti 5.18.1 is ready.
+
+Downloading Minetest Game from ContentDB...
+
+Could not reach https://content.luanti.org/packages/Luanti/minetest_game/download/:
+
+<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING]
+EOF occurred in violation of protocol (_ssl.c:1082)>
+```
+
+**중요한 것은 앞부분입니다.** `Luanti 5.18.1 is ready.` — 루안티 본체와 파이썬 환경은 이미 정상으로 설치됐습니다. 못 받은 것은 **게임(Minetest Game) 하나뿐**입니다. 그러니 uv·파이썬·miney를 지우고 처음부터 다시 설치할 필요가 전혀 없습니다.
+
+### 6-1. 왜 나는 오류인가요
+
+`SSL: UNEXPECTED_EOF_WHILE_READING`은 HTTPS로 파일을 받는 도중 **연결이 예기치 않게 끊겼다**는 뜻입니다. 원인으로 생각해 볼 수 있는 것은 이 정도입니다.
+
+- 학교·회사 네트워크의 방화벽이나 보안 장비가 큰 파일 다운로드를 끊는 경우
+- 프록시 서버, 백신의 SSL 검사 기능과 SSL 통신이 부딪치는 경우
+- ContentDB 쪽 또는 다운로드 경로의 일시적 장애
+
+이 환경에서 정확히 어느 장비가 연결을 끊었는지까지는 확인하지 못했습니다. 다만 **받는 경로를 바꾸면 해결된다**는 것은 확인했습니다.
+
+> ⚠️ **절대 하지 마세요**
+> `verify=False`, `--trusted-host`, "SSL 인증서 검증 무시" 같은 우회입니다. 원인은 그대로인데 보안만 약해집니다. 아래처럼 공식 GitHub 저장소에서 받는 것이 정답입니다.
+
+### 6-2. 해결 — GitHub ZIP을 `games` 폴더에 직접 넣기 (권장)
+
+**① Minetest Game ZIP 받기**
+
+[minetest_game GitHub 저장소](https://github.com/luanti-org/minetest_game)에 접속해 `Code` → `Download ZIP`을 누릅니다. 바로 받으려면 [이 링크(minetest_game master ZIP)](https://github.com/luanti-org/minetest_game/archive/refs/heads/master.zip)를 쓰면 됩니다. 파일 이름은 `minetest_game-master.zip`입니다.
+
+**② 압축을 풀고 폴더 이름 바꾸기**
+
+압축을 풀면 `minetest_game-master` 폴더가 생깁니다. 이름을 `minetest_game`으로 바꿉니다.
+
+**③ Luanti 폴더의 `games` 안에 넣기**
+
+윈도우 탐색기 주소창에 `%USERPROFILE%\Luanti`를 입력합니다(예: `C:\Users\<사용자명>\Luanti`). 안에 `games` 폴더가 있으면 그 안에, 없으면 `games` 폴더를 만들어 그 안에 `minetest_game` 폴더를 넣습니다.
+
+![올바른 game.conf 위치와 폴더가 한 겹 더 들어간 경우 비교](/assets/images/luanti-python/luanti-01-games-folder.png)
+
+*핵심은 폴더 이름이 아니라 `game.conf`의 위치입니다. 압축을 두 번 풀어 폴더가 겹치면 게임이 설치되지 않은 것으로 보입니다.*
+
+**④ 제대로 들어갔는지 확인**
+
+PowerShell에서 확인합니다.
+
+```powershell
+Test-Path "$HOME\Luanti\games\minetest_game\game.conf"
+```
+
+```text
+True
+```
+
+`True`가 나오면 정상입니다. `False`라면 `game.conf`가 한 겹 더 깊은 폴더에 들어가 있는 경우가 대부분입니다.
+
+**⑤ 다시 실행**
+
+```powershell
+cd "$HOME\miney-world"
+uv run miney start --game minetest_game
+```
+
+이미 설치된 게임은 다시 내려받지 않으므로 ContentDB를 거치지 않습니다. 실제로 이 방법으로 다운로드 오류를 해결했습니다. 한 번 맞춰 두면 그다음부터는 `uv run miney start`만 치면 됩니다.
+
+### 6-3. PowerShell 명령으로 한 번에 설치하기
+
+탐색기로 받고 압축을 푸는 것이 번거롭다면, 아래를 그대로 붙여 넣어도 됩니다. 이미 설치되어 있으면 아무것도 건드리지 않습니다.
+
+```powershell
+$games = "$HOME\Luanti\games"
+$conf  = "$games\minetest_game\game.conf"
+
+if (Test-Path $conf) {
+    "이미 설치되어 있습니다: $conf"
+} else {
+    $zip = "$env:TEMP\minetest_game.zip"
+    New-Item -ItemType Directory -Force $games | Out-Null
+
+    Invoke-WebRequest `
+      -Uri "https://github.com/luanti-org/minetest_game/archive/refs/heads/master.zip" `
+      -OutFile $zip
+    Expand-Archive -Path $zip -DestinationPath $games -Force
+    Rename-Item "$games\minetest_game-master" -NewName "minetest_game"
+
+    Test-Path $conf
+}
+```
+
+마지막 결과가 `True`라면 바로 실행합니다.
+
+```powershell
+uv run miney start --game minetest_game
+```
+
+> ⚠️ 이미 `minetest_game` 폴더가 있는데 위 스크립트가 아닌 방법으로 이름을 바꾸려 하면 "이미 같은 이름의 항목이 있습니다" 오류가 납니다. 기존 폴더를 먼저 확인하세요. 위 스크립트는 `game.conf`가 있으면 그냥 건너뜁니다.
+
+---
+
+## 🐍 7. 4단계 — 첫 파이썬 코드
 
 `miney-world` 폴더 안에 `world.py` 파일을 만들고 아래를 그대로 적습니다. (메모장, VS Code, 아무 편집기나 좋습니다.)
 
@@ -252,7 +425,11 @@ lt.time_of_day = 0.5
 uv run world.py
 ```
 
+`uv run python world.py`처럼 파이썬을 명시해도 됩니다. 중요한 것은 **`python world.py`로 직접 실행하지 않는 것**입니다(이유는 11번 항목에).
+
 게임 화면을 보세요. **채팅창에 `Hello from Python!`이 떠 있고, 하늘이 정오로 바뀌었을 겁니다.** (`T`를 눌러 채팅 기록을 확인할 수 있습니다.)
+
+> ⚠️ **처음 연결할 때 `Access denied`가 길게 나온다면** 놀라지 마세요. 처음 한 번 플레이어를 자동 등록하는 과정에서 나오는 정상 메시지입니다. 로그의 마지막이 `Successfully registered and connected as new user 'miney'.`인지 확인하세요. 전문과 대처법은 11번 항목에 있습니다.
 
 ### 한 줄씩 뜯어보기
 
@@ -295,7 +472,7 @@ for i in range(20):
 
 ---
 
-## 🧭 7. 좌표와 블록 확인하기
+## 🧭 8. 좌표와 블록 확인하기
 
 시간과 채팅만으로는 2% 부족합니다. 게임이니까 **블록**을 다뤄 봐야죠. 여기서 필요한 개념이 **좌표**와 **노드**입니다.
 
@@ -348,6 +525,19 @@ print("옆 블록:", lt.nodes.get(Point(x + 2, y, z)).name)
 > 기본 게임의 블록 이름은 `default:stone`, `default:dirt`, `default:glass`처럼 `게임:이름` 꼴입니다.
 > 터미널에서 `uv run python`을 실행한 뒤 `lt.nodes.names.`까지 치고 **Tab**을 누르면 쓸 수 있는 이름이 자동완성됩니다. 대화형 셸에서 `lt.players.`+Tab처럼 탐색하는 재미도 있습니다.
 
+Minetest Game에서 자주 쓰는 블록 이름만 모아 두었습니다.
+
+| 블록 이름 | 무엇 |
+| --- | --- |
+| `default:stone` | 돌 |
+| `default:dirt` | 흙 |
+| `default:dirt_with_grass` | 잔디 블록 |
+| `default:wood` | 나무 판자 |
+| `default:glass` | 유리 |
+| `default:brick` | 벽돌 |
+| `default:sand` | 모래 |
+| `air` | 공기 (부순 자리처럼 비어 있는 칸) |
+
 > 🧱 **많은 블록을 한 번에**
 > 0.7.0에는 `lt.nodes.fill(시작점, 끝점, "이름")`도 추가되었습니다. 벽·바닥처럼 같은 블록을 넓게 깔 때 압도적으로 빠릅니다(초당 약 470만 블록). 상자·문처럼 **동작하는 블록**은 `set()`을 써야 한다는 차이가 있습니다. 자세한 활용은 2편에서 직접 써 보겠습니다.
 
@@ -374,7 +564,7 @@ uv run python
 
 ---
 
-## ⏹️ 8. 끝낼 때 — 서버 정지
+## ⏹️ 9. 끝낼 때 — 서버 정지
 
 파이썬 실행이 끝나도 **서버는 계속 돌고 있습니다.** 게임 창을 닫았다고 꺼진 게 아닙니다. 다음에 켤 때까지 자원을 잡고 있으니, 작업이 끝나면 정리해 주세요.
 
@@ -386,7 +576,7 @@ uv run miney stop
 
 ---
 
-## 🩺 9. 뭔가 이상할 때 — `miney check`
+## 🩺 10. 뭔가 이상할 때 — `miney check`
 
 "코드는 맞는 것 같은데 안 된다" 싶으면 이 명령부터 치세요. 파이썬과 루안티 사이의 **모든 층을 하나씩 점검**하고, 어디가 끊겼는지 알려 줍니다.
 
@@ -396,11 +586,11 @@ uv run miney check
 
 ```text
 ✅ Miney       0.7.0 on Python 3.12.x
-✅ Luanti      5.16.1 (bundled)
+✅ Luanti      5.18.1 (bundled)
 ✅ World       'minetest_game' (Minetest Game)
 ✅ Miney mod   installed and up to date
 ✅ Server      running on port 30000
-✅ Connection  talking to Luanti 5.16.1
+✅ Connection  talking to Luanti 5.18.1
 ✅ Privilege   'miney' has the 'miney' privilege
 ✅ Content     412 node types, 34 tool types
 
@@ -411,7 +601,7 @@ Everything is ready. Your Python scripts can drive this world.
 
 ---
 
-## ⚠️ 10. 초보자가 가장 많이 겪는 오류 8가지
+## ⚠️ 11. 초보자가 가장 많이 겪는 오류 12가지
 
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
@@ -420,9 +610,13 @@ Everything is ready. Your Python scripts can drive this world.
 | 윈도우에서 `python`을 치면 Microsoft Store가 열림 | 윈도우의 가짜 `python.exe` | 그냥 `uv run`을 쓰세요. uv가 받은 파이썬을 직접 찾아 씁니다 |
 | `error: externally-managed-environment` | 시스템 파이썬에 직접 설치 | `uv venv` + `uv pip install miney` (또는 uv 사용) |
 | 첫 실행에서 게임을 고르라고 멈춤 | 최초 1회 질문 | `1` 또는 Enter (Minetest Game) |
+| `SSL: UNEXPECTED_EOF_WHILE_READING` / `Could not reach https://content.luanti.org/...` | ContentDB 다운로드 중 연결이 끊김 | 6번: GitHub ZIP을 `games` 폴더에 직접 넣기 |
+| 게임이 설치되지 않았다고 나옴 | `game.conf`가 한 겹 더 깊은 폴더에 있음 | 6번: `Luanti\games\minetest_game\game.conf` 위치 맞추기 |
+| `Access denied` 긴 메시지 | 첫 접속 때 플레이어 자동 등록 | 마지막 줄 `Successfully registered…` 확인 → `uv run miney check` |
+| `miney check`에서 `Privilege` 줄만 ❌ | `miney` 권한이 없음 | 게임 채팅에서 `/grant miney miney` |
 | `The Miney mod on the server has to be updated` | 파이썬 쪽만 업데이트되어 모드 버전 불일치 | 세계를 `uv run miney stop`으로 끄고 `uv run miney upgrade` |
 | `TypeError` — `nodes.set()` | 블록 이름 문자열만, 또는 `Point` 섞인 리스트를 넘김 (0.7.0 변경) | `Node(x, y, z, name="default:stone")` 형태로 |
-| 코드는 도는데 게임에 아무 변화가 없음 | 다른 세계·다른 포트에 접속 | `uv run miney check`로 서버·연결 상태 확인 |
+| 코드는 도는데 게임에 아무 변화가 없음 | 다른 세계·다른 포트에 접속, 또는 게임 창이 뒤에 있음 | `uv run miney check`로 확인, 6번의 창 배치 설정도 확인 |
 
 몇 가지는 조금 더 설명하겠습니다.
 
@@ -443,20 +637,51 @@ uv run world.py      # ✅
 
 miney는 **파이썬 라이브러리**와 **서버에 설치되는 Lua 모드**, 두 부품으로 나뉘어 있고 버전이 같아야 합니다. `pip install -U miney`로 파이썬 쪽만 올리면 이 오류가 납니다. 세계를 끄고 `uv run miney upgrade`를 실행하면 둘 다 맞춰집니다. (남의 서버에 붙는 경우라면 그 서버 관리자가 ContentDB에서 모드를 갱신해야 합니다.)
 
+### ④ 첫 접속에서 `Access denied`가 길게 나온다
+
+설치를 마치고 파이썬으로 처음 연결할 때, 실제로 이런 메시지가 나왔습니다.
+
+```text
+Access denied: Your client sent something the server didn't expect.
+
+Try reconnecting and register your player name!
+
+Login failed for user 'miney'.
+The server suggests registration.
+Attempting to register as a new user.
+
+Successfully registered and connected as new user 'miney'.
+
+This new user might not have the required 'miney' privilege.
+```
+
+`Access denied`로 시작해서 무섭게 길지만, **마지막 줄까지 읽는 게 중요합니다.**
+
+- `Login failed for user 'miney'.` → 아직 등록된 적 없는 플레이어라 한 번 실패한 것
+- `Successfully registered and connected as new user 'miney'.` → **새 플레이어로 등록하고 접속까지 성공**
+
+즉 처음 한 번만 나오는 정상 절차입니다. 이 메시지만 보고 프로그램을 다시 설치할 필요는 없습니다. 다만 마지막 문장이 사실일 수 있으니 `uv run miney check`로 `Privilege` 줄을 확인하세요. ❌라면 게임에서 `T`를 눌러 `/grant miney miney`를 입력하면 됩니다. 앞의 `miney`는 플레이어 이름, 뒤의 `miney`는 권한 이름입니다.
+
+### ⑤ 수동으로 게임을 넣었는데도 "게임이 없다"고 한다
+
+6번 방법을 따라 했는데도 안 된다면, 십중팔구 압축을 두 번 풀어 `minetest_game` 안에 `minetest_game-master`가 또 들어가 있는 경우입니다. `Test-Path "$HOME\Luanti\games\minetest_game\game.conf"`가 `True`인지 다시 확인하세요. `False`라면 안쪽 폴더의 내용을 한 칸 위로 옮기면 됩니다.
+
 ---
 
-## ✅ 11. 오늘 한 일 정리
+## ✅ 12. 오늘 한 일 정리
 
 - [x] `uv` 설치하고 **새 터미널**에서 버전 확인
 - [x] `miney-world` 폴더 + `.venv` + miney 설치
 - [x] `uv run miney start`로 루안티·Minetest Game·miney 모드까지 한 번에 준비
+- [x] 게임 창과 코드 창을 나란히 두고, 다른 창을 봐도 안 멈추게 설정
 - [x] `world.py`에서 채팅 보내고 시간 바꾸기
 - [x] 좌표 읽고, 발밑 블록 확인하고, 블록 하나 놓기
+- [x] ContentDB 오류가 나면 GitHub ZIP을 `games` 폴더에 직접 넣기
 - [x] `uv run miney stop`으로 정리
 
 여기까지 왔다면 **"파이썬 코드가 3D 세상을 바꾼다"** 는 감각을 이미 얻으신 겁니다. 이 감각이 문법 공부를 버티게 해 줍니다.
 
-### 스스로 해볼 미션 3개
+### 스스로 해볼 미션 4개
 
 2편으로 넘어가기 전에 손을 풀어 두면 좋습니다. 정답은 없고, 에러가 나도 괜찮습니다.
 
@@ -465,6 +690,7 @@ miney는 **파이썬 라이브러리**와 **서버에 설치되는 Lua 모드**,
 | 1. 채팅에 내 이름을 넣어 인사하기 | `lt.chat.send_to_all("안녕하세요, 강인구입니다!")` |
 | 2. 내 발밑 블록을 유리로 바꾸기 | `lt.nodes.set(Node(x, y - 1, z, name="default:glass"))` |
 | 3. 시간을 0.25 → 0.5 → 0.75로 3초 간격으로 바꾸기 | `time.sleep()`과 `for` 반복문 |
+| 4. 유리벽 10칸 세우기 | `for i in range(10):` + `Node(x + i, y, z + 2, name="default:glass")` (8번 예제의 x, y, z 사용) |
 
 > 💡 2번의 유리는 투명하지만 **단단한 블록**이라 캐릭터가 떨어지지 않습니다. 발밑이 뚫린 듯 보이는 화면이 재미있습니다. (공기(`"air"`)로 바꾸면 정말 떨어집니다.)
 
@@ -472,7 +698,7 @@ miney는 **파이썬 라이브러리**와 **서버에 설치되는 Lua 모드**,
 
 ---
 
-## 🔜 12. 2편 예고 — 좌표와 반복문으로 3D 집 짓기
+## 🔜 13. 2편 예고 — 좌표와 반복문으로 3D 집 짓기
 
 1편에서는 블록을 **하나** 놓았습니다. 2편에서는 좌표와 반복문을 이용해 **집과 탑**을 짓습니다.
 
@@ -489,10 +715,12 @@ miney는 **파이썬 라이브러리**와 **서버에 설치되는 Lua 모드**,
 
 - miney 공식 문서 — [Quickstart](https://miney.readthedocs.io/en/latest/getting_started/quickstart.html) · [설치 상세](https://miney.readthedocs.io/en/latest/getting_started/installation.html) · [기본 개념](https://miney.readthedocs.io/en/latest/getting_started/basics.html)
 - [miney PyPI (0.7.0)](https://pypi.org/project/miney/)
-- [루안티 공식 문서](https://docs.luanti.org/about/luanti/) · [ContentDB (게임·모드)](https://content.luanti.org/)
+- [루안티 공식 문서](https://docs.luanti.org/about/luanti/) · [기본 조작키](https://docs.luanti.org/for-players/controls/) · [ContentDB (게임·모드)](https://content.luanti.org/)
+- [루안티 5.18.1 릴리스 노트](https://github.com/luanti-org/luanti/releases/tag/5.18.1)
+- [Minetest Game GitHub (ZIP 다운로드)](https://github.com/luanti-org/minetest_game)
 - [uv 공식 사이트](https://docs.astral.sh/uv/)
 
-> 본문의 설치 명령과 API는 **miney 0.7.0 문서(2026년 12월 기준)** 를 따랐습니다. miney는 아직 베타라 판올림에 따라 동작이 바뀔 수 있으니, 오류가 나면 `uv run miney status`로 버전을 먼저 확인해 보세요.
+> 본문의 설치 명령과 API는 **miney 0.7.0 문서(2026년 12월 기준)** 를 따랐고, 버전 표기와 6·11번 항목의 오류 메시지는 **윈도우 11에서 Luanti 5.18.1을 직접 설치하며 확인한 것**입니다. miney는 아직 베타라 판올림에 따라 동작이 바뀔 수 있으니, 오류가 나면 `uv run miney status`로 버전을 먼저 확인해 보세요.
 
 > 🧱 **루안티(Luanti)로 배우는 파이썬**
 > **1편 · 설치와 첫 코드** · [시리즈 전체 보기](/categories/#python) · 2편 좌표·반복문으로 3D 집 짓기 (예고)
