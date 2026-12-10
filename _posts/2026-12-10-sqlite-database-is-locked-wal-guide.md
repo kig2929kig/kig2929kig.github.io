@@ -4,7 +4,7 @@ title: "SQLite database is locked 해결"
 excerpt: "database is locked가 나는 세 가지 원인과 WAL·busy_timeout·BEGIN IMMEDIATE 처방 코드를 실측 숫자와 함께 정리했습니다."
 classes: wide
 toc: true
-date: 2026-12-10 09:14:00 +0900
+date: 2026-12-10 09:13:00 +0900
 categories: [Database]
 tags: [데이터베이스, SQL, 트러블슈팅, 파이썬]
 ---
