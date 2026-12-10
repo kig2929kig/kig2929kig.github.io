@@ -11,9 +11,9 @@ excerpt: "여러 값을 순서대로 담는 리스트를 배웁니다. 인덱스
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 3편 변수와 계산](/python/mc-python-03-variables-arithmetic/) · **4편 · 리스트** · [시리즈 전체 보기](/categories/#python) · [5편 for 반복문 →](/python/mc-python-05-for-loops-agent/)
 
-> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
-> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
-> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
 > 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
 
 3편에서 변수는 **값 하나를 담는 상자**라고 배웠습니다. 그런데 동물 다섯 마리, 사료 네 종류, 고양이 이름 여섯 개를 각각 변수로 만들면 `animal1`, `animal2`, `animal3`… 이렇게 끝없이 늘어납니다.

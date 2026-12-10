@@ -11,9 +11,9 @@ excerpt: "같은 일을 여러 번 시키는 for 반복문과 range()를 배웁�
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 4편 리스트](/python/mc-python-04-lists-animals/) · **5편 · for 반복문** · [시리즈 전체 보기](/categories/#python) · [6편 조건문 →](/python/mc-python-06-if-elif-else-detect/)
 
-> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
-> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
-> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
 > 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
 
 2편에서 통로를 만들며 블록을 다섯 번 놓았습니다. 4편에서는 리스트를 돌며 블록을 놓았죠. 그때 "이걸 자동으로 반복할 수 없을까?"라는 생각이 들었다면, 이번 편이 그 답입니다.

@@ -11,9 +11,9 @@ excerpt: "게임 루프 while True로 계속 도는 프로그램을 만듭니다
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 8편 함수](/python/mc-python-08-functions-reuse/) · **9편 · 게임 만들기** · [시리즈 전체 보기](/categories/#python) · [10편 종합 프로젝트 →](/python/mc-python-10-final-project-review/)
 
-> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
-> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
-> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
 > 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
 
 지금까지 만든 프로그램은 한 번 실행하면 끝났습니다. 하지만 게임은 다릅니다. **플레이어가 조작하는 동안 계속 돌아가야** 합니다.

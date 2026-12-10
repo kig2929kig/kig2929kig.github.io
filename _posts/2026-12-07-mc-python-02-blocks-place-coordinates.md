@@ -11,9 +11,9 @@ excerpt: "블록을 원하는 위치에 놓는 blocks.place()와 상대 좌표 p
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 1편 player.say()](/python/mc-python-01-say-first-command/) · **2편 · 블록과 좌표** · [시리즈 전체 보기](/categories/#python) · [3편 변수와 계산 →](/python/mc-python-03-variables-arithmetic/)
 
-> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
-> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
-> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
 > 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
 
 1편에서는 채팅창에 글자만 띄웠습니다. 이번 편부터는 **월드에 실제로 블록을 쌓습니다.**

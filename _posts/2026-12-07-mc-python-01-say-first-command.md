@@ -11,9 +11,9 @@ excerpt: "마인크래프트 에듀케이션 파이썬 10편 시리즈의 첫 �
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > **1편 · player.say()로 첫 명령어** · [시리즈 전체 보기](/categories/#python) · [2편 블록과 좌표 →](/python/mc-python-02-blocks-place-coordinates/)
 
-> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
-> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
-> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
 > 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
 
 안녕하세요! 오늘부터 **마인크래프트 에듀케이션에서 파이썬을 배우는 10편짜리 연재**를 시작합니다.
