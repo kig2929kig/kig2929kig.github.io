@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[마인크래프트 파이썬 #02] blocks.place()와 pos() — 좌표로 블록 쌓기"
+title: "[파이썬 #02] 마인크래프트 에듀케이션 — blocks.place()와 pos(), 좌표로 블록 쌓기"
 classes: wide
 toc: true
 categories: [Python]
@@ -11,19 +11,24 @@ excerpt: "블록을 원하는 위치에 놓는 blocks.place()와 상대 좌표 p
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 1편 player.say()](/python/mc-python-01-say-first-command/) · **2편 · 블록과 좌표** · [시리즈 전체 보기](/categories/#python) · [3편 변수와 계산 →](/python/mc-python-03-variables-arithmetic/)
 
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+
 1편에서는 채팅창에 글자만 띄웠습니다. 이번 편부터는 **월드에 실제로 블록을 쌓습니다.**
 
 블록을 쌓는 일은 마인크래프트 코딩의 기본기입니다. 그리고 블록을 쌓으려면 반드시 **좌표**를 알아야 합니다. 좌표는 처음에 헷갈리지만, 방향 규칙 하나만 잡으면 계단도 집도 자동으로 지을 수 있습니다. 이번 편에서 그 감각을 잡아 봅시다.
 
 ![에이전트가 좌표 축을 따라 블록을 배치하는 모습](/assets/images/mc-python/lesson-02.png)
 
-*2편의 무대: 격자 위에서 X·Y·Z 세 방향으로 블록을 놓아 봅니다.*
+*2편의 무대: 격자 위에서 X·Y·Z 세 방향으로 블록을 놓아 봅니다. (삽화: 직접 제작(AI 생성))*
 
 ## 1. 블록을 놓는 명령어
 
 ![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-02.png)
 
-*2편 튜토리얼 1단계를 연 화면입니다. `blocks.place(GRASS, pos(0, 0, 0))`처럼 블록 종류와 좌표를 넣어 블록을 배치합니다. 블록 이름을 입력하면 왼쪽 도구 상자와 자동 완성 목록에서 고를 수 있습니다.*
+*2편 튜토리얼 1단계를 연 화면입니다. `blocks.place(GRASS, pos(0, 0, 0))`처럼 블록 종류와 좌표를 넣어 블록을 배치합니다. 블록 이름을 입력하면 왼쪽 도구 상자와 자동 완성 목록에서 고를 수 있습니다. (화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용)*
 
 블록 배치 명령어는 `blocks` 그룹에 있습니다.
 
@@ -167,12 +172,17 @@ blocks.place(STONE, pos(3, 0, 2))
 | 블록이 겹쳐서 하나만 보임 | 같은 좌표에 여러 번 배치 | 좌표를 하나씩 다르게 |
 | 실행해도 그대로임 | ▶ 실행을 다시 누르지 않음 | 수정 후 재실행 |
 
-## 9. 오늘의 월드 내려받기
+## 9. 오늘의 월드 열기
 
-- 📦 [Python_Coding_Lesson_2_Korean_V3.mcworld](https://github.com/kig2929kig/EducationContent/blob/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84/Python_Coding_Lesson_2_Korean_V3.mcworld)
-- 📁 [한국어 버전 월드 전체 목록](https://github.com/kig2929kig/EducationContent/tree/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84)
+이 편의 활동은 마이크로소프트가 무료로 배포하는 공식 **Python 101** 월드 **Lesson 2**에서 진행합니다. 월드 파일을 따로 내려받지 않고, 마인크래프트 에듀케이션 안의 라이브러리에서 바로 열면 됩니다.
 
-내려받은 파일을 더블클릭하면 마인크래프트 에듀케이션으로 월드가 열립니다.
+1. 마인크래프트 에듀케이션을 실행하고 로그인합니다.
+2. **Library(라이브러리)** → **Computer Science** → **Python 101** → **Lesson 2** 월드를 선택합니다.
+3. 월드가 열리면 이 글을 옆에 두고 순서대로 따라옵니다.
+
+👉 [공식 Python 101 자료 안내 — education.minecraft.net](https://education.minecraft.net/en-us/resources/computer-science/python-101)
+
+> ⚠️ Python 101 월드는 **마인크래프트 에듀케이션 에디션**에서만 열립니다. 일반 마인크래프트(자바/베드락)에서는 열리지 않습니다.
 
 ## 10. 정리
 

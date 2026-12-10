@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[마인크래프트 파이썬 #06] if·elif·else — 블록을 감지하고 판단하기"
+title: "[파이썬 #06] 마인크래프트 에듀케이션 — if·elif·else, 블록을 감지하고 판단하기"
 classes: wide
 toc: true
 categories: [Python]
@@ -11,13 +11,18 @@ excerpt: "에이전트가 주변을 보고 판단하게 만듭니다. detect와 
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 5편 for 반복문](/python/mc-python-05-for-loops-agent/) · **6편 · 조건문** · [시리즈 전체 보기](/categories/#python) · [7편 while 반복문 →](/python/mc-python-07-while-loops-wall/)
 
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+
 5편까지의 에이전트는 시킨 대로만 움직였습니다. 앞에 벽이 있든 말든 그냥 갔죠. 이번 편에서는 **주변을 보고 스스로 판단하는** 에이전트를 만듭니다.
 
 그 판단을 담당하는 것이 **조건문(if)** 입니다. "만약 ~라면" 이라는 뜻 그대로입니다.
 
 ![갈림길에 선 에이전트와 두 방향 화살표](/assets/images/mc-python/lesson-06.png)
 
-*6편의 무대: 막힌 길과 열린 길을 구분해 스스로 길을 고르는 에이전트.*
+*6편의 무대: 막힌 길과 열린 길을 구분해 스스로 길을 고르는 에이전트. (삽화: 직접 제작(AI 생성))*
 
 ## 1. 에이전트가 세상을 보는 두 가지 방법
 
@@ -79,7 +84,7 @@ else:
 
 ![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-06.png)
 
-*6편 튜토리얼 화면. `if agent.detect(AgentDetection.BLOCK, LEFT):`로 왼쪽 블록을 확인하고, 조건이 맞을 때만 앞으로 이동하는 코드입니다.*
+*6편 튜토리얼 화면. `if agent.detect(AgentDetection.BLOCK, LEFT):`로 왼쪽 블록을 확인하고, 조건이 맞을 때만 앞으로 이동하는 코드입니다. (화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용)*
 
 첫 활동은 **왼쪽에 블록이 있을 때만 이동**하는 것입니다.
 
@@ -212,10 +217,17 @@ else:
 | 2초가 안 기다려짐 | `pause(2)`로 씀 | `pause(2000)` (밀리초) |
 | 조건이 많은데 else로 몰림 | elif 순서 문제 | 좁은 조건을 위에 |
 
-## 8. 오늘의 월드 내려받기
+## 8. 오늘의 월드 열기
 
-- 📦 [Python_Coding_Lesson_6_Korean_V1.mcworld](https://github.com/kig2929kig/EducationContent/blob/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84/Python_Coding_Lesson_6_Korean_V1.mcworld)
-- 📁 [한국어 버전 월드 전체 목록](https://github.com/kig2929kig/EducationContent/tree/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84)
+이 편의 활동은 마이크로소프트가 무료로 배포하는 공식 **Python 101** 월드 **Lesson 6**에서 진행합니다. 월드 파일을 따로 내려받지 않고, 마인크래프트 에듀케이션 안의 라이브러리에서 바로 열면 됩니다.
+
+1. 마인크래프트 에듀케이션을 실행하고 로그인합니다.
+2. **Library(라이브러리)** → **Computer Science** → **Python 101** → **Lesson 6** 월드를 선택합니다.
+3. 월드가 열리면 이 글을 옆에 두고 순서대로 따라옵니다.
+
+👉 [공식 Python 101 자료 안내 — education.minecraft.net](https://education.minecraft.net/en-us/resources/computer-science/python-101)
+
+> ⚠️ Python 101 월드는 **마인크래프트 에듀케이션 에디션**에서만 열립니다. 일반 마인크래프트(자바/베드락)에서는 열리지 않습니다.
 
 ## 9. 정리
 

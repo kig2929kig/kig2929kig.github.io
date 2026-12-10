@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[마인크래프트 파이썬 #03] 변수와 산술 연산 — 과일 가격 계산하기"
+title: "[파이썬 #03] 마인크래프트 에듀케이션 — 변수와 산술 연산, 과일 가격 계산하기"
 classes: wide
 toc: true
 categories: [Python]
@@ -11,13 +11,18 @@ excerpt: "값에 이름을 붙이는 변수부터 +=·-= 연산자까지 배웁�
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 2편 블록과 좌표](/python/mc-python-02-blocks-place-coordinates/) · **3편 · 변수와 계산** · [시리즈 전체 보기](/categories/#python) · [4편 리스트 →](/python/mc-python-04-lists-animals/)
 
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+
 2편까지는 블록을 하나하나 직접 놓았습니다. 그런데 블록이 100개, 1000개라면 어떨까요? 코드를 1000줄 쓰는 건 답이 아닙니다. 이때 필요한 것이 **변수**입니다.
 
 변수는 **값에 붙이는 이름표**입니다. 값을 한 번 저장해 두고, 필요할 때 이름으로 꺼내 씁니다. 이번 편에서는 변수에 글자와 숫자를 담고, 담긴 값으로 계산하는 연습을 합니다.
 
 ![과일 상자 앞에 선 에이전트 로봇](/assets/images/mc-python/lesson-03.png)
 
-*3편의 무대: 상자에 담긴 사과·수박·베리를 변수로 관리하고 가격을 계산합니다.*
+*3편의 무대: 상자에 담긴 사과·수박·베리를 변수로 관리하고 가격을 계산합니다. (삽화: 직접 제작(AI 생성))*
 
 ## 1. 변수 만들기: `이름 = 값`
 
@@ -91,7 +96,7 @@ player.say(apple) # 9
 
 ![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-03.png)
 
-*3편 튜토리얼 화면. 변수 `a`·`b`·`c`를 만들고 값을 바꾼 뒤 `player.say(fruit)`로 채팅창에 확인하는 코드를 편집기에 입력한 모습입니다.*
+*3편 튜토리얼 화면. 변수 `a`·`b`·`c`를 만들고 값을 바꾼 뒤 `player.say(fruit)`로 채팅창에 확인하는 코드를 편집기에 입력한 모습입니다. (화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용)*
 
 첫 활동은 **변수 `b`와 `c`를 새로 만들고**, 모니터에 표시된 순서대로 `fruit` 변수의 값을 바꾸는 것입니다.
 
@@ -245,10 +250,17 @@ player.say(cost)
 | 변수 이름에 띄어쓰기 | `cat name` | `cat_name` |
 | 같은 이름을 두 번 만듦 | 재대입이 아니라 새 변수인 줄 앎 | 파이썬은 마지막 값이 남음 |
 
-## 8. 오늘의 월드 내려받기
+## 8. 오늘의 월드 열기
 
-- 📦 [Python_Coding_Lesson_3_Korean_V7.mcworld](https://github.com/kig2929kig/EducationContent/blob/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84/Python_Coding_Lesson_3_Korean_V7.mcworld)
-- 📁 [한국어 버전 월드 전체 목록](https://github.com/kig2929kig/EducationContent/tree/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84)
+이 편의 활동은 마이크로소프트가 무료로 배포하는 공식 **Python 101** 월드 **Lesson 3**에서 진행합니다. 월드 파일을 따로 내려받지 않고, 마인크래프트 에듀케이션 안의 라이브러리에서 바로 열면 됩니다.
+
+1. 마인크래프트 에듀케이션을 실행하고 로그인합니다.
+2. **Library(라이브러리)** → **Computer Science** → **Python 101** → **Lesson 3** 월드를 선택합니다.
+3. 월드가 열리면 이 글을 옆에 두고 순서대로 따라옵니다.
+
+👉 [공식 Python 101 자료 안내 — education.minecraft.net](https://education.minecraft.net/en-us/resources/computer-science/python-101)
+
+> ⚠️ Python 101 월드는 **마인크래프트 에듀케이션 에디션**에서만 열립니다. 일반 마인크래프트(자바/베드락)에서는 열리지 않습니다.
 
 ## 9. 정리
 

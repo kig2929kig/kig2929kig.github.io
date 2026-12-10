@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[마인크래프트 파이썬 #05] for 반복문 — 에이전트에게 일 시키기"
+title: "[파이썬 #05] 마인크래프트 에듀케이션 — for 반복문, 에이전트에게 일 시키기"
 classes: wide
 toc: true
 categories: [Python]
@@ -11,13 +11,18 @@ excerpt: "같은 일을 여러 번 시키는 for 반복문과 range()를 배웁�
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 4편 리스트](/python/mc-python-04-lists-animals/) · **5편 · for 반복문** · [시리즈 전체 보기](/categories/#python) · [6편 조건문 →](/python/mc-python-06-if-elif-else-detect/)
 
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+
 2편에서 통로를 만들며 블록을 다섯 번 놓았습니다. 4편에서는 리스트를 돌며 블록을 놓았죠. 그때 "이걸 자동으로 반복할 수 없을까?"라는 생각이 들었다면, 이번 편이 그 답입니다.
 
 **for 반복문**은 같은 코드를 정해진 횟수만큼 반복합니다. 그리고 마인크래프트에는 **에이전트(Agent)** 라는 로봇이 있어서, 반복 작업을 대신 시킬 수 있습니다. 에이전트는 지치지도, 화내지도 않습니다.
 
 ![농장을 한 바퀴 도는 경로와 반복 화살표](/assets/images/mc-python/lesson-05.png)
 
-*5편의 무대: 같은 작업을 여러 번 반복하는 에이전트의 이동 경로를 설계합니다.*
+*5편의 무대: 같은 작업을 여러 번 반복하는 에이전트의 이동 경로를 설계합니다. (삽화: 직접 제작(AI 생성))*
 
 ## 1. 에이전트 먼저 만나기
 
@@ -91,7 +96,7 @@ for i in range(3):
 
 ![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-05.png)
 
-*5편 튜토리얼 화면. `for i in range(4):` 아래에 들여쓰기한 명령 네 줄이 한 슴으로 묶여 네 번 반복됩니다. 실행은 오른쪽 아래 ▶ 버튼으로 합니다.*
+*5편 튜토리얼 화면. `for i in range(4):` 아래에 들여쓰기한 명령 네 줄이 한 슴으로 묶여 네 번 반복됩니다. 실행은 오른쪽 아래 ▶ 버튼으로 합니다. (화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용)*
 
 첫 활동은 상자를 **4번** 옮기는 작업입니다.
 
@@ -214,10 +219,17 @@ agent.drop_all(RIGHT)
 | 에이전트가 벽에 걸림 | 이동 칸 수가 지형과 안 맞음 | 칸 수를 하나씩 줄여 확인 |
 | 아이템을 안 줍고 지나감 | `move(FORWARD, 5)`로 한 번에 이동 | 한 칸씩 + `collect_all()` |
 
-## 9. 오늘의 월드 내려받기
+## 9. 오늘의 월드 열기
 
-- 📦 [Python_Coding_Lesson_5_Korean_V1.mcworld](https://github.com/kig2929kig/EducationContent/blob/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84/Python_Coding_Lesson_5_Korean_V1.mcworld)
-- 📁 [한국어 버전 월드 전체 목록](https://github.com/kig2929kig/EducationContent/tree/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84)
+이 편의 활동은 마이크로소프트가 무료로 배포하는 공식 **Python 101** 월드 **Lesson 5**에서 진행합니다. 월드 파일을 따로 내려받지 않고, 마인크래프트 에듀케이션 안의 라이브러리에서 바로 열면 됩니다.
+
+1. 마인크래프트 에듀케이션을 실행하고 로그인합니다.
+2. **Library(라이브러리)** → **Computer Science** → **Python 101** → **Lesson 5** 월드를 선택합니다.
+3. 월드가 열리면 이 글을 옆에 두고 순서대로 따라옵니다.
+
+👉 [공식 Python 101 자료 안내 — education.minecraft.net](https://education.minecraft.net/en-us/resources/computer-science/python-101)
+
+> ⚠️ Python 101 월드는 **마인크래프트 에듀케이션 에디션**에서만 열립니다. 일반 마인크래프트(자바/베드락)에서는 열리지 않습니다.
 
 ## 10. 정리
 

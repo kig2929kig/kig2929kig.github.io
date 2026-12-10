@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[마인크래프트 파이썬 #09] while True 게임 — 에이전트 인베이더 만들기"
+title: "[파이썬 #09] 마인크래프트 에듀케이션 — while True 게임, 에이전트 인베이더 만들기"
 classes: wide
 toc: true
 categories: [Python]
@@ -11,13 +11,18 @@ excerpt: "게임 루프 while True로 계속 도는 프로그램을 만듭니다
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 8편 함수](/python/mc-python-08-functions-reuse/) · **9편 · 게임 만들기** · [시리즈 전체 보기](/categories/#python) · [10편 종합 프로젝트 →](/python/mc-python-10-final-project-review/)
 
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+
 지금까지 만든 프로그램은 한 번 실행하면 끝났습니다. 하지만 게임은 다릅니다. **플레이어가 조작하는 동안 계속 돌아가야** 합니다.
 
 이번 편에서는 `while True:`로 **게임 루프**를 만들고, 지금까지 배운 변수·조건문·반복문·함수를 모두 모아 **에이전트 인베이더**라는 슈팅 게임을 완성합니다.
 
 ![별이 빛나는 하늘의 금 블록을 향해 폭죽을 쏘는 에이전트](/assets/images/mc-python/lesson-09.png)
 
-*9편의 무대: 하늘에 떠 있는 금 블록을 폭죽 로켓으로 맞히는 게임.*
+*9편의 무대: 하늘에 떠 있는 금 블록을 폭죽 로켓으로 맞히는 게임. (삽화: 직접 제작(AI 생성))*
 
 ## 1. while True — 일부러 무한 반복하기
 
@@ -45,7 +50,7 @@ while True:
 
 ![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-09.png)
 
-*9편 튜토리얼 화면. `while True:` 안에서 `move_agent()` 함수를 계속 호출해, 플레이어가 밟은 버튼에 따라 에이전트가 좌우로 움직이는 게임 컨트롤러를 만듭니다.*
+*9편 튜토리얼 화면. `while True:` 안에서 `move_agent()` 함수를 계속 호출해, 플레이어가 밟은 버튼에 따라 에이전트가 좌우로 움직이는 게임 컨트롤러를 만듭니다. (화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용)*
 
 게임 컨트롤러에는 두 개의 버튼이 있습니다.
 
@@ -217,10 +222,17 @@ while score <= 15:
 | 게임이 멈춤 | `while True` 안에 대기만 있음 | 상태를 바꾸는 코드 추가 |
 | 승리 화면이 안 나옴 | 조건이 영원히 참 | 점수 상한 확인 |
 
-## 8. 오늘의 월드 내려받기
+## 8. 오늘의 월드 열기
 
-- 📦 [Python_Coding_Lesson_9_Korean_V1.mcworld](https://github.com/kig2929kig/EducationContent/blob/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84/Python_Coding_Lesson_9_Korean_V1.mcworld)
-- 📁 [한국어 버전 월드 전체 목록](https://github.com/kig2929kig/EducationContent/tree/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84)
+이 편의 활동은 마이크로소프트가 무료로 배포하는 공식 **Python 101** 월드 **Lesson 9**에서 진행합니다. 월드 파일을 따로 내려받지 않고, 마인크래프트 에듀케이션 안의 라이브러리에서 바로 열면 됩니다.
+
+1. 마인크래프트 에듀케이션을 실행하고 로그인합니다.
+2. **Library(라이브러리)** → **Computer Science** → **Python 101** → **Lesson 9** 월드를 선택합니다.
+3. 월드가 열리면 이 글을 옆에 두고 순서대로 따라옵니다.
+
+👉 [공식 Python 101 자료 안내 — education.minecraft.net](https://education.minecraft.net/en-us/resources/computer-science/python-101)
+
+> ⚠️ Python 101 월드는 **마인크래프트 에듀케이션 에디션**에서만 열립니다. 일반 마인크래프트(자바/베드락)에서는 열리지 않습니다.
 
 ## 9. 정리
 

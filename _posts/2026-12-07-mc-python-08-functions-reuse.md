@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[마인크래프트 파이썬 #08] 함수 — 한 번 만들고 여러 번 쓰기"
+title: "[파이썬 #08] 마인크래프트 에듀케이션 — 함수, 한 번 만들고 여러 번 쓰기"
 classes: wide
 toc: true
 categories: [Python]
@@ -11,13 +11,18 @@ excerpt: "같은 코드를 이름 붙여 묶는 def 함수를 배웁니다. 묘�
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 7편 while 반복문](/python/mc-python-07-while-loops-wall/) · **8편 · 함수** · [시리즈 전체 보기](/categories/#python) · [9편 게임 만들기 →](/python/mc-python-09-while-true-agent-invader/)
 
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+
 지금까지 코드는 위에서 아래로 한 줄씩 실행됐습니다. 그런데 같은 동작을 여러 번 써야 한다면? 복사·붙여넣기를 하면 코드가 길어지고, 하나를 고칠 때 여러 곳을 고쳐야 합니다.
 
 **함수(function)** 는 이 문제를 해결합니다. 자주 쓰는 코드에 **이름을 붙여 묶어 두고**, 필요할 때 이름만 불러 쓰는 것입니다.
 
 ![묘목을 심는 에이전트와 설계도 두루마리](/assets/images/mc-python/lesson-08.png)
 
-*8편의 무대: 같은 작업을 반복해서 수행하는 함수를 만들어 나무를 심습니다.*
+*8편의 무대: 같은 작업을 반복해서 수행하는 함수를 만들어 나무를 심습니다. (삽화: 직접 제작(AI 생성))*
 
 ## 1. 함수 정의와 호출
 
@@ -49,7 +54,7 @@ say_hello()      # 안녕하세요!
 
 ![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-08.png)
 
-*8편 튜토리얼 화면. `def plant_tree():`로 함수를 정의하고, `for` 반복문 안에서 그 함수를 호출해 여러 칸에 나무를 심는 모습입니다.*
+*8편 튜토리얼 화면. `def plant_tree():`로 함수를 정의하고, `for` 반복문 안에서 그 함수를 호출해 여러 칸에 나무를 심는 모습입니다. (화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용)*
 
 첫 활동은 **묘목을 심고 비료를 6번 주는 작업**을 함수로 만드는 것입니다.
 
@@ -252,10 +257,17 @@ plant_tree()
 | 함수가 위에 있어야 하나? | 호출보다 정의가 먼저 | 정의를 먼저, 호출을 나중에 |
 | 너무 많은 일을 한 함수 | 책임 과다 | 작은 함수로 나누기 |
 
-## 8. 오늘의 월드 내려받기
+## 8. 오늘의 월드 열기
 
-- 📦 [Python_Coding_Lesson_8_Korean_V1.mcworld](https://github.com/kig2929kig/EducationContent/blob/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84/Python_Coding_Lesson_8_Korean_V1.mcworld)
-- 📁 [한국어 버전 월드 전체 목록](https://github.com/kig2929kig/EducationContent/tree/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84)
+이 편의 활동은 마이크로소프트가 무료로 배포하는 공식 **Python 101** 월드 **Lesson 8**에서 진행합니다. 월드 파일을 따로 내려받지 않고, 마인크래프트 에듀케이션 안의 라이브러리에서 바로 열면 됩니다.
+
+1. 마인크래프트 에듀케이션을 실행하고 로그인합니다.
+2. **Library(라이브러리)** → **Computer Science** → **Python 101** → **Lesson 8** 월드를 선택합니다.
+3. 월드가 열리면 이 글을 옆에 두고 순서대로 따라옵니다.
+
+👉 [공식 Python 101 자료 안내 — education.minecraft.net](https://education.minecraft.net/en-us/resources/computer-science/python-101)
+
+> ⚠️ Python 101 월드는 **마인크래프트 에듀케이션 에디션**에서만 열립니다. 일반 마인크래프트(자바/베드락)에서는 열리지 않습니다.
 
 ## 9. 정리
 

@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[마인크래프트 파이썬 #04] 리스트 — 동물 우리와 고양이 이름 정렬"
+title: "[파이썬 #04] 마인크래프트 에듀케이션 — 리스트, 동물 우리와 고양이 이름 정렬"
 classes: wide
 toc: true
 categories: [Python]
@@ -11,13 +11,18 @@ excerpt: "여러 값을 순서대로 담는 리스트를 배웁니다. 인덱스
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 3편 변수와 계산](/python/mc-python-03-variables-arithmetic/) · **4편 · 리스트** · [시리즈 전체 보기](/categories/#python) · [5편 for 반복문 →](/python/mc-python-05-for-loops-agent/)
 
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+
 3편에서 변수는 **값 하나를 담는 상자**라고 배웠습니다. 그런데 동물 다섯 마리, 사료 네 종류, 고양이 이름 여섯 개를 각각 변수로 만들면 `animal1`, `animal2`, `animal3`… 이렇게 끝없이 늘어납니다.
 
 이럴 때 쓰는 것이 **리스트(list)** 입니다. 리스트는 **여러 값을 순서대로 담는 서랍장**입니다. 서랍칸마다 번호가 붙어 있어서 "세 번째 칸"처럼 콕 집어 꺼낼 수 있습니다.
 
 ![유리 진열장에 담긴 다섯 마리의 동물과 지나가는 에이전트](/assets/images/mc-python/lesson-04.png)
 
-*4편의 무대: 동물 다섯 마리를 리스트에 담고, 순서대로 우리에 소환합니다.*
+*4편의 무대: 동물 다섯 마리를 리스트에 담고, 순서대로 우리에 소환합니다. (삽화: 직접 제작(AI 생성))*
 
 ## 1. 리스트 만들기
 
@@ -74,7 +79,7 @@ player.say(fruits[2])    # berries
 
 ![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-04.png)
 
-*4편 튜토리얼 화면. 동물 이름을 리스트 `My_list`에 담고 `My_list[0]`처럼 인덱스로 꺼내 `mobs.spawn()`으로 우리에 소환하는 코드입니다.*
+*4편 튜토리얼 화면. 동물 이름을 리스트 `My_list`에 담고 `My_list[0]`처럼 인덱스로 꺼내 `mobs.spawn()`으로 우리에 소환하는 코드입니다. (화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용)*
 
 첫 활동은 **동물 다섯 마리를 리스트에 담고, 인덱스를 지정해 우리에 소환**하는 것입니다.
 
@@ -230,10 +235,17 @@ player.say(Cat_Names[3])
 | 리스트에 따옴표를 붙임 | `"My_list"`는 글자 | 변수는 따옴표 없이 |
 | 동물이 안 나옴 | 동물 상수를 문자열로 씀 | `CHICKEN` (대문자 상수) |
 
-## 8. 오늘의 월드 내려받기
+## 8. 오늘의 월드 열기
 
-- 📦 [Python_Coding_Lesson_4_Korean_V2.mcworld](https://github.com/kig2929kig/EducationContent/blob/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84/Python_Coding_Lesson_4_Korean_V2.mcworld)
-- 📁 [한국어 버전 월드 전체 목록](https://github.com/kig2929kig/EducationContent/tree/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84)
+이 편의 활동은 마이크로소프트가 무료로 배포하는 공식 **Python 101** 월드 **Lesson 4**에서 진행합니다. 월드 파일을 따로 내려받지 않고, 마인크래프트 에듀케이션 안의 라이브러리에서 바로 열면 됩니다.
+
+1. 마인크래프트 에듀케이션을 실행하고 로그인합니다.
+2. **Library(라이브러리)** → **Computer Science** → **Python 101** → **Lesson 4** 월드를 선택합니다.
+3. 월드가 열리면 이 글을 옆에 두고 순서대로 따라옵니다.
+
+👉 [공식 Python 101 자료 안내 — education.minecraft.net](https://education.minecraft.net/en-us/resources/computer-science/python-101)
+
+> ⚠️ Python 101 월드는 **마인크래프트 에듀케이션 에디션**에서만 열립니다. 일반 마인크래프트(자바/베드락)에서는 열리지 않습니다.
 
 ## 9. 정리
 

@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[마인크래프트 파이썬 #10] 종합 프로젝트 — 문법 퀴즈부터 미로 탈출까지"
+title: "[파이썬 #10] 마인크래프트 에듀케이션 — 종합 프로젝트, 문법 퀴즈부터 미로 탈출까지"
 classes: wide
 toc: true
 categories: [Python]
@@ -11,19 +11,24 @@ excerpt: "10편 시리즈의 마지막입니다. 문법 기호 채우기, 조명
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 9편 게임 만들기](/python/mc-python-09-while-true-agent-invader/) · **10편 · 종합 프로젝트** · [시리즈 전체 보기](/categories/#python)
 
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+
 드디어 마지막 편입니다. 1편에서 `player.say("Hi")` 한 줄로 시작했는데, 이제는 게임까지 만들 수 있게 되었습니다.
 
 10편은 새로운 문법을 배우는 편이 아니라 **그동안 배운 것을 스스로 점검하는 편**입니다. 월드에는 10개의 미니 프로젝트가 준비되어 있습니다. 각 활동의 요구 사항을 읽고, 직접 코드를 작성해 보세요. 막히면 해당 편으로 돌아가면 됩니다.
 
 ![언덕 위에서 곡괭이를 든 에이전트와 완성된 마을](/assets/images/mc-python/lesson-10.png)
 
-*10편의 무대: 10개의 프로젝트를 모두 마치면 나만의 마을이 완성됩니다.*
+*10편의 무대: 10개의 프로젝트를 모두 마치면 나만의 마을이 완성됩니다. (삽화: 직접 제작(AI 생성))*
 
 ## 활동 1 — 이 문법은 무엇일까!?
 
 ![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-10.png)
 
-*10편 튜토리얼 화면. 빠진 문법 기호를 채워 넣는 활동으로, `for` 반복문과 `player.say("Finished")`를 편집기에 입력한 모습입니다.*
+*10편 튜토리얼 화면. 빠진 문법 기호를 채워 넣는 활동으로, `for` 반복문과 `player.say("Finished")`를 편집기에 입력한 모습입니다. (화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용)*
 
 따옴표가 빠진 코드를 문법에 맞게 고치는 활동입니다.
 
@@ -307,7 +312,7 @@ block_list.pop(3)
 1. **자유 건축** — 8편의 함수와 2편의 좌표로 집을 자동으로 짓는 코드
 2. **미니 게임 2탄** — 9편의 게임을 변형해 새로운 규칙 만들기
 3. **일상 자동화** — 파이썬으로 파일 정리, 엑셀 처리 (블로그의 다른 파이썬 시리즈)
-4. **마인크래프트 에듀케이션 공식 튜토리얼** — 더 많은 월드와 API 도전
+4. **마인크래프트 에듀케이션 공식 튜토리얼** — 더 많은 월드와 API 도전 ([Python 101 자료](https://education.minecraft.net/en-us/resources/computer-science/python-101))
 
 10편을 끝까지 따라오신 여러분, 정말 수고하셨습니다. 이제 여러분은 **코드로 세상을 바꾸는 사람**입니다. 🧱
 

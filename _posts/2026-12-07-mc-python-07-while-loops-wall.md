@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "[마인크래프트 파이썬 #07] while 반복문 — 벽과 방화벽을 이어서 쌓기"
+title: "[파이썬 #07] 마인크래프트 에듀케이션 — while 반복문, 벽과 방화벽을 이어서 쌓기"
 classes: wide
 toc: true
 categories: [Python]
@@ -11,13 +11,18 @@ excerpt: "정해진 횟수가 아니라 조건이 만족하는 동안 계속 도
 > 🧱 **마인크래프트 에듀케이션 파이썬 (전 10편)**
 > [← 6편 조건문](/python/mc-python-06-if-elif-else-detect/) · **7편 · while 반복문** · [시리즈 전체 보기](/categories/#python) · [8편 함수 →](/python/mc-python-08-functions-reuse/)
 
+> ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+> 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.
+> 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)
+> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+
 5편의 for 반복문은 **몇 번 반복할지 미리 아는** 경우에 씁니다. 그런데 실제 세상에서는 "길이 어디서 끝날지" 모르는 일이 더 많습니다. 레드스톤 가루가 어디까지 이어지는지, 지형이 언제 높아지는지 미리 알 수 없죠.
 
 이때 쓰는 것이 **while 반복문**입니다. "**조건이 참인 동안 계속**" 반복합니다.
 
 ![레드스톤 길을 따라 벽을 쌓는 에이전트와 반복 화살표](/assets/images/mc-python/lesson-07.png)
 
-*7편의 무대: 끝이 보이지 않는 레드스톤 경로를 따라가며 벽을 쌓습니다.*
+*7편의 무대: 끝이 보이지 않는 레드스톤 경로를 따라가며 벽을 쌓습니다. (삽화: 직접 제작(AI 생성))*
 
 ## 1. while의 기본형
 
@@ -61,7 +66,7 @@ while count < 3:
 
 ![MakeCode 파이썬 에디터 실제 화면](/assets/images/mc-python/editor-07.png)
 
-*7편 튜토리얼 화면. `while` 반복문 안에서 오른쪽에 블록을 놓고 위·아래로 움직이며 벽을 쌓고, 앞으로 한 칸씩 이동하는 코드입니다.*
+*7편 튜토리얼 화면. `while` 반복문 안에서 오른쪽에 블록을 놓고 위·아래로 움직이며 벽을 쌓고, 앞으로 한 칸씩 이동하는 코드입니다. (화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용)*
 
 첫 활동은 **에이전트 앞에 레드스톤 가루가 있는 동안** 앞으로 이동하며, 오른쪽에 **높이 2블록짜리 벽**을 쌓는 것입니다.
 
@@ -194,10 +199,17 @@ for i in range(1000):
 | `SyntaxError` | 콜론 누락 | `while 조건:` |
 | 반복이 너무 느림 | `pause` 과다 | 필요한 곳에만 |
 
-## 9. 오늘의 월드 내려받기
+## 9. 오늘의 월드 열기
 
-- 📦 [Python_Coding_Lesson_7_Korean_V1.mcworld](https://github.com/kig2929kig/EducationContent/blob/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84/Python_Coding_Lesson_7_Korean_V1.mcworld)
-- 📁 [한국어 버전 월드 전체 목록](https://github.com/kig2929kig/EducationContent/tree/master/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%B2%84%EC%A0%84)
+이 편의 활동은 마이크로소프트가 무료로 배포하는 공식 **Python 101** 월드 **Lesson 7**에서 진행합니다. 월드 파일을 따로 내려받지 않고, 마인크래프트 에듀케이션 안의 라이브러리에서 바로 열면 됩니다.
+
+1. 마인크래프트 에듀케이션을 실행하고 로그인합니다.
+2. **Library(라이브러리)** → **Computer Science** → **Python 101** → **Lesson 7** 월드를 선택합니다.
+3. 월드가 열리면 이 글을 옆에 두고 순서대로 따라옵니다.
+
+👉 [공식 Python 101 자료 안내 — education.minecraft.net](https://education.minecraft.net/en-us/resources/computer-science/python-101)
+
+> ⚠️ Python 101 월드는 **마인크래프트 에듀케이션 에디션**에서만 열립니다. 일반 마인크래프트(자바/베드락)에서는 열리지 않습니다.
 
 ## 10. 정리
 
