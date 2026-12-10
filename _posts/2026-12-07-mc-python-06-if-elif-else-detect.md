@@ -14,7 +14,7 @@ excerpt: "에이전트가 주변을 보고 판단하게 만듭니다. detect와 
 > ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
 > 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
 > 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
-> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+> 발행인: 강인구 · 문의: kig2929kig@gmail.com
 
 5편까지의 에이전트는 시킨 대로만 움직였습니다. 앞에 벽이 있든 말든 그냥 갔죠. 이번 편에서는 **주변을 보고 스스로 판단하는** 에이전트를 만듭니다.
 

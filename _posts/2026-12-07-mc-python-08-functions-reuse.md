@@ -14,7 +14,7 @@ excerpt: "같은 코드를 이름 붙여 묶는 def 함수를 배웁니다. 묘�
 > ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
 > 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
 > 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
-> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+> 발행인: 강인구 · 문의: kig2929kig@gmail.com
 
 지금까지 코드는 위에서 아래로 한 줄씩 실행됐습니다. 그런데 같은 동작을 여러 번 써야 한다면? 복사·붙여넣기를 하면 코드가 길어지고, 하나를 고칠 때 여러 곳을 고쳐야 합니다.
 

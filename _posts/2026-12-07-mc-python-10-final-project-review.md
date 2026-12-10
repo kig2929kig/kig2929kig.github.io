@@ -14,7 +14,7 @@ excerpt: "10편 시리즈의 마지막입니다. 문법 기호 채우기, 조명
 > ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
 > 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
 > 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
-> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+> 발행인: 강인구 · 문의: kig2929kig@gmail.com
 
 드디어 마지막 편입니다. 1편에서 `player.say("Hi")` 한 줄로 시작했는데, 이제는 게임까지 만들 수 있게 되었습니다.
 

@@ -14,7 +14,7 @@ excerpt: "값에 이름을 붙이는 변수부터 +=·-= 연산자까지 배웁�
 > ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
 > 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
 > 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
-> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+> 발행인: 강인구 · 문의: kig2929kig@gmail.com
 
 2편까지는 블록을 하나하나 직접 놓았습니다. 그런데 블록이 100개, 1000개라면 어떨까요? 코드를 1000줄 쓰는 건 답이 아닙니다. 이때 필요한 것이 **변수**입니다.
 

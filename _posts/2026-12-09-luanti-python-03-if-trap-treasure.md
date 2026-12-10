@@ -658,7 +658,7 @@ print(under.name, under.x, under.y, under.z)
 ## 🧾 참고 링크
 
 - miney 공식 문서 — [Player (position·move)](https://miney.readthedocs.io/en/latest/api/player.html) · [Nodes (get·set·fill)](https://miney.readthedocs.io/en/latest/api/nodes.html) · [Point](https://miney.readthedocs.io/en/latest/api/point.html) · [설치 안내](https://miney.readthedocs.io/en/latest/getting_started/installation.html)
-- [루안티 Lua API — get_node·set_node](https://api.luanti.org/core-nodes/) · [플레이어 물리](https://docs.luanti.org/for-creators/player-physics/) · [기본 조작키](https://docs.luanti.org/for-players/controls/)
+- [루안티 Lua API — get_node·set_node](https://api.luanti.org/core-namespace-reference/) · [플레이어 물리](https://docs.luanti.org/for-creators/player-physics/) · [기본 조작키](https://docs.luanti.org/for-players/controls/)
 - [miney 예제 모음 — treasure_hunt.py](https://github.com/miney-py/miney/tree/master/examples)
 - [miney PyPI (0.7.0)](https://pypi.org/project/miney/)
 

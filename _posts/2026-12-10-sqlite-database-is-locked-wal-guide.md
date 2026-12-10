@@ -48,6 +48,17 @@ sqlite3.OperationalError: database is locked
 
 이 글의 모든 실측은 **SQLite 3.46.1(파이썬 3.12.16에 내장), 리눅스 VM** 환경에서 돌린 결과입니다. 절대 시간은 디스크와 파일시스템에 따라 크게 달라지니, 비율과 경향 위주로 봐 주세요.
 
+이 글의 실습 코드는 모두 같은 `app.db` 파일에 `orders` 테이블 하나를 두고 진행합니다. 아래를 한 번만 실행해 두면 1장부터 12장까지 코드를 그대로 복사해 돌릴 수 있습니다. (이미 파일이 있다면 `IF NOT EXISTS` 덕분에 그대로 지나갑니다.)
+
+```python
+import sqlite3
+
+con = sqlite3.connect("app.db")
+con.execute("CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY, memo TEXT)")
+con.commit()
+con.close()
+```
+
 ## 1. 먼저 오류의 정체부터: SQLITE_BUSY
 
 파이썬이 보여 주는 `database is locked`는 SQLite의 결과 코드 `SQLITE_BUSY`(숫자 5)를 번역한 메시지입니다. 파이썬 3.11부터는 예외 객체에 코드가 같이 담겨서, 잠금 문제인지 다른 문제인지 바로 구분할 수 있습니다.

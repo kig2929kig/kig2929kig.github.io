@@ -14,7 +14,7 @@ excerpt: "정해진 횟수가 아니라 조건이 만족하는 동안 계속 도
 > ⚠️ **NOT AN OFFICIAL MINECRAFT EDUCATION PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**  
 > 이 글은 마인크래프트 에듀케이션 공식 **Python 101** 수업을 직접 진행하며 정리한 개인 학습 기록입니다. Microsoft·Mojang과 제휴·후원·승인 관계가 없습니다.  
 > 화면 출처: Minecraft Education 공식 Python 101 튜토리얼(Microsoft), 교육 목적 인용 · 삽화: 직접 제작(AI 생성)  
-> 발행인: 강인구 · 문의: edu.kig2929kig@gmail.com
+> 발행인: 강인구 · 문의: kig2929kig@gmail.com
 
 5편의 for 반복문은 **몇 번 반복할지 미리 아는** 경우에 씁니다. 그런데 실제 세상에서는 "길이 어디서 끝날지" 모르는 일이 더 많습니다. 레드스톤 가루가 어디까지 이어지는지, 지형이 언제 높아지는지 미리 알 수 없죠.
 
