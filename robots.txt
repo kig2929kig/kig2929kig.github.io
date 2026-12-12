@@ -3,3 +3,6 @@ Allow: /
 
 Sitemap: https://kig2929kig.github.io/sitemap.xml
 Sitemap: https://kig2929kig.github.io/sitemap-posts.xml
+# 2026-12-12: 크롤러는 호스트 루트의 robots.txt만 읽는다(RFC 9309). /kstock-brief/robots.txt는
+# 구글이 읽지 않으므로 kstock-brief 사이트맵은 여기서 알려야 한다.
+Sitemap: https://kig2929kig.github.io/kstock-brief/sitemap.xml
