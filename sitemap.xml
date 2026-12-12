@@ -1,5 +1,8 @@
 ---
 layout: null
+# 2026-12-12: <loc> URL의 &를 %26으로 퍼센트 인코딩한다. 카테고리 이름 '블로그 & DevOps',
+# 'CS & 자료구조'의 &가 그대로 나가 24개 URL이 사이트맵 규격(RFC 3986 + XML)에 어긋나던 문제.
+# GitHub Pages는 %26 형태도 같은 파일로 200 응답한다(검증 완료).
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -7,7 +10,7 @@ layout: null
         xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for post in site.posts %}
     <url>
-        <loc>{{ site.url }}{{ post.url | xml_escape }}</loc>
+        <loc>{{ site.url }}{{ post.url | replace: "&", "%26" | xml_escape }}</loc>
         {%- if post.lastmod == null %}
         <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
         {%- else %}
@@ -36,7 +39,7 @@ layout: null
 {%- for page in sitemap_pages %}
     {%- if page.sitemap != false and page.title and page.url %}
     <url>
-        <loc>{{ site.url }}{{ page.url | xml_escape }}</loc>
+        <loc>{{ site.url }}{{ page.url | replace: "&", "%26" | xml_escape }}</loc>
         {%- if page.last_modified_at %}
         <lastmod>{{ page.last_modified_at | date_to_xmlschema }}</lastmod>
         {%- endif %}

@@ -1,6 +1,7 @@
 ---
 layout: null
-# 2026-12-10: 새 사이트맵 URL(/sitemap-posts.xml). 기존 /sitemap.xml과 같은 내용(글 + 고정 페이지).
+# 2026-12-12: <loc> URL의 &를 %26으로 퍼센트 인코딩한다(sitemap.xml과 동일 수정).
+# 기존 /sitemap.xml과 같은 내용(글 + 고정 페이지).
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -8,7 +9,7 @@ layout: null
         xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for post in site.posts %}
     <url>
-        <loc>{{ site.url }}{{ post.url | xml_escape }}</loc>
+        <loc>{{ site.url }}{{ post.url | replace: "&", "%26" | xml_escape }}</loc>
         {%- if post.lastmod == null %}
         <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
         {%- else %}
@@ -37,7 +38,7 @@ layout: null
 {%- for page in sitemap_pages %}
     {%- if page.sitemap != false and page.title and page.url %}
     <url>
-        <loc>{{ site.url }}{{ page.url | xml_escape }}</loc>
+        <loc>{{ site.url }}{{ page.url | replace: "&", "%26" | xml_escape }}</loc>
         {%- if page.last_modified_at %}
         <lastmod>{{ page.last_modified_at | date_to_xmlschema }}</lastmod>
         {%- endif %}
