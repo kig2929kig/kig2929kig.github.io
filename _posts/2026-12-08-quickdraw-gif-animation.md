@@ -16,7 +16,7 @@ description: "구글 퀵드로우 낙서를 움직이는 GIF로 저장하는 방
 >
 > [1편 게임 하기](/ai/quickdraw/) · [2편 데이터 불러오기](/ai/quickdraw2/) · [3편 그리기](/ai/quickdraw3/)
 >
-> [4편 GIF 저장](/ai/quickdraw-gif-animation/) · **5편 데이터 분석** · [6편 분류기](/ai/quickdraw-doodle-classifier/)
+> **4편 GIF 저장** · [5편 데이터 분석](/ai/quickdraw-mosaic-analysis/) · [6편 분류기](/ai/quickdraw-doodle-classifier/)
 
 ## 먼저 결과부터
 
@@ -256,3 +256,8 @@ A. 구글 코랩에서 실행해도 됩니다. 셀 맨 앞에 `!pip install quic
 | **4편 (이 글)** | 낙서를 움직이는 GIF 애니메이션으로 저장 |
 | [5편](/ai/quickdraw-mosaic-analysis/) | 낙서 100장 모자이크, 인식률·획 수 데이터 분석 |
 | [6편](/ai/quickdraw-doodle-classifier/) | 데이터로 손그림 분류기 학습시키기 |
+
+---
+
+> **데이터 출처** — 이 글의 손그림 데이터는 [Google Creative Lab — Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset){:target="_blank"} ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){:target="_blank"})을 활용했습니다.
+

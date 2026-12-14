@@ -197,3 +197,7 @@ A. 아닙니다. 20초라는 시간 제한 때문에 **획이 적거나 특징�
 | [6편](/ai/quickdraw-doodle-classifier/) | 데이터로 **손그림 분류기** 직접 학습시키기 (정확도 82.5%) |
 
 인공지능 공부의 시작은 반드시 어려울 필요가 없습니다. 때로는 20초 동안 그린 엉성한 고양이 한 마리에서 시작될 수도 있습니다. 😊
+
+---
+
+> **데이터 출처** — 이 글의 손그림 데이터는 [Google Creative Lab — Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset){:target="_blank"} ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){:target="_blank"})을 활용했습니다.

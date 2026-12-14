@@ -16,7 +16,7 @@ description: "퀵드로우 낙서 100장을 모자이크로 그리는 코드와,
 >
 > [1편 게임 하기](/ai/quickdraw/) · [2편 데이터 불러오기](/ai/quickdraw2/) · [3편 그리기](/ai/quickdraw3/)
 >
-> [4편 GIF 저장](/ai/quickdraw-gif-animation/) · [5편 데이터 분석](/ai/quickdraw-mosaic-analysis/) · **6편 분류기**
+> [4편 GIF 저장](/ai/quickdraw-gif-animation/) · **5편 데이터 분석** · [6편 분류기](/ai/quickdraw-doodle-classifier/)
 
 ## 결과부터: 고양이 100마리
 
@@ -257,3 +257,8 @@ A. `QuickDrawData().drawing_names`에 345개 주제가 들어 있습니다. 원�
 | [4편](/ai/quickdraw-gif-animation/) | 낙서를 움직이는 GIF 애니메이션으로 저장 |
 | **5편 (이 글)** | 낙서 100장 모자이크, 인식률·획 수 데이터 분석 |
 | [6편](/ai/quickdraw-doodle-classifier/) | 데이터로 손그림 분류기 학습시키기 |
+
+---
+
+> **데이터 출처** — 이 글의 손그림 데이터는 [Google Creative Lab — Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset){:target="_blank"} ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){:target="_blank"})을 활용했습니다.
+
