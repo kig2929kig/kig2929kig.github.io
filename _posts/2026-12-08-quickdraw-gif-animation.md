@@ -12,11 +12,13 @@ tags: [파이썬, 인공지능, 파이썬 프로젝트]
 description: "구글 퀵드로우 낙서를 움직이는 GIF로 저장하는 방법. quickdraw의 animation.save 옵션(frame_length·loop_times), matplotlib로 프레임 직접 그리기, 여러 마리 이어 붙이기와 자주 나는 오류 해결까지."
 ---
 
-> 🎨 **퀵드로우 시리즈 (전 6편)**
+> 🎨 **퀵드로우 시리즈 (전 7편)**
 >
 > [1편 게임 하기](/ai/quickdraw/) · [2편 데이터 불러오기](/ai/quickdraw2/) · [3편 그리기](/ai/quickdraw3/)
 >
-> **4편 GIF 저장** · [5편 데이터 분석](/ai/quickdraw-mosaic-analysis/) · [6편 분류기](/ai/quickdraw-doodle-classifier/)
+> **4편 GIF 저장** · [5편 데이터 분석](/ai/quickdraw-mosaic-analysis/)
+>
+> [6편 분류기](/ai/quickdraw-doodle-classifier/) · [7편 실시간 판정기](/ai/quickdraw-tkinter-canvas/)
 
 ## 먼저 결과부터
 

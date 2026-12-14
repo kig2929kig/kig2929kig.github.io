@@ -12,11 +12,13 @@ tags: [인공지능, 파이썬, 데이터 분석]
 description: "구글 퀵드로우 데이터셋(numpy_bitmap 28x28)으로 손그림 분류기를 numpy만으로 구현합니다. 8개 주제 1만2천 장 학습, softmax 회귀 75.5%에서 은닉층 1개 MLP 82.5%까지. 혼동 행렬과 카테고리별 정확도로 한계를 분석합니다."
 ---
 
-> 🎨 **퀵드로우 시리즈 (전 6편)**
+> 🎨 **퀵드로우 시리즈 (전 7편)**
 >
 > [1편 게임 하기](/ai/quickdraw/) · [2편 데이터 불러오기](/ai/quickdraw2/) · [3편 그리기](/ai/quickdraw3/)
 >
-> [4편 GIF 저장](/ai/quickdraw-gif-animation/) · [5편 데이터 분석](/ai/quickdraw-mosaic-analysis/) · **6편 분류기**
+> [4편 GIF 저장](/ai/quickdraw-gif-animation/) · [5편 데이터 분석](/ai/quickdraw-mosaic-analysis/)
+>
+> **6편 분류기** · [7편 실시간 판정기](/ai/quickdraw-tkinter-canvas/)
 
 ## 먼저 결과부터
 

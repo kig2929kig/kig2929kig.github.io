@@ -12,11 +12,13 @@ tags: [파이썬, 인공지능, 데이터 분석]
 description: "퀵드로우 낙서 100장을 모자이크로 그리는 코드와, 8개 주제 1,000장씩 인식률·평균 획 수를 pandas로 분석한 결과. 고양이 86.2%로 가장 어렵고 우산·자전거가 97.4%로 가장 쉬웠습니다."
 ---
 
-> 🎨 **퀵드로우 시리즈 (전 6편)**
+> 🎨 **퀵드로우 시리즈 (전 7편)**
 >
 > [1편 게임 하기](/ai/quickdraw/) · [2편 데이터 불러오기](/ai/quickdraw2/) · [3편 그리기](/ai/quickdraw3/)
 >
-> [4편 GIF 저장](/ai/quickdraw-gif-animation/) · **5편 데이터 분석** · [6편 분류기](/ai/quickdraw-doodle-classifier/)
+> [4편 GIF 저장](/ai/quickdraw-gif-animation/) · **5편 데이터 분석**
+>
+> [6편 분류기](/ai/quickdraw-doodle-classifier/) · [7편 실시간 판정기](/ai/quickdraw-tkinter-canvas/)
 
 ## 결과부터: 고양이 100마리
 
