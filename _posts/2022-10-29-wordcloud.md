@@ -74,7 +74,7 @@ from collections import Counter
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 
-search_word = "안산공업고등학교"
+search_word = "한국고등학교"
 start_num = 1
 title_list = []
 #print(req)
@@ -175,7 +175,7 @@ from bs4 import BeautifulSoup
 from konlpy.tag import Okt
 from wordcloud import WordCloud
 
-SEARCH_WORD = "안산공업고등학교"
+SEARCH_WORD = "한국고등학교"
 HEADERS = {"User-Agent": "Mozilla/5.0"}     # 기본 브라우저로 인식시키기
 
 
