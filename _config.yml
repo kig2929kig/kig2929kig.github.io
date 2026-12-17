@@ -21,7 +21,7 @@ title                    : "꿈꾸는 돈키호테"
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : "꿈꾸는 돈키호테 BLOG" # "kig2929kig"
-description              : "IT 기술 블로그" # "상처 많은 꽃잎들이 가장 향기롭다."
+description              : "파이썬·인공지능·데이터베이스를 직접 만들어 보며 배우는 IT 기술 블로그. 퀵드로우 AI, SQL, 윈도우 문제 해결 실습 기록." # "상처 많은 꽃잎들이 가장 향기롭다."
 url                      : "https://kig2929kig.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : "kig2929kig/kig2929kig.github.io" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"

@@ -1,10 +1,10 @@
 ---
 layout: single
-title: "퀵드로우 손그림 실시간 판정기 만들기 — tkinter 캔버스에 AI 붙이기"
+title: "그리는 순간 AI가 판정하는 손그림 앱 — tkinter 캔버스에 분류기 붙이기"
 header:
   og_image: /assets/images/quickdraw/tkinter-canvas-prediction.png
-excerpt: "6편에서 numpy로 학습한 손그림 분류기(정확도 83%)에 tkinter 그림판을 붙여, 그리는 순간 Top-3 확률이 올라가는 판정기를 만듭니다. 280×280 캔버스를 28×28로 바꾸는 전처리 4단계와, 여기서 대부분이 틀리는 함정 5가지를 실측 그래프로 정리했습니다."
-description: "퀵드로우 6편의 numpy MLP(정확도 83%)에 tkinter 캔버스를 붙여 손그림을 그리는 즉시 Top-3 확률로 판정하는 앱을 만듭니다. 클래스 8개, 280x280 캔버스를 28x28로 바꾸는 전처리(반전·여백 자르기·26px·가운데), 그리고 반전·상자 크기·여백·선 굵기 함정을 실측 수치로 비교합니다."
+excerpt: "tkinter 그림판에 선을 그으면 Top-3 확률이 실시간으로 바뀌는 손그림 판정기. 280×280을 28×28로 바꾸는 전처리 4단계와 함정 5가지 실측 비교."
+description: "tkinter 그림판에 선을 그으면 Top-3 확률이 실시간으로 바뀌는 손그림 판정기. 280×280을 28×28로 바꾸는 전처리 4단계와 함정 5가지 실측 비교."
 classes: wide
 toc: true
 toc_sticky: true

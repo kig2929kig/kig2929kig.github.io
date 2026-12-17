@@ -1,15 +1,15 @@
 ---
 layout: single
-title: "퀵드로우 게임 바로 하기 — AI가 알아보는 20초 그림 팁"
+title: "퀵드로우 게임 바로 하기 — 설치 없이 20초 안에 AI가 맞히는 그림 팁"
 header:
   og_image: /assets/images/quickdraw/cover-ai-doodle-test.jpg
-excerpt: "구글 퀵드로우(Quick, Draw!) 게임을 바로 시작하는 공식 링크, 6문제·20초 규칙, AI가 내 그림을 알아보게 하는 20초 팁, 결과 화면에서 내 그림이 어떻게 판정됐는지 보는 법까지."
+excerpt: "구글 퀵드로우(Quick, Draw!) 설치 없이 바로 시작하는 공식 링크와 6문제·20초 규칙. AI가 내 그림을 바로 알아보게 하는 팁과 한국어·휴대폰 실행법까지 정리했습니다."
 classes: wide
 toc: true
 toc_sticky: true
 categories: [AI]
 tags: [인공지능, 파이썬]
-description: "구글 퀵드로우(Quick, Draw!) 게임 바로 하기. AI가 바로 알아보는 20초 그림 팁과 한국어 화면·휴대폰 실행, 6문제 공략법, 공식 플레이 링크와 AI 원리까지 한 번에 정리했습니다."
+description: "구글 퀵드로우(Quick, Draw!) 설치 없이 바로 시작하는 공식 링크와 6문제·20초 규칙. AI가 내 그림을 바로 알아보게 하는 팁과 한국어·휴대폰 실행법까지 정리했습니다."
 redirect_from: ["/퀵, 드로우!/quickdraw/"]
 ---
 

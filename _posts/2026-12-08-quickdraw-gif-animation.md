@@ -1,15 +1,15 @@
 ---
 layout: single
-title: "퀵드로우 낙서를 움직이는 GIF로 저장하기 with Python"
+title: "퀵드로우 낙서를 GIF로 저장하기 — 그려지는 순서 그대로 애니메이션"
 header:
   og_image: /assets/images/quickdraw/cover-ai-doodle-test.jpg
-excerpt: "퀵드로우 낙서를 움직이는 GIF 애니메이션으로 저장하는 방법. quickdraw 한 줄 저장부터 matplotlib로 직접 프레임을 그려 색·굵기를 바꾸는 법, 여러 마리 이어 붙이기, 오류 해결까지."
+excerpt: "퀵드로우 낙서를 획 순서대로 움직이는 GIF로 저장하는 파이썬 코드. 한 줄 저장부터 색·굵기 바꾸기, 여러 마리 이어 붙이기와 오류 해결까지."
 classes: wide
 toc: true
 toc_sticky: true
 categories: [AI]
 tags: [파이썬, 인공지능, 파이썬 프로젝트]
-description: "구글 퀵드로우 낙서를 움직이는 GIF로 저장하는 방법. quickdraw의 animation.save 옵션(frame_length·loop_times), matplotlib로 프레임 직접 그리기, 여러 마리 이어 붙이기와 자주 나는 오류 해결까지."
+description: "퀵드로우 낙서를 획 순서대로 움직이는 GIF로 저장하는 파이썬 코드. 한 줄 저장부터 색·굵기 바꾸기, 여러 마리 이어 붙이기와 오류 해결까지."
 ---
 
 > 🎨 **퀵드로우 시리즈 (전 7편)**

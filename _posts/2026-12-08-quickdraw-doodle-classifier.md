@@ -1,15 +1,15 @@
 ---
 layout: single
-title: "퀵드로우 데이터로 손그림 분류기 만들기 — numpy만으로 82.5%"
+title: "손그림 분류기 만들기 — 퀵드로우 데이터로 numpy만 써서 정확도 82.5%"
 header:
   og_image: /assets/images/quickdraw/confusion-matrix.png
-excerpt: "구글 퀵드로우 데이터로 손그림 분류기를 직접 학습시킵니다. 카테고리 8개, 1만 2천 장으로 softmax 회귀 75.5%, 은닉층 하나짜리 MLP 82.5%까지 올리고 혼동 행렬로 한계를 확인합니다."
+excerpt: "텐서플로 없이 numpy만으로 퀵드로우 손그림 분류기 구현. 8개 주제 1만2천 장 학습으로 정확도 75.5%에서 82.5%까지, 혼동 행렬로 한계 분석."
 classes: wide
 toc: true
 toc_sticky: true
 categories: [AI]
 tags: [인공지능, 파이썬, 데이터 분석]
-description: "구글 퀵드로우 데이터셋(numpy_bitmap 28x28)으로 손그림 분류기를 numpy만으로 구현합니다. 8개 주제 1만2천 장 학습, softmax 회귀 75.5%에서 은닉층 1개 MLP 82.5%까지. 혼동 행렬과 카테고리별 정확도로 한계를 분석합니다."
+description: "텐서플로 없이 numpy만으로 퀵드로우 손그림 분류기 구현. 8개 주제 1만2천 장 학습으로 정확도 75.5%에서 82.5%까지, 혼동 행렬로 한계 분석."
 ---
 
 > 🎨 **퀵드로우 시리즈 (전 7편)**
