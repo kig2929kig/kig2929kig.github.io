@@ -119,7 +119,7 @@ Changes not staged for commit:
 | 짧은 표시 | 뜻 |
 |---|---|
 | `M  app.py` | 스테이징에 올라간 수정(커밋하면 들어감) |
-| ` M README.md` | 작업 디렉터리에서만 수정(아직 `git add` 전) |
+| <code>&#32;M README.md</code> | 작업 디렉터리에서만 수정(아직 <code>git add</code> 전) |
 | `MM app.py` | 스테이징과 작업 디렉터리에 각각 다른 수정이 있음 |
 | `?? notes.txt` | Git이 아직 추적하지 않는 untracked 파일 |
 
@@ -165,7 +165,7 @@ git status --short
  M app.py
 ```
 
-이제 `app.py`는 작업 디렉터리에서만 수정된 상태(` M app.py`)가 됐습니다. 여기서 `git restore app.py`를 실행하면 파일 내용이 마지막 커밋(`print('v1')`)으로 돌아옵니다.
+이제 `app.py`는 작업 디렉터리에서만 수정된 상태(<code>&#32;M app.py</code>)가 됐습니다. 여기서 `git restore app.py`를 실행하면 파일 내용이 마지막 커밋(`print('v1')`)으로 돌아옵니다.
 
 ```bash
 git restore app.py
@@ -316,7 +316,7 @@ git status --short
  M app.py
 ```
 
-`git restore --source=HEAD~1 app.py`는 작업 디렉터리만 `v1`으로 바꾸고 index는 그대로 두어 ` M app.py`가 됩니다. 반대로 예전 `git checkout HEAD~1 -- app.py`는 index까지 `v1`로 바꾸어 `M  app.py`(스테이징된 변경)가 됩니다.
+`git restore --source=HEAD~1 app.py`는 작업 디렉터리만 `v1`으로 바꾸고 index는 그대로 두어 <code>&#32;M app.py</code>가 됩니다. 반대로 예전 `git checkout HEAD~1 -- app.py`는 index까지 `v1`로 바꾸어 `M  app.py`(스테이징된 변경)가 됩니다.
 
 ```bash
 git checkout HEAD~1 -- app.py
