@@ -13,6 +13,12 @@ description: "구글 퀵드로우(Quick, Draw!) 설치 없이 바로 시작하�
 redirect_from: ["/퀵, 드로우!/quickdraw/"]
 ---
 
+<p style="text-align:center; margin:1.5em 0;">
+  <a href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener" style="display:inline-block; padding:0.9em 2.2em; background:#1a73e8; color:#fff; font-size:1.15em; font-weight:bold; border-radius:999px; text-decoration:none;">🎨 퀵드로우 게임 바로 플레이</a>
+</p>
+
+<p style="text-align:center;">설치·로그인 없이 바로 시작 · 한국어 지원 · 휴대폰에서도 가능</p>
+
 > 🎨 **퀵드로우 시리즈 (전 7편)**
 >
 > **1편 게임 하기** · [2편 데이터 불러오기](/ai/quickdraw2/) · [3편 그리기](/ai/quickdraw3/)
@@ -181,6 +187,12 @@ A. ① 브라우저 광고 차단 확장 프로그램을 잠시 끄고, ② 시�
 
 **Q. AI가 제 그림을 못 맞히는데 제가 그림을 못 그리는 건가요?**
 A. 아닙니다. 20초라는 시간 제한 때문에 **획이 적거나 특징이 빠진 그림**은 사람도 못 맞힙니다. 우리가 분석한 8개 주제 중 '고양이'의 인식률이 86.2%로 가장 낮았습니다(→ [5편 데이터 분석](/ai/quickdraw-mosaic-analysis/)). 귀·수염·꼬리처럼 **고양이를 고양이답게 만드는 요소**를 먼저 그려 보세요.
+
+> **파이썬이 궁금해졌다면** — 이 블로그에서 클릭이 가장 많이 나오는 글들입니다.
+>
+> - [파이썬 문법 1편, 변수와 자료형부터](/python/python-grammar-01-variables-types-io/)
+> - [파이썬 문법 5편, 리스트·딕셔너리 자료구조](/python/python-grammar-05-data-structures/)
+> - [파이썬 문법 8편, 파일 읽기와 예외 처리](/python/python-grammar-08-files-exceptions/)
 
 ## 6. 정리 — 이 시리즈에서 이어지는 이야기
 
