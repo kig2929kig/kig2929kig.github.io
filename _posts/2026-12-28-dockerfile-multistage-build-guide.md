@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "Dockerfile 멀티스테이지 빌드"
-excerpt: "Dockerfile 멀티스테이지 빌드로 Go 서버를 scratch 이미지에 담는 COPY --from과 빌드 캐시, 오류 해결을 정리했습니다."
+excerpt: "Dockerfile 멀티스테이지 빌드로 Go 서버를 scratch 이미지에 담는 COPY 지시문과 빌드 캐시, 오류 해결을 정리했습니다."
 classes: wide
 toc: true
 date: 2026-12-28 09:21:13 +0900
@@ -810,7 +810,7 @@ ERROR: failed to solve: failed to compute cache key: failed to calculate checksu
 docker run -d --name status-api -p 9090:9090 -e PORT=9090 status-api:1.0.0
 ```
 
-### 7-7. --target과 캐시 관련 실수
+### 7-7. `--target`과 캐시 관련 실수
 
 **(1) `--target` 이름을 잘못 적었을 때**
 
